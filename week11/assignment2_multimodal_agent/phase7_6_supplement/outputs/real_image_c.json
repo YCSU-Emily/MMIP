@@ -1,0 +1,65 @@
+{
+ "case": "real_image_c",
+ "task_success": true,
+ "final_state": "COMPLETED",
+ "tools": [
+  "inspect_image",
+  "inspect_image",
+  "detect_keypoints",
+  "detect_keypoints",
+  "match_features",
+  "estimate_homography",
+  "stitch_images",
+  "evaluate_stitch"
+ ],
+ "error": null,
+ "kp_left.jpg": 1500,
+ "kp_ight.jpg": 1500,
+ "good_matches": 116,
+ "homography": {
+  "success": true,
+  "inlier_count": 71
+ },
+ "panorama_path": "/home/emily/.hermes/cache/scratch/supp_real_image_c_ic25bow8/work/agent_panorama_23d1a968.png",
+ "panorama_size": [
+  4000,
+  2378
+ ],
+ "panorama_decodable": true,
+ "panorama_shape": [
+  2378,
+  4000,
+  3
+ ],
+ "f7": {
+  "quality_pass": true,
+  "metrics": {
+   "stitching_success": true,
+   "overlap_pixels": 5049805,
+   "canvas_bounds": [
+    0.0,
+    -29.188,
+    4000.0,
+    2348.912
+   ],
+   "panorama_valid": true,
+   "panorama_width": 4000,
+   "panorama_height": 2378,
+   "panorama_pixels": 9512000,
+   "panorama_channels": 3,
+   "valid_pixel_coverage": 0.9602,
+   "good_match_count": 116,
+   "inlier_count": 71,
+   "inlier_ratio": 0.6121,
+   "gates": {
+    "nonempty_panorama": true,
+    "minimum_good_matches": true,
+    "minimum_inlier_ratio": true,
+    "minimum_panorama_pixels": true
+   }
+  }
+ },
+ "jsonl_events": 18,
+ "task_id": "f06bac50f838474db8ec1751560b8731",
+ "panorama_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/outputs/real_image_c_panorama.png"
+}

@@ -1,0 +1,412 @@
+{
+ "note": "Sample per-run cache events from outputs/benchmark/benchmark_results.json (Phase 5 official benchmark; images: 1600x1000 synthetic pair, identical for all modes; warmup=1, n_runs=5)",
+ "metrics": {
+  "no_cache": {
+   "n": 5,
+   "mean": 0.358774041198194,
+   "median": 0.3562174332328141,
+   "std": 0.007113721003938404,
+   "min": 0.3498184150084853,
+   "max": 0.367311320733279
+  },
+  "cold_cache": {
+   "n": 5,
+   "mean": 0.445380306430161,
+   "median": 0.43515388295054436,
+   "std": 0.025055142275550366,
+   "min": 0.42509741289541125,
+   "max": 0.49445581901818514
+  },
+  "warm_cache": {
+   "n": 5,
+   "mean": 0.28265128266066314,
+   "median": 0.2814055886119604,
+   "std": 0.005362849018151932,
+   "min": 0.2761753788217902,
+   "max": 0.2922735922038555
+  },
+  "hit_count": 35,
+  "miss_count": 53,
+  "hit_rate": 0.3977272727272727,
+  "write_count": 53,
+  "read_error_count": 0,
+  "version_mismatch_count": 0,
+  "speedup": 1.2693168692565957,
+  "time_reduction_percent": 21.21746553438049
+ },
+ "correctness": {
+  "all_runs_succeeded": true,
+  "outputs_match": true,
+  "detail": {}
+ },
+ "runs_sample": {
+  "warmup": {
+   "success": true,
+   "total_time_s": 0.53372134687379,
+   "steps": 10,
+   "error": null,
+   "final_answer": "拼接完成：panorama 1600x1004，輸出 /tmp/erixnet_stage0/bench_official/runs/agent_panorama_447b6f26.png 品質評估 quality_pass=False。",
+   "per_tool": [
+    {
+     "tool": "acquire_photo_pair",
+     "cache_status": "bypass",
+     "success": true,
+     "duration_s": 0.03763286489993334
+    },
+    {
+     "tool": "inspect_image",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.017990312073379755
+    },
+    {
+     "tool": "inspect_image",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.015528602059930563
+    },
+    {
+     "tool": "detect_keypoints",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.11679053260013461
+    },
+    {
+     "tool": "detect_keypoints",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.024002584628760815
+    },
+    {
+     "tool": "match_features",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.004441084340214729
+    },
+    {
+     "tool": "estimate_homography",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.020988314878195524
+    },
+    {
+     "tool": "stitch_images",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.08758212020620704
+    },
+    {
+     "tool": "evaluate_stitch",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.009579454082995653
+    },
+    {
+     "tool": "save_artifacts",
+     "cache_status": "bypass",
+     "success": true,
+     "duration_s": 0.09579693712294102
+    }
+   ],
+   "cache_delta": {
+    "hits": 0,
+    "misses": 8,
+    "writes": 8,
+    "read_errors": 0,
+    "version_mismatches": 0,
+    "unsupported": 0
+   },
+   "outputs": {
+    "keypoint_counts": [
+     1500,
+     1500
+    ],
+    "good_match_count": 98,
+    "inlier_count": 9,
+    "panorama_size": [
+     1600,
+     1004
+    ],
+    "panorama_path": "/tmp/erixnet_stage0/bench_official/runs/agent_panorama_447b6f26.png",
+    "quality_pass": false,
+    "panorama_sha256": "9bef5b9b2c3bffcc0c91f365561912e7d7f6d27b32b0cac2f2246b60ce088936"
+   }
+  },
+  "no_cache": {
+   "success": true,
+   "total_time_s": 0.3498184150084853,
+   "steps": 10,
+   "error": null,
+   "final_answer": "拼接完成：panorama 1600x1004，輸出 /tmp/erixnet_stage0/bench_official/runs/agent_panorama_cce631ba.png 品質評估 quality_pass=False。",
+   "per_tool": [
+    {
+     "tool": "acquire_photo_pair",
+     "cache_status": "disabled",
+     "success": true,
+     "duration_s": 0.03315065009519458
+    },
+    {
+     "tool": "inspect_image",
+     "cache_status": "disabled",
+     "success": true,
+     "duration_s": 0.014673769939690828
+    },
+    {
+     "tool": "inspect_image",
+     "cache_status": "disabled",
+     "success": true,
+     "duration_s": 0.013653466943651438
+    },
+    {
+     "tool": "detect_keypoints",
+     "cache_status": "disabled",
+     "success": true,
+     "duration_s": 0.02400812692940235
+    },
+    {
+     "tool": "detect_keypoints",
+     "cache_status": "disabled",
+     "success": true,
+     "duration_s": 0.02477827575057745
+    },
+    {
+     "tool": "match_features",
+     "cache_status": "disabled",
+     "success": true,
+     "duration_s": 0.0035866177640855312
+    },
+    {
+     "tool": "estimate_homography",
+     "cache_status": "disabled",
+     "success": true,
+     "duration_s": 0.020366362761706114
+    },
+    {
+     "tool": "stitch_images",
+     "cache_status": "disabled",
+     "success": true,
+     "duration_s": 0.08463822631165385
+    },
+    {
+     "tool": "evaluate_stitch",
+     "cache_status": "disabled",
+     "success": true,
+     "duration_s": 0.010046869050711393
+    },
+    {
+     "tool": "save_artifacts",
+     "cache_status": "disabled",
+     "success": true,
+     "duration_s": 0.10103128384798765
+    }
+   ],
+   "cache_delta": {
+    "hits": 0,
+    "misses": 0,
+    "writes": 0,
+    "read_errors": 0,
+    "version_mismatches": 0,
+    "unsupported": 0
+   },
+   "outputs": {
+    "keypoint_counts": [
+     1500,
+     1500
+    ],
+    "good_match_count": 98,
+    "inlier_count": 9,
+    "panorama_size": [
+     1600,
+     1004
+    ],
+    "panorama_path": "/tmp/erixnet_stage0/bench_official/runs/agent_panorama_cce631ba.png",
+    "quality_pass": false,
+    "panorama_sha256": "9bef5b9b2c3bffcc0c91f365561912e7d7f6d27b32b0cac2f2246b60ce088936"
+   }
+  },
+  "cold_cache": {
+   "success": true,
+   "total_time_s": 0.43151095090433955,
+   "steps": 10,
+   "error": null,
+   "final_answer": "拼接完成：panorama 1600x1004，輸出 /tmp/erixnet_stage0/bench_official/runs/agent_panorama_a0d67b02.png 品質評估 quality_pass=False。",
+   "per_tool": [
+    {
+     "tool": "acquire_photo_pair",
+     "cache_status": "bypass",
+     "success": true,
+     "duration_s": 0.03414692170917988
+    },
+    {
+     "tool": "inspect_image",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.013047336135059595
+    },
+    {
+     "tool": "inspect_image",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.014503073878586292
+    },
+    {
+     "tool": "detect_keypoints",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.02221632096916437
+    },
+    {
+     "tool": "detect_keypoints",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.02330256812274456
+    },
+    {
+     "tool": "match_features",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.0035405741073191166
+    },
+    {
+     "tool": "estimate_homography",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.020830429159104824
+    },
+    {
+     "tool": "stitch_images",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.0879691019654274
+    },
+    {
+     "tool": "evaluate_stitch",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.010169324930757284
+    },
+    {
+     "tool": "save_artifacts",
+     "cache_status": "bypass",
+     "success": true,
+     "duration_s": 0.10032634763047099
+    }
+   ],
+   "cache_delta": {
+    "hits": 0,
+    "misses": 8,
+    "writes": 8,
+    "read_errors": 0,
+    "version_mismatches": 0,
+    "unsupported": 0
+   },
+   "outputs": {
+    "keypoint_counts": [
+     1500,
+     1500
+    ],
+    "good_match_count": 98,
+    "inlier_count": 9,
+    "panorama_size": [
+     1600,
+     1004
+    ],
+    "panorama_path": "/tmp/erixnet_stage0/bench_official/runs/agent_panorama_a0d67b02.png",
+    "quality_pass": false,
+    "panorama_sha256": "9bef5b9b2c3bffcc0c91f365561912e7d7f6d27b32b0cac2f2246b60ce088936"
+   }
+  },
+  "warm_cache": {
+   "success": true,
+   "total_time_s": 0.2922735922038555,
+   "steps": 10,
+   "error": null,
+   "final_answer": "拼接完成：panorama 1600x1004，輸出 /tmp/erixnet_stage0/bench_official/runs/agent_panorama_98a94062.png 品質評估 quality_pass=False。",
+   "per_tool": [
+    {
+     "tool": "acquire_photo_pair",
+     "cache_status": "bypass",
+     "success": true,
+     "duration_s": 0.03200173517689109
+    },
+    {
+     "tool": "inspect_image",
+     "cache_status": "hit",
+     "success": true,
+     "duration_s": 0.0
+    },
+    {
+     "tool": "inspect_image",
+     "cache_status": "hit",
+     "success": true,
+     "duration_s": 0.0
+    },
+    {
+     "tool": "detect_keypoints",
+     "cache_status": "hit",
+     "success": true,
+     "duration_s": 0.0
+    },
+    {
+     "tool": "detect_keypoints",
+     "cache_status": "hit",
+     "success": true,
+     "duration_s": 0.0
+    },
+    {
+     "tool": "match_features",
+     "cache_status": "hit",
+     "success": true,
+     "duration_s": 0.0
+    },
+    {
+     "tool": "estimate_homography",
+     "cache_status": "hit",
+     "success": true,
+     "duration_s": 0.0
+    },
+    {
+     "tool": "stitch_images",
+     "cache_status": "miss",
+     "success": true,
+     "duration_s": 0.09731425018981099
+    },
+    {
+     "tool": "evaluate_stitch",
+     "cache_status": "hit",
+     "success": true,
+     "duration_s": 0.0
+    },
+    {
+     "tool": "save_artifacts",
+     "cache_status": "bypass",
+     "success": true,
+     "duration_s": 0.10450889403000474
+    }
+   ],
+   "cache_delta": {
+    "hits": 7,
+    "misses": 1,
+    "writes": 1,
+    "read_errors": 0,
+    "version_mismatches": 0,
+    "unsupported": 0
+   },
+   "outputs": {
+    "keypoint_counts": [
+     1500,
+     1500
+    ],
+    "good_match_count": 98,
+    "inlier_count": 9,
+    "panorama_size": [
+     1600,
+     1004
+    ],
+    "panorama_path": "/tmp/erixnet_stage0/bench_official/runs/agent_panorama_98a94062.png",
+    "quality_pass": false,
+    "panorama_sha256": "9bef5b9b2c3bffcc0c91f365561912e7d7f6d27b32b0cac2f2246b60ce088936"
+   }
+  }
+ }
+}

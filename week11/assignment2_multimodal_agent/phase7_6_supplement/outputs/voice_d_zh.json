@@ -1,0 +1,33 @@
+{
+ "case": "voice_d_zh",
+ "stt_success": true,
+ "stt_text_verbatim": "请帮我拼接这两张图片,并停估拼接结果。",
+ "stt_language": "zh",
+ "r_stt_success": true,
+ "r_transcription": "请帮我拼接这两张图片,并停估拼接结果。",
+ "r_language": "zh",
+ "task_success": true,
+ "final_state": "COMPLETED",
+ "tools": [
+  "inspect_image",
+  "inspect_image",
+  "detect_keypoints",
+  "detect_keypoints",
+  "match_features",
+  "estimate_homography",
+  "stitch_images"
+ ],
+ "agent_error": null,
+ "panorama_path": "/home/emily/.hermes/cache/scratch/supp_voice_d_zh_5grf1d_7/work/agent_panorama_155a9cf9.png",
+ "panorama_decodable": true,
+ "tts_success": true,
+ "tts_audio_path": "/home/emily/.hermes/cache/scratch/supp_voice_d_zh_5grf1d_7/tts/response_cmn_20261126_152800.wav",
+ "tts_decodable": "PCM_16",
+ "speech_text": "拼接完成：panorama 4000x2378，輸出 （檔案路徑） 影像處理任務已完成。輸出檔案為 agent_panorama_155a9cf9.png。",
+ "response_text": "拼接完成：panorama 4000x2378，輸出 /home/emily/.hermes/cache/scratch/supp_voice_d_zh_5grf1d_7/work/agent_panorama_155a9cf9.png\n任務狀態：成功\n產物：/home/emily/.hermes/cache/scratch/supp_voice_d_zh_5grf1d_7/work/agent_panorama_155a9cf9.png",
+ "jsonl_events": 15,
+ "task_id": "b3da06b694304725b50336f5f6379b7a",
+ "f7": null,
+ "response_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/outputs/voice_d_zh_response.wav",
+ "panorama_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/outputs/voice_d_zh_panorama.png"
+}

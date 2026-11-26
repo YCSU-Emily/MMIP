@@ -1,0 +1,61 @@
+{
+ "case": "voice_d_en",
+ "stt_success": true,
+ "stt_text_verbatim": "Please stitch these two images and evaluate the result.",
+ "stt_language": "en",
+ "r_stt_success": true,
+ "r_transcription": "Please stitch these two images and evaluate the result.",
+ "r_language": "en",
+ "task_success": true,
+ "final_state": "COMPLETED",
+ "tools": [
+  "inspect_image",
+  "inspect_image",
+  "detect_keypoints",
+  "detect_keypoints",
+  "match_features",
+  "estimate_homography",
+  "stitch_images",
+  "evaluate_stitch"
+ ],
+ "agent_error": null,
+ "panorama_path": "/home/emily/.hermes/cache/scratch/supp_voice_d_en__7mvbokp/work/agent_panorama_f43ab8cf.png",
+ "panorama_decodable": true,
+ "tts_success": true,
+ "tts_audio_path": "/home/emily/.hermes/cache/scratch/supp_voice_d_en__7mvbokp/tts/response_en_20261126_152808.wav",
+ "tts_decodable": "PCM_16",
+ "speech_text": "拼接完成：panorama 4000x2378，輸出 （檔案路徑） 品質評估 quality_pass=True。 影像處理任務已完成。輸出檔案為 agent_panorama_f43ab8cf.png。",
+ "response_text": "拼接完成：panorama 4000x2378，輸出 /home/emily/.hermes/cache/scratch/supp_voice_d_en__7mvbokp/work/agent_panorama_f43ab8cf.png 品質評估 quality_pass=True。\n任務狀態：成功\n產物：/home/emily/.hermes/cache/scratch/supp_voice_d_en__7mvbokp/work/agent_panorama_f43ab8cf.png",
+ "jsonl_events": 17,
+ "task_id": "c6e9ad13d94746269377a230fa69738b",
+ "f7": {
+  "quality_pass": true,
+  "metrics": {
+   "stitching_success": true,
+   "overlap_pixels": 5049805,
+   "canvas_bounds": [
+    0.0,
+    -29.188,
+    4000.0,
+    2348.912
+   ],
+   "panorama_valid": true,
+   "panorama_width": 4000,
+   "panorama_height": 2378,
+   "panorama_pixels": 9512000,
+   "panorama_channels": 3,
+   "valid_pixel_coverage": 0.9602,
+   "good_match_count": 116,
+   "inlier_count": 71,
+   "inlier_ratio": 0.6121,
+   "gates": {
+    "nonempty_panorama": true,
+    "minimum_good_matches": true,
+    "minimum_inlier_ratio": true,
+    "minimum_panorama_pixels": true
+   }
+  }
+ },
+ "response_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/outputs/voice_d_en_response.wav",
+ "panorama_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/outputs/voice_d_en_panorama.png"
+}

@@ -1,0 +1,37 @@
+{
+ "task_id": "c7e7126d48e143109271fad277ecbc16",
+ "events_total": 17,
+ "event_types": [
+  "state_transition",
+  "task_result",
+  "tool_execution",
+  "voice_stage"
+ ],
+ "state_transitions": [
+  {
+   "from": "IDLE",
+   "to": "RECEIVED",
+   "reason": "request received"
+  },
+  {
+   "from": "RECEIVED",
+   "to": "PLANNING",
+   "reason": "image context resolved via known_inputs"
+  },
+  {
+   "from": "PLANNING",
+   "to": "EXECUTING",
+   "reason": "agent execution started"
+  },
+  {
+   "from": "EXECUTING",
+   "to": "EVALUATING",
+   "reason": "evaluate_stitch executed in agent trace"
+  },
+  {
+   "from": "EVALUATING",
+   "to": "COMPLETED",
+   "reason": "拼接完成：panorama 4000x2378，輸出 /home/emily/.hermes/cache/scratch/supp_hv_human_zh_natural_w85gbhbl/work/agent_panorama_d4bbd8ce.png 品質評估 quality_pass=True。"
+  }
+ ]
+}

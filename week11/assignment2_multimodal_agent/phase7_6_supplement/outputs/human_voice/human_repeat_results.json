@@ -1,0 +1,25 @@
+{
+ "run": "repeat_of_human_zh_natural",
+ "task_success": true,
+ "final_state": "COMPLETED",
+ "task_id": "27a32e6c1933491d96b4b8a725b92a17",
+ "tools": [
+  "inspect_image",
+  "inspect_image",
+  "detect_keypoints",
+  "detect_keypoints",
+  "match_features",
+  "estimate_homography",
+  "stitch_images",
+  "evaluate_stitch"
+ ],
+ "panorama": "/home/emily/.hermes/cache/scratch/supp_hv_repeat_ho36yu6w/work/agent_panorama_1f187a03.png",
+ "panorama_decodable": true,
+ "tts_success": true,
+ "response_decodable": "PCM_16",
+ "jsonl_events": 17,
+ "f7_quality_pass": true,
+ "cache_call1": "miss",
+ "cache_call2": "hit",
+ "cache_same_pano": true
+}

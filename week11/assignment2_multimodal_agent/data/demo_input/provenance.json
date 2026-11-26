@@ -1,0 +1,21 @@
+{
+  "type": "synthetic",
+  "user_data": false,
+  "purpose": "Phase 7.6 demo E2E images. NOT real user photos. Replace with two real overlapping photos (see docs/phase7_6_final_validation.md) for the final Real Image E2E.",
+  "generator": "numpy default_rng(7) uniform 0-255 BGR, 96x128 px; right image = left image rolled +12 px horizontally (genuine overlap for feature matching)",
+  "created": "2026-11-26",
+  "images": {
+    "synthetic_left.png": {
+      "width": 96,
+      "height": 128,
+      "file_size_bytes": 37118,
+      "orb_keypoint_count": 284
+    },
+    "synthetic_right.png": {
+      "width": 96,
+      "height": 128,
+      "file_size_bytes": 37118,
+      "orb_keypoint_count": 278
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+ "quality": {
+  "human_en_command": {
+   "file": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/voice_samples/human/converted/human_en_command_16k.wav",
+   "sample_rate": 16000,
+   "channels": 1,
+   "subtype": "PCM_16",
+   "duration_s": 6.548,
+   "peak": 0.21286,
+   "rms": 0.022876,
+   "silent": false,
+   "samples_ge_0.999": 0,
+   "clipping_suspected": false,
+   "decodable": true
+  },
+  "human_zh_command": {
+   "file": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/voice_samples/human/converted/human_zh_command_16k.wav",
+   "sample_rate": 16000,
+   "channels": 1,
+   "subtype": "PCM_16",
+   "duration_s": 5.3533,
+   "peak": 0.16217,
+   "rms": 0.023261,
+   "silent": false,
+   "samples_ge_0.999": 0,
+   "clipping_suspected": false,
+   "decodable": true
+  },
+  "human_zh_natural": {
+   "file": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/voice_samples/human/converted/human_zh_natural_16k.wav",
+   "sample_rate": 16000,
+   "channels": 1,
+   "subtype": "PCM_16",
+   "duration_s": 7.5507,
+   "peak": 0.186951,
+   "rms": 0.022555,
+   "silent": false,
+   "samples_ge_0.999": 0,
+   "clipping_suspected": false,
+   "decodable": true
+  }
+ },
+ "stt": {
+  "human_en_command": {
+   "success": true,
+   "text": "Please stitch these two images and evaluate the stitching quality.",
+   "language": "en",
+   "inference_s": 3.349
+  },
+  "human_zh_command": {
+   "success": true,
+   "text": "请帮我拼接这两张图片并评估拼接结果",
+   "language": "zh",
+   "inference_s": 2.776
+  },
+  "human_zh_natural": {
+   "success": true,
+   "text": "我想把這兩張照片合併成一張全景圖然後幫我檢查拼接品質",
+   "language": "zh",
+   "inference_s": 2.849
+  }
+ }
+}

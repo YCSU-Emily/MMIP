@@ -1,0 +1,163 @@
+{
+ "human_en_command": {
+  "case": "human_en_command",
+  "stt_text_verbatim": "Please stitch these two images and evaluate the stitching quality.",
+  "stt_language": "en",
+  "stt_success": true,
+  "task_id": "5d8afeaa34bc4f3398c0960b553a287e",
+  "task_success": true,
+  "final_state": "COMPLETED",
+  "tools": [
+   "inspect_image",
+   "inspect_image",
+   "detect_keypoints",
+   "detect_keypoints",
+   "match_features",
+   "estimate_homography",
+   "stitch_images",
+   "evaluate_stitch"
+  ],
+  "agent_error": null,
+  "panorama_path": "/home/emily/.hermes/cache/scratch/supp_hv_human_en_command_d6m49p3g/work/agent_panorama_d93624e9.png",
+  "panorama_decodable": true,
+  "tts_success": true,
+  "tts_audio_path": "/home/emily/.hermes/cache/scratch/supp_hv_human_en_command_d6m49p3g/tts/response_en_20261126_154713.wav",
+  "speech_text": "拼接完成：panorama 4000x2378，輸出 （檔案路徑） 品質評估 quality_pass=True。 影像處理任務已完成。輸出檔案為 agent_panorama_d93624e9.png。",
+  "response_text": "拼接完成：panorama 4000x2378，輸出 /home/emily/.hermes/cache/scratch/supp_hv_human_en_command_d6m49p3g/work/agent_panorama_d93624e9.png 品質評估 quality_pass=True。\n任務狀態：成功\n產物：/home/emily/.hermes/cache/scratch/supp_hv_human_en_command_d6m49p3g/work/agent_panorama_d93624e9.png",
+  "jsonl_events": 17,
+  "f7": {
+   "quality_pass": true,
+   "metrics": {
+    "stitching_success": true,
+    "overlap_pixels": 5049805,
+    "canvas_bounds": [
+     0.0,
+     -29.188,
+     4000.0,
+     2348.912
+    ],
+    "panorama_valid": true,
+    "panorama_width": 4000,
+    "panorama_height": 2378,
+    "panorama_pixels": 9512000,
+    "panorama_channels": 3,
+    "valid_pixel_coverage": 0.9602,
+    "good_match_count": 116,
+    "inlier_count": 71,
+    "inlier_ratio": 0.6121,
+    "gates": {
+     "nonempty_panorama": true,
+     "minimum_good_matches": true,
+     "minimum_inlier_ratio": true,
+     "minimum_panorama_pixels": true
+    }
+   }
+  },
+  "response_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/outputs/human_voice/human_en_command_response.wav",
+  "response_decodable": {
+   "samplerate": 22050,
+   "subtype": "PCM_16",
+   "duration_s": 35.277
+  },
+  "panorama_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/outputs/human_voice/human_en_command_panorama.png",
+  "jsonl_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/logs/human_voice/human_en_command.jsonl"
+ },
+ "human_zh_command": {
+  "case": "human_zh_command",
+  "stt_text_verbatim": "请帮我拼接这两张图片并评估拼接结果",
+  "stt_language": "zh",
+  "stt_success": true,
+  "task_id": "23242e052a7b4c9ca21e383fb6a6708a",
+  "task_success": true,
+  "final_state": "COMPLETED",
+  "tools": [
+   "inspect_image",
+   "inspect_image",
+   "detect_keypoints",
+   "detect_keypoints",
+   "match_features",
+   "estimate_homography",
+   "stitch_images"
+  ],
+  "agent_error": null,
+  "panorama_path": "/home/emily/.hermes/cache/scratch/supp_hv_human_zh_command_7d8tzjqv/work/agent_panorama_6ee65502.png",
+  "panorama_decodable": true,
+  "tts_success": true,
+  "tts_audio_path": "/home/emily/.hermes/cache/scratch/supp_hv_human_zh_command_7d8tzjqv/tts/response_cmn_20261126_154720.wav",
+  "speech_text": "拼接完成：panorama 4000x2378，輸出 （檔案路徑） 影像處理任務已完成。輸出檔案為 agent_panorama_6ee65502.png。",
+  "response_text": "拼接完成：panorama 4000x2378，輸出 /home/emily/.hermes/cache/scratch/supp_hv_human_zh_command_7d8tzjqv/work/agent_panorama_6ee65502.png\n任務狀態：成功\n產物：/home/emily/.hermes/cache/scratch/supp_hv_human_zh_command_7d8tzjqv/work/agent_panorama_6ee65502.png",
+  "jsonl_events": 15,
+  "f7": null,
+  "response_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/outputs/human_voice/human_zh_command_response.wav",
+  "response_decodable": {
+   "samplerate": 22050,
+   "subtype": "PCM_16",
+   "duration_s": 19.459
+  },
+  "panorama_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/outputs/human_voice/human_zh_command_panorama.png",
+  "jsonl_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/logs/human_voice/human_zh_command.jsonl"
+ },
+ "human_zh_natural": {
+  "case": "human_zh_natural",
+  "stt_text_verbatim": "我想把這兩張照片合併成一張全景圖然後幫我檢查拼接品質",
+  "stt_language": "zh",
+  "stt_success": true,
+  "task_id": "c7e7126d48e143109271fad277ecbc16",
+  "task_success": true,
+  "final_state": "COMPLETED",
+  "tools": [
+   "inspect_image",
+   "inspect_image",
+   "detect_keypoints",
+   "detect_keypoints",
+   "match_features",
+   "estimate_homography",
+   "stitch_images",
+   "evaluate_stitch"
+  ],
+  "agent_error": null,
+  "panorama_path": "/home/emily/.hermes/cache/scratch/supp_hv_human_zh_natural_w85gbhbl/work/agent_panorama_d4bbd8ce.png",
+  "panorama_decodable": true,
+  "tts_success": true,
+  "tts_audio_path": "/home/emily/.hermes/cache/scratch/supp_hv_human_zh_natural_w85gbhbl/tts/response_cmn_20261126_154728.wav",
+  "speech_text": "拼接完成：panorama 4000x2378，輸出 （檔案路徑） 品質評估 quality_pass=True。 影像處理任務已完成。輸出檔案為 agent_panorama_d4bbd8ce.png。",
+  "response_text": "拼接完成：panorama 4000x2378，輸出 /home/emily/.hermes/cache/scratch/supp_hv_human_zh_natural_w85gbhbl/work/agent_panorama_d4bbd8ce.png 品質評估 quality_pass=True。\n任務狀態：成功\n產物：/home/emily/.hermes/cache/scratch/supp_hv_human_zh_natural_w85gbhbl/work/agent_panorama_d4bbd8ce.png",
+  "jsonl_events": 17,
+  "f7": {
+   "quality_pass": true,
+   "metrics": {
+    "stitching_success": true,
+    "overlap_pixels": 5049805,
+    "canvas_bounds": [
+     0.0,
+     -29.188,
+     4000.0,
+     2348.912
+    ],
+    "panorama_valid": true,
+    "panorama_width": 4000,
+    "panorama_height": 2378,
+    "panorama_pixels": 9512000,
+    "panorama_channels": 3,
+    "valid_pixel_coverage": 0.9602,
+    "good_match_count": 116,
+    "inlier_count": 71,
+    "inlier_ratio": 0.6121,
+    "gates": {
+     "nonempty_panorama": true,
+     "minimum_good_matches": true,
+     "minimum_inlier_ratio": true,
+     "minimum_panorama_pixels": true
+    }
+   }
+  },
+  "response_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/outputs/human_voice/human_zh_natural_response.wav",
+  "response_decodable": {
+   "samplerate": 22050,
+   "subtype": "PCM_16",
+   "duration_s": 21.415
+  },
+  "panorama_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/outputs/human_voice/human_zh_natural_panorama.png",
+  "jsonl_copy": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/logs/human_voice/human_zh_natural.jsonl"
+ }
+}

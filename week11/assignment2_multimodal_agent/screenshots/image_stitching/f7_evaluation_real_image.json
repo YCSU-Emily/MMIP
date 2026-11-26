@@ -1,0 +1,44 @@
+{
+ "note": "Phase 7.6 supplement Task C official run (human-independent text task on real photos)",
+ "panorama": null,
+ "f7": {
+  "quality_pass": true,
+  "metrics": {
+   "stitching_success": true,
+   "overlap_pixels": 5049805,
+   "canvas_bounds": [
+    0.0,
+    -29.188,
+    4000.0,
+    2348.912
+   ],
+   "panorama_valid": true,
+   "panorama_width": 4000,
+   "panorama_height": 2378,
+   "panorama_pixels": 9512000,
+   "panorama_channels": 3,
+   "valid_pixel_coverage": 0.9602,
+   "good_match_count": 116,
+   "inlier_count": 71,
+   "inlier_ratio": 0.6121,
+   "gates": {
+    "nonempty_panorama": true,
+    "minimum_good_matches": true,
+    "minimum_inlier_ratio": true,
+    "minimum_panorama_pixels": true
+   }
+  }
+ },
+ "tools": [
+  "inspect_image",
+  "inspect_image",
+  "detect_keypoints",
+  "detect_keypoints",
+  "match_features",
+  "estimate_homography",
+  "stitch_images",
+  "evaluate_stitch"
+ ],
+ "final_state": "COMPLETED",
+ "jsonl_events": 18
+}

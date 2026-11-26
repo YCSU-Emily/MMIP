@@ -1,0 +1,34 @@
+# EriXNet A2 submission — keep evidence, exclude local scratch
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local caches / scratch (never part of the assignment)
+cache_data/
+benchmarks/
+garbage_out.wav
+
+# Safety backups of frozen core (kept locally; only the SHA baseline is pushed)
+backup_phase2/
+backup_phase4/
+backup_phase5/
+backup_phase6/
+backup_phase7/
+backup_phase75/
+backup_phase76/*
+!backup_phase76/phase76_baseline.sha256
+
+# Working / temporary artifacts
+artifacts.py.before_dmatch_hotfix_20261126_104616
+README.md.bak.*
+README.md.before_final_*
+screenshots/functions/_stitch_evidence/
+
+# Phase 7.6 supplement: keep audio, images, logs, docs, JSON results;
+# exclude the large duplicated panorama PNGs (official copies live in
+# screenshots/ for the README)
+phase7_6_supplement/outputs/*.png
+phase7_6_supplement/outputs/human_voice/*_panorama.png
+phase7_6_supplement/outputs/human_voice/*_response.wav

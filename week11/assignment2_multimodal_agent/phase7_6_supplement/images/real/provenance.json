@@ -1,0 +1,55 @@
+{
+  "images": {
+    "real_left.jpg": {
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/%E5%8F%B0%E5%8C%97%E5%B8%82%E5%8D%97%E4%BA%AC%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B5_-_panoramio_%282%29.jpg",
+      "source_site": "Wikimedia Commons",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8C%97%E5%B8%82%E5%8D%97%E4%BA%AC%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B5_-_panoramio_(2).jpg",
+      "author": "Tianmu peter (panoramio user 1154423, via web.archive.org link)",
+      "license": "CC BY 3.0",
+      "download_time_utc": "2026-11-26T07:26:00Z",
+      "original_filename": "台北市南京東路一段 - panoramio (2).jpg",
+      "sha256": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b",
+      "sha256_verified_against_upstream": true,
+      "is_real_photo": true,
+      "is_ai_generated": false,
+      "is_same_scene_as_partner": true,
+      "width": 4000,
+      "height": 2248,
+      "file_size_bytes": 2200907,
+      "unmodified": true
+    },
+    "real_right.jpg": {
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/%E5%8F%B0%E5%8C%97%E5%B8%82%E5%8D%97%E4%BA%AC%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B5_-_panoramio_%283%29.jpg",
+      "source_site": "Wikimedia Commons",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8C%97%E5%B8%82%E5%8D%97%E4%BA%AC%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B5_-_panoramio_(3).jpg",
+      "author": "Tianmu peter (panoramio user 1154423, via web.archive.org link)",
+      "license": "CC BY 3.0",
+      "download_time_utc": "2026-11-26T07:26:00Z",
+      "original_filename": "台北市南京東路一段 - panoramio (3).jpg",
+      "sha256": "ffb8a6512a79a0a18aac426f25832584eb473f624a9e1a3f257a71cca392a454",
+      "sha256_verified_against_upstream": true,
+      "is_real_photo": true,
+      "is_ai_generated": false,
+      "is_same_scene_as_partner": true,
+      "width": 4000,
+      "height": 2248,
+      "file_size_bytes": 2209778,
+      "unmodified": true
+    }
+  },
+  "scene": {
+    "description": "Two consecutive frames (2) and (3) of the same panoramio street series of Nanjing East Road Section 1 (南京東路一段), Taipei, by the same photographer (Tianmu peter) walking the same street. Both frames show the same block: the grey tower with numbered floor plates on the left, the brown/teal office building with the green '鄭紹隆整形外科 5F' sign, and the row of storefronts (時尚魅力診所, 彌滿韓國料理, Diffa). Visually verified: the right frame is the same street from a slightly different position, sharing the same buildings (approx. 40-50% overlap). No pixels were cropped, resized, or altered — files are byte-identical to the upstream originals (SHA-256 verified).",
+    "expected_overlap": "same street block, consecutive same-session frames"
+  },
+  "precheck_frozen_tools": {
+    "orb_keypoints": [1500, 1500],
+    "good_matches": 116,
+    "homography_success": true,
+    "inlier_count": 71
+  },
+  "rejected_candidates": {
+    "tai_1_2_basketball": "same scene but moving subjects + viewpoint shift -> F6 degenerate homography (canvas 36312x21158 > 40MP cap); rejected per spec (do not force a pass)",
+    "sun_moon_lake_dec2024": "same series but <=10 inliers (insufficient overlap)",
+    "note": "multiple other pairs also failed the inlier bar; this pair is the first to pass both the pre-check (71 inliers) and the full F1-F7 agent execution"
+  }
+}
