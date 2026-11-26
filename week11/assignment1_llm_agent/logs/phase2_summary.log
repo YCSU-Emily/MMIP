@@ -1,0 +1,93 @@
+========================================================================
+EriXNet Assignment 1 - Phase 2 SUMMARY (generated 2026-11-26 CST)
+========================================================================
+
+--- 1. unit tests (Phase 1 + Phase 2 suite) ---
+Ran 76 tests in 0.009s
+
+OK
+
+--- 2. final results of the three real ReAct tasks ---
+EriXNet Assignment 1 - Phase 2: final results of the three real tasks
+========================================================================
+[Task 1 / Prompt A]  react_task1_prompt_a.jsonl
+  status: completed | steps: 5 | llm_gen: 498.77s | total: 502.62s
+  tool calls: ['search_local_files', 'read_text_file', 'analyze_text', 'analyze_text']
+  final answer:
+    這個專案的主要目的是建立一個氣象追蹤器。主要元件包括：
+    
+    1. `collector.py` — 用來讀取每日的溫度和濕度樣本。
+    2. `report.py` — 計算平均值並寫出摘要。
+    3. `notes.txt` — 對於團隊的研究筆記。
+    
+    目前的開發進度如下：
+    - 所有測量結果都儲存在 `experiment_data.txt` 文件中。
+    - 測量單位為攝氏度（C）和百分比（%）。
+------------------------------------------------------------------------
+[Task 1 / Prompt B]  react_task1_prompt_b.jsonl
+  status: completed | steps: 5 | llm_gen: 558.54s | total: 562.05s
+  tool calls: ['search_local_files', 'read_text_file', 'analyze_text', 'analyze_text']
+  final answer:
+    EriXNet Weather Tracker — Project README (test document)
+    
+    ### 目的
+    此文件用作測試數據，以供 Assignment 1 的代理機器人搜索、閱讀和分析。它是一個真實的 README，用於展示代理機器人的功能。
+    
+    ### 主要模組
+    1. `collector.py` — 读取每日温度和湿度样本。
+    2. `report.py` — 计算平均值并写入总结。
+    3. `notes.txt` — 团队的研究笔记。
+    
+    ### 状态
+    - 所有测量数据存储在 `experiment_data.txt` 文件中。
+    - 温度以摄氏度（C）记录。
+    - 湿度以百分比（%）记录。
+    - 周平均温度为 `experiment_data.txt` 中的数据计算得出。
+------------------------------------------------------------------------
+[Task 2]  react_task2.jsonl
+  status: completed | steps: 6 | llm_gen: 381.51s | total: 381.53s
+  tool calls: ['get_current_datetime', 'get_current_datetime', 'search_local_files', 'read_text_file', 'calculate']
+  final answer:
+    目前的日期和時間是2026年11月26日星期四00:00:41 CST。在專案中找到一個名為experiment_data.txt的文件，其中包含了實驗數據。該文件包含七天的溫度和濕度樣本（攝氏度 / 百分比），並且週末的樣本是E006和E007。計算得出的平均溫度為21.24°C。
+------------------------------------------------------------------------
+show_final_results done
+
+--- 3. tool-usage statistics (all five functions) ---
+EriXNet Assignment 1 - Phase 2: real ReAct tool-usage statistics
+========================================================================
+  react_task1_prompt_a.jsonl: steps=5 status=completed tools={'search_local_files': 1, 'read_text_file': 1, 'analyze_text': 2} tool_errors=0
+  react_task1_prompt_b.jsonl: steps=5 status=completed tools={'search_local_files': 1, 'read_text_file': 1, 'analyze_text': 2} tool_errors=0
+  react_task2.jsonl: steps=6 status=completed tools={'get_current_datetime': 2, 'search_local_files': 1, 'read_text_file': 1, 'calculate': 1} tool_errors=0
+------------------------------------------------------------------------
+total tool calls across the three real tasks:
+  analyze_text             4   [OK ]
+  calculate                1   [OK ]
+  get_current_datetime     2   [OK ]
+  read_text_file           3   [OK ]
+  search_local_files       3   [OK ]
+------------------------------------------------------------------------
+functions used by real ReAct runs: 5/5
+all five functions used: YES
+usage stats done
+
+--- 4. run history (iteration record, all runs preserved) ---
+run1 baseline (logs/*_run1_baseline*): generic prompt. t1a completed but
+  hallucinated (no docs read); t1b hit max_steps (keyword loop); t2
+  failed_parse (model omitted 'arguments' for zero-arg function).
+  Fixes: parser defaults missing 'arguments' to {}; workspace context +
+  document-first rules added to system prompt (react_prompts.py).
+run2 (logs/*_run2*): t2 COMPLETED (avg 21.24C); t1a tool behavior correct
+  but final answer JSON rejected (raw newlines in string); t1b still looped
+  on multi-word keywords.
+  Fixes: strict=False JSON fallback in parser; search-no-match hint wrapper;
+  short-single-word-keyword rule in system prompt.
+run3 (logs/*_run3*): t1a COMPLETED, t2 COMPLETED, t1b failed_parse
+  (final answer truncated at 128 tokens mid-JSON-string).
+  Fix: adaptive retry with 2x token budget (capped 512) on parse failure.
+t1b final (logs/phase2_t1b_final.log): t1b COMPLETED with real README content.
+
+--- 5. system state (during t1b final run, from its log) ---
+GPU before: 28919 MiB, 3182 MiB, 87 %
+GPU after:  28903 MiB, 3199 MiB, 0 %
+
+phase2 summary done

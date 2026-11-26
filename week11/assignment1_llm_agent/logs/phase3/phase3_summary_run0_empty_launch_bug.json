@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-11-26T01:04:02+08:00",
+  "task_prompt": "請搜尋專案中的研究筆記，找到介紹 ReAct 的文件，讀取內容，並整理 ReAct 的核心概念、執行流程及其在 AI Agent 中的用途。答案必須根據實際文件內容，不可以自行編造。",
+  "limits": {
+    "max_steps": 4,
+    "max_new_tokens": 128,
+    "temperature": 0.0
+  },
+  "model_a": {
+    "name": "Qwen2.5-3B-Instruct (local, CPU bf16)",
+    "backend": "LocalTransformersBackend (transformers, CPU bf16)",
+    "load_seconds": null
+  },
+  "model_b": {
+    "note": "not used in this run"
+  },
+  "tests": [],
+  "wall_seconds": 0.0
+}

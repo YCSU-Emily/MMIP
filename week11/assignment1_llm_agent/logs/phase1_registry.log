@@ -1,0 +1,15 @@
+EriXNet Assignment 1 - Function Registry (5 registered functions)
+  --------------------------------------------------------------------
+  1. analyze_text           args: text   :: Analyze a text: character/word/line/sentence counts 
+  2. calculate              args: expression   :: Safely evaluate a numeric arithmetic expression (+ -
+  3. get_current_datetime   args: (none)   :: Get the current local date and time as a structured 
+  4. read_text_file         args: file_path   :: Read a UTF-8 text file that is located inside the As
+  5. search_local_files     args: directory, keyword   :: Search for files under a directory (inside the Assig
+dispatch via registry.call():
+  call('calculate', {'expression': '6*7'}) -> success=True :: 42
+  call('get_current_datetime', {}) -> success=True :: {"datetime": "2026-11-25T22:47:38+08:00", "date": "2026-
+  call('analyze_text', {'text': 'tool tool loop'}) -> success=True :: {"characters": 14, "characters_no_spaces": 12, "words": 
+  call('no_such_function', {}) -> success=False :: unknown function 'no_such_function'. Available: analyze_text, calculate, get_c
+  call('calculate', {}) -> success=False :: missing required argument 'expression' for calculate
+to_openai_tools() export: 5 function entries
+registry demo done

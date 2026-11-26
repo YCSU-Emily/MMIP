@@ -1,0 +1,30 @@
+GPU before: 28969 MiB, 3132 MiB, 2 %
+backend: qwen2.5-3b-instruct-local | device: cpu | max_steps per task: see TASKS
+[t1a] TASK: 請幫我整理這個專案主要在做什麼、有哪些主要元件，以及目前的開發進度。
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 12966.04it/s]
+[step 1/5] search_local_files {"directory": ".", "keyword": "主要"} -> success
+[step 2/5] analyze_text {"text": "[\"請幫我整理這個專案主要在做什麼、有哪些主要元件，以及目前的開發進度。\"]"} -> success
+[step 3/5] analyze_text {"text": "[\"有哪些主要元件，以及目前的開發進度。\"]"} -> success
+[step 4/5] search_local_files {"directory": "src", "keyword": "主要"} -> success
+[final] 專案的主要內容包括整理專案的目標、主要元件以及目前的開發進度。主要元件可能包括前端和後端的程式碼、資料庫設計、API接口等。根據目前的開發進度，似乎已經完成了部分工作，但仍有待進一步整理和確認。
+[done] status=completed steps=5 llm_gen=264.5s total=269.1s
+[t1a] log -> logs/react_task1_prompt_a.jsonl
+[t1b] TASK: 假設我要接手這個專案，請閱讀相關說明文件，告訴我它的目的、主要模組和目前狀態，最後整理成一份摘要。
+[step 1/5] read_text_file {"file_path": "./project_description.txt"} -> error
+[step 2/5] read_text_file {"file_path": "./project_description.md"} -> error
+[step 3/5] search_local_files {"directory": "./", "keyword": "project_description"} -> success
+[step 4/5] search_local_files {"directory": "./", "keyword": "project_description"} -> success
+[step 5/5] analyze_text {"text": "[step 1/5] read_text_file {\"file_path\": \"./project_description.txt\ -> success
+[done] status=max_steps steps=5 llm_gen=217.7s total=217.8s
+[t1b] log -> logs/react_task1_prompt_b.jsonl
+[t2] TASK: 請幫我確認目前日期時間，搜尋專案中的實驗數據文件，讀取數值並計算平均值，最後告訴我分析結果。
+[step 1/7] PARSE FAILED: tool action needs 'arguments' as a JSON object
+[done] status=failed_parse steps=1 llm_gen=77.3s total=77.3s
+[t2] log -> logs/react_task2.jsonl
+GPU after:  28926 MiB, 3176 MiB, 14 %
+SUMMARY
+  t1a: status=completed steps=5 llm_gen=264.46s total=269.1s tools=['search_local_files', 'analyze_text', 'analyze_text', 'search_local_files']
+      final: 專案的主要內容包括整理專案的目標、主要元件以及目前的開發進度。主要元件可能包括前端和後端的程式碼、資料庫設計、API接口等。根據目前的開發進度，似乎已經完成了部分工作，但仍有待進一步整理和確認。
+  t1b: status=max_steps steps=5 llm_gen=217.74s total=217.75s tools=['read_text_file', 'read_text_file', 'search_local_files', 'search_local_files', 'analyze_text']
+  t2: status=failed_parse steps=1 llm_gen=77.29s total=77.29s tools=[]
+wall clock for this run: 564.2s

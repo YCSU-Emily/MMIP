@@ -1,0 +1,84 @@
+test_parse_final_plain (tests.test_react.TestParse.test_parse_final_plain) ... ok
+test_parse_final_with_raw_newlines_in_string (tests.test_react.TestParse.test_parse_final_with_raw_newlines_in_string) ... ok
+test_parse_final_with_trailing_text (tests.test_react.TestParse.test_parse_final_with_trailing_text) ... ok
+test_parse_invalid_cases (tests.test_react.TestParse.test_parse_invalid_cases) ... ok
+test_parse_tool_missing_arguments_defaults_to_empty (tests.test_react.TestParse.test_parse_tool_missing_arguments_defaults_to_empty) ... ok
+test_parse_tool_plain (tests.test_react.TestParse.test_parse_tool_plain) ... ok
+test_parse_tool_with_code_fence (tests.test_react.TestParse.test_parse_tool_with_code_fence) ... ok
+test_parse_tool_with_surrounding_text (tests.test_react.TestParse.test_parse_tool_with_surrounding_text) ... ok
+test_completion_status (tests.test_react.TestReactLoop.test_completion_status) ... ok
+test_invalid_arguments_error (tests.test_react.TestReactLoop.test_invalid_arguments_error) ... ok
+test_invalid_json_exhausted (tests.test_react.TestReactLoop.test_invalid_json_exhausted) ... ok
+test_invalid_json_retry_then_success (tests.test_react.TestReactLoop.test_invalid_json_retry_then_success) ... ok
+test_log_completeness (tests.test_react.TestReactLoop.test_log_completeness) ... /home/emily/MMIP/week11/assignment1_llm_agent/tests/test_react.py:196: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/emily/.hermes/cache/scratch/tmpuimo3xhz/run.jsonl' mode='r' encoding='utf-8'>
+  lines = [json.loads(x) for x in open(log, encoding="utf-8")]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_max_steps_stops_loop (tests.test_react.TestReactLoop.test_max_steps_stops_loop) ... ok
+test_observation_returned_to_llm (tests.test_react.TestReactLoop.test_observation_returned_to_llm) ... ok
+test_unknown_function_not_faked (tests.test_react.TestReactLoop.test_unknown_function_not_faked) ... ok
+test_valid_function_call (tests.test_react.TestReactLoop.test_valid_function_call) ... ok
+test_no_eval_or_exec_in_agent_source (tests.test_react.TestSourceSafety.test_no_eval_or_exec_in_agent_source) ... ok
+test_basic_counts (tests.test_tools.TestAnalyzeText.test_basic_counts) ... ok
+test_cjk_text (tests.test_tools.TestAnalyzeText.test_cjk_text) ... ok
+test_empty_and_non_string (tests.test_tools.TestAnalyzeText.test_empty_and_non_string) ... ok
+test_lines_and_sentences (tests.test_tools.TestAnalyzeText.test_lines_and_sentences) ... ok
+test_stopwords_removed (tests.test_tools.TestAnalyzeText.test_stopwords_removed) ... ok
+test_too_long_text_rejected (tests.test_tools.TestAnalyzeText.test_too_long_text_rejected) ... ok
+test_add (tests.test_tools.TestCalculate.test_add) ... ok
+test_division_by_zero (tests.test_tools.TestCalculate.test_division_by_zero) ... ok
+test_division_returns_float (tests.test_tools.TestCalculate.test_division_returns_float) ... ok
+test_empty_expression (tests.test_tools.TestCalculate.test_empty_expression) ... ok
+test_floor_div_and_mod (tests.test_tools.TestCalculate.test_floor_div_and_mod) ... ok
+test_functions_whitelist (tests.test_tools.TestCalculate.test_functions_whitelist) ... ok
+test_invalid_syntax (tests.test_tools.TestCalculate.test_invalid_syntax) ... ok
+test_non_string_input (tests.test_tools.TestCalculate.test_non_string_input) ... ok
+test_power (tests.test_tools.TestCalculate.test_power) ... ok
+test_precedence_and_parentheses (tests.test_tools.TestCalculate.test_precedence_and_parentheses) ... ok
+test_rejects_call_of_unknown_function (tests.test_tools.TestCalculate.test_rejects_call_of_unknown_function) ... ok
+test_rejects_huge_power (tests.test_tools.TestCalculate.test_rejects_huge_power) ... ok
+test_rejects_names_and_attributes (tests.test_tools.TestCalculate.test_rejects_names_and_attributes) ... ok
+test_rejects_too_long_expression (tests.test_tools.TestCalculate.test_rejects_too_long_expression) ... ok
+test_success_flag_and_error_none (tests.test_tools.TestCalculate.test_success_flag_and_error_none) ... ok
+test_unary_minus (tests.test_tools.TestCalculate.test_unary_minus) ... ok
+test_success_returns_structured_fields (tests.test_tools.TestGetCurrentDatetime.test_success_returns_structured_fields) ... ok
+test_values_are_current (tests.test_tools.TestGetCurrentDatetime.test_values_are_current) ... ok
+test_absolute_path_outside_rejected (tests.test_tools.TestReadTextFile.test_absolute_path_outside_rejected) ... ok
+test_directory_is_not_a_file (tests.test_tools.TestReadTextFile.test_directory_is_not_a_file) ... ok
+test_empty_and_non_string_input (tests.test_tools.TestReadTextFile.test_empty_and_non_string_input) ... ok
+test_missing_file (tests.test_tools.TestReadTextFile.test_missing_file) ... ok
+test_path_traversal_rejected (tests.test_tools.TestReadTextFile.test_path_traversal_rejected) ... ok
+test_read_experiment_data (tests.test_tools.TestReadTextFile.test_read_experiment_data) ... ok
+test_read_research_notes (tests.test_tools.TestReadTextFile.test_read_research_notes) ... ok
+test_content_match (tests.test_tools.TestSearchLocalFiles.test_content_match) ... ok
+test_directory_outside_assignment_rejected (tests.test_tools.TestSearchLocalFiles.test_directory_outside_assignment_rejected) ... ok
+test_filename_match_in_data (tests.test_tools.TestSearchLocalFiles.test_filename_match_in_data) ... ok
+test_missing_keyword (tests.test_tools.TestSearchLocalFiles.test_missing_keyword) ... ok
+test_no_match_is_success_with_zero (tests.test_tools.TestSearchLocalFiles.test_no_match_is_success_with_zero) ... ok
+test_nonexistent_directory (tests.test_tools.TestSearchLocalFiles.test_nonexistent_directory) ... ok
+test_relative_subpath_allowed (tests.test_tools.TestSearchLocalFiles.test_relative_subpath_allowed) ... ok
+test_traversal_outside_rejected (tests.test_tools.TestSearchLocalFiles.test_traversal_outside_rejected) ... ok
+test_arguments_must_be_dict (tests.test_registry.TestDispatch.test_arguments_must_be_dict) ... ok
+test_call_analyze_text (tests.test_registry.TestDispatch.test_call_analyze_text) ... ok
+test_call_calculate (tests.test_registry.TestDispatch.test_call_calculate) ... ok
+test_call_get_current_datetime (tests.test_registry.TestDispatch.test_call_get_current_datetime) ... ok
+test_call_search_and_read (tests.test_registry.TestDispatch.test_call_search_and_read) ... ok
+test_missing_required_argument (tests.test_registry.TestDispatch.test_missing_required_argument) ... ok
+test_openai_tools_export (tests.test_registry.TestDispatch.test_openai_tools_export) ... ok
+test_tool_error_propagates_as_data (tests.test_registry.TestDispatch.test_tool_error_propagates_as_data) ... ok
+test_unknown_argument_rejected (tests.test_registry.TestDispatch.test_unknown_argument_rejected) ... ok
+test_unknown_function_returns_error (tests.test_registry.TestDispatch.test_unknown_function_returns_error) ... ok
+test_wrong_type_rejected (tests.test_registry.TestDispatch.test_wrong_type_rejected) ... ok
+test_no_eval_or_exec_in_source (tests.test_registry.TestNoEvalSecurity.test_no_eval_or_exec_in_source) ... ok
+test_registry_never_accepts_code_text (tests.test_registry.TestNoEvalSecurity.test_registry_never_accepts_code_text) ... ok
+test_all_five_registered (tests.test_registry.TestRegistration.test_all_five_registered) ... ok
+test_bad_registration_raises (tests.test_registry.TestRegistration.test_bad_registration_raises) ... ok
+test_duplicate_registration_raises (tests.test_registry.TestRegistration.test_duplicate_registration_raises) ... ok
+test_every_function_has_description_and_schema (tests.test_registry.TestRegistration.test_every_function_has_description_and_schema) ... ok
+test_exactly_five_functions (tests.test_registry.TestRegistration.test_exactly_five_functions) ... ok
+test_schemas_match_real_signatures (tests.test_registry.TestRegistration.test_schemas_match_real_signatures) ... ok
+
+----------------------------------------------------------------------
+Ran 76 tests in 0.009s
+
+OK

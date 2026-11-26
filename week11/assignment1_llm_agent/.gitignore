@@ -1,0 +1,8 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local backup directories (keep locally, do not upload)
+backup_phase1/
+backup_phase3/
+backup_final_fixes/

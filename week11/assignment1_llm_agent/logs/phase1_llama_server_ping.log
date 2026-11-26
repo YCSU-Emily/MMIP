@@ -1,0 +1,7 @@
+{
+  "reachable": true,
+  "models": [
+    "Qwen3.8-27B-UD-Q4_K_M"
+  ],
+  "backend": "llama-server-local"
+}

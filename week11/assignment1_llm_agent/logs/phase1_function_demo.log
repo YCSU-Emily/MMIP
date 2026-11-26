@@ -1,0 +1,24 @@
+========================================================================
+EriXNet Assignment 1 - Phase 1: the five functions
+========================================================================
+[OK  ] 1. get_current_datetime(): datetime='2026-11-25T22:38:42+08:00', date='2026-11-25', time='22:38:42', day_of_week='Wednesday'
+[OK  ] 2a. calculate('(22.5+21.0+19.5+18.0+20.2+23.1+24.4)/7'): 21.242857142857144
+[ERR ] 2b. calculate('__import__(...)') [must be rejected]: None
+        error: disallowed expression element: Attribute (only + - * / // % ** ( ) and whitelisted functions are allowed)
+[OK  ] 3. search_local_files('data', 'experiment'): matches=[{'path': 'data/experiment_data.txt', 'match_type': 'filename'}, {'path': 'data/project_readme.md', 'match_type': 'content', 'first_match_line': '- All measurements are stored in the `experiment_data.txt` file.'}, {'path': 'data/research_notes.txt', 'match_type': 'content', 'first_match_line': 'experiment data in this folder.'}], match_count=3, search_root='data', skipped_binary_or_large=0
+[ERR ] 3b. search_local_files('../../..') [outside -> must fail]: None
+        error: path '../../..' resolves outside the allowed Assignment 1 directory (/home/emily/MMIP/week11/assignment1_llm_agent); access denied
+[OK  ] 4. read_text_file('data/experiment_data.txt'): lines=15, size=492B, first='Experiment data — temperature and humidity samples (Celsius '
+[ERR ] 4b. read_text_file('../../../etc/passwd') [traversal -> must fail]: None
+        error: path '../../../etc/passwd' resolves outside the allowed Assignment 1 directory (/home/emily/MMIP/week11/assignment1_llm_agent); access denied
+[OK  ] 5. analyze_text('ReAct agents ...'): characters=90, characters_no_spaces=79, words=12, lines=1
+[ERR ] 5b. analyze_text('') [empty -> must fail]: None
+        error: text must not be empty
+========================================================================
+full JSON of each successful call (compact, one per line):
+{"call": "get_current_datetime", "success": true, "result": {"datetime": "2026-11-25T22:38:42+08:00", "date": "2026-11-25", "time": "22:38:42", "day_of_week": "Wednesday", "timezone": "CST", "utc_offset": "8:00:00", "unix_timestamp": 1795617522}, "error": null}
+{"call": "calculate", "success": true, "result": 21.242857142857144, "error": null, "expression": "(22.5+21.0+19.5+18.0+20.2+23.1+24.4)/7"}
+{"call": "search_local_files", "success": true, "result": {"matches": [{"path": "data/experiment_data.txt", "match_type": "filename"}, {"path": "data/project_readme.md", "match_type": "content", "first_match_line": "- All measurements are stored in the `experiment_data.txt` file."}, {"path": "data/research_notes.txt", "match_type": "content", "first_match_line": "experiment data in this folder."}]
+{"call": "read_text_file", "success": true, "result": "Experiment data — temperature and humidity samples (Celsius / percent)\nsource: E...", "error": null, "lines": 15, "size_bytes": 492, "relative_path": "data/experiment_data.txt"}
+{"call": "analyze_text", "success": true, "result": {"characters": 46, "characters_no_spaces": 41, "words": 6, "lines": 1, "sentences": 1, "top_keywords": [{"keyword": "react", "count": 1}, {"keyword": "agents", "count": 1}, {"keyword": "interleave", "count": 1}, {"keyword": "reasoning", "count": 1}, {"keyword": "actions", "count": 1}]}, "error": null}
+demo done

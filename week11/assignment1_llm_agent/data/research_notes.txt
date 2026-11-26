@@ -1,0 +1,27 @@
+Research Notes — AI Agent Architectures (EriXNet team)
+=======================================================
+
+1. ReAct (Reason + Act)
+   The agent interleaves reasoning traces with actions. Each step has the
+   form: Thought -> Action -> Observation. The loop stops when the agent
+   emits a final answer. ReAct works well when the task needs several
+   tool calls in a dependent order.
+
+2. Function Calling
+   Instead of parsing free text, the model returns a structured function
+   name and JSON arguments. This reduces parsing errors and makes the
+   tool interface explicit. A function registry is the usual way to keep
+   names, descriptions, and parameter schemas in one place.
+
+3. Tool Design Rules
+   - Every tool should validate its input and return a structured result.
+   - Filesystem tools must stay inside an allowed directory.
+   - Numeric tools must not use unrestricted eval; a restricted AST
+     evaluator is the standard safe approach.
+   - Errors should be returned as data, not raised as crashes, so the
+     agent can recover and try another route.
+
+4. Open Question
+   How many ReAct steps are enough for a multi-tool task before the
+   model starts repeating itself? We plan to measure this with the
+   experiment data in this folder.

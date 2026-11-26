@@ -1,0 +1,15 @@
+Experiment data — temperature and humidity samples (Celsius / percent)
+source: EriXNet Weather Tracker, week of 2026-11-16
+sample_id,date,temp_c,humidity_pct
+E001,2026-11-16,22.5,61
+E002,2026-11-17,21.0,64
+E003,2026-11-18,19.5,68
+E004,2026-11-19,18.0,71
+E005,2026-11-20,20.2,66
+E006,2026-11-21,23.1,58
+E007,2026-11-22,24.4,55
+
+Notes:
+- E001..E007 are the seven daily samples of the week.
+- The weekly average temperature is computed by the report step.
+- Weekend samples are E006 and E007.

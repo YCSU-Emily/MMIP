@@ -1,0 +1,149 @@
+{
+  "started_at": "2026-11-26T01:04:39+08:00",
+  "task_prompt": "請搜尋專案中的研究筆記，找到介紹 ReAct 的文件，讀取內容，並整理 ReAct 的核心概念、執行流程及其在 AI Agent 中的用途。答案必須根據實際文件內容，不可以自行編造。",
+  "limits": {
+    "max_steps": 4,
+    "max_new_tokens": 128,
+    "temperature": 0.0
+  },
+  "model_a": {
+    "name": "Qwen2.5-3B-Instruct (local, CPU bf16)",
+    "backend": "LocalTransformersBackend (transformers, CPU bf16)",
+    "load_seconds": 0.6516733169555664
+  },
+  "model_b": {
+    "url": "http://127.0.0.1:36463",
+    "spec_url_note": "Phase-3 spec named port 36655; that instance is no longer listening. The currently running llama-server serving the SAME model id is used (no service was started or restarted).",
+    "model_id": "Qwen3.8-27B-UD-Q4_K_M",
+    "models_reported": [
+      "Qwen3.8-27B-UD-Q4_K_M"
+    ]
+  },
+  "tests": [
+    {
+      "test": "test1",
+      "model": "Qwen2.5-3B-Instruct (local, CPU bf16)",
+      "model_id": "Qwen2.5-3B-Instruct",
+      "technique": "zero-shot",
+      "status": "completed",
+      "tool_calls": [
+        "search_local_files",
+        "read_text_file",
+        "analyze_text"
+      ],
+      "total_steps": 4,
+      "tool_error_count": 0,
+      "parse_error_count": 1,
+      "final_answer": "ReAct的核心概念是AI代理在推理过程中与行动交织进行。每个步骤的形式为：Thought -> Action -> Observation。当代理发出最终答案时，循环停止。ReAct适用于需要多个工具调用且彼此依赖的任务。其执行流程包括：首先进行推理（Thought），然后执行行动（Action），最后接收观察结果（Observation）。在AI代理中，ReAct通过将推理过程和行动过程结合，使得代理能够更好地理解和适应复杂任务。",
+      "total_seconds": 566.93,
+      "llm_generation_seconds": 566.9,
+      "prompt_tokens": 6376,
+      "completion_tokens": 591,
+      "log": "logs/phase3/test1_qwen_zeroshot.jsonl"
+    },
+    {
+      "test": "test2",
+      "model": "Qwen2.5-3B-Instruct (local, CPU bf16)",
+      "model_id": "Qwen2.5-3B-Instruct",
+      "technique": "few-shot",
+      "status": "max_steps",
+      "tool_calls": [
+        "search_local_files",
+        "search_local_files",
+        "search_local_files",
+        "read_text_file"
+      ],
+      "total_steps": 4,
+      "tool_error_count": 0,
+      "parse_error_count": 0,
+      "final_answer": null,
+      "total_seconds": 280.46,
+      "llm_generation_seconds": 280.44,
+      "prompt_tokens": 5063,
+      "completion_tokens": 119,
+      "log": "logs/phase3/test2_qwen_fewshot.jsonl"
+    },
+    {
+      "test": "test3",
+      "model": "Qwen2.5-3B-Instruct (local, CPU bf16)",
+      "model_id": "Qwen2.5-3B-Instruct",
+      "technique": "structured-react",
+      "status": "completed",
+      "tool_calls": [
+        "search_local_files",
+        "read_text_file",
+        "analyze_text"
+      ],
+      "total_steps": 4,
+      "tool_error_count": 0,
+      "parse_error_count": 1,
+      "final_answer": "ReAct的核心概念是将推理过程与行动相结合，每个步骤的形式为：Thought -> Action -> Observation。当代理发出最终答案时，循环停止。ReAct适用于需要多个工具调用且依赖顺序的任务。其执行流程包括：首先进行推理，然后执行行动，最后接收观察结果。在AI代理中，ReAct用于处理需要多个工具调用且依赖顺序的任务。核心概念和执行流程已在研究笔记中详细描述。",
+      "total_seconds": 490.66,
+      "llm_generation_seconds": 490.64,
+      "prompt_tokens": 5894,
+      "completion_tokens": 475,
+      "log": "logs/phase3/test3_qwen_structured_react.jsonl"
+    },
+    {
+      "test": "test4",
+      "model": "llama-server Qwen3.8-27B-UD-Q4_K_M (GPU)",
+      "model_id": "Qwen3.8-27B-UD-Q4_K_M",
+      "technique": "zero-shot",
+      "status": "failed_parse",
+      "tool_calls": [
+        "search_local_files",
+        "read_text_file"
+      ],
+      "total_steps": 3,
+      "tool_error_count": 0,
+      "parse_error_count": 0,
+      "final_answer": null,
+      "total_seconds": 229.95,
+      "llm_generation_seconds": 229.95,
+      "prompt_tokens": 4808,
+      "completion_tokens": 797,
+      "log": "logs/phase3/test4_server_zeroshot.jsonl"
+    },
+    {
+      "test": "test5",
+      "model": "llama-server Qwen3.8-27B-UD-Q4_K_M (GPU)",
+      "model_id": "Qwen3.8-27B-UD-Q4_K_M",
+      "technique": "few-shot",
+      "status": "failed_parse",
+      "tool_calls": [
+        "search_local_files",
+        "read_text_file"
+      ],
+      "total_steps": 3,
+      "tool_error_count": 0,
+      "parse_error_count": 0,
+      "final_answer": null,
+      "total_seconds": 91.46,
+      "llm_generation_seconds": 91.46,
+      "prompt_tokens": 6752,
+      "completion_tokens": 797,
+      "log": "logs/phase3/test5_server_fewshot.jsonl"
+    },
+    {
+      "test": "test6",
+      "model": "llama-server Qwen3.8-27B-UD-Q4_K_M (GPU)",
+      "model_id": "Qwen3.8-27B-UD-Q4_K_M",
+      "technique": "structured-react",
+      "status": "failed_parse",
+      "tool_calls": [
+        "search_local_files",
+        "read_text_file"
+      ],
+      "total_steps": 3,
+      "tool_error_count": 0,
+      "parse_error_count": 0,
+      "final_answer": null,
+      "total_seconds": 24.34,
+      "llm_generation_seconds": 24.33,
+      "prompt_tokens": 5897,
+      "completion_tokens": 858,
+      "log": "logs/phase3/test6_server_structured_react.jsonl"
+    }
+  ],
+  "wall_seconds": 1689.3
+}

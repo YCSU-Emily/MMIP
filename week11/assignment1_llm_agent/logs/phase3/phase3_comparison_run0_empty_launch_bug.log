@@ -1,0 +1,11 @@
+========================================================================
+PHASE 3 experiment run started 2026-11-26T01:04:02+08:00
+task (all six tests, verbatim): 請搜尋專案中的研究筆記，找到介紹 ReAct 的文件，讀取內容，並整理 ReAct 的核心概念、執行流程及其在 AI Agent 中的用途。答案必須根據實際文件內容，不可以自行編造。
+limits: max_steps=4 max_new_tokens=128 temperature=0.0
+
+summary -> /home/emily/MMIP/week11/assignment1_llm_agent/logs/phase3/phase3_summary.json
+wall clock for this run: 0.0s
+
+COMPARISON TABLE
+Test   Model        Technique          Status       Steps  Tools     LLMs    Total(s)  Tok   
+run_phase3 done

@@ -1,0 +1,72 @@
+========================================================================
+PHASE 3 experiment run started 2026-11-26T01:04:39+08:00
+task (all six tests, verbatim): 請搜尋專案中的研究筆記，找到介紹 ReAct 的文件，讀取內容，並整理 ReAct 的核心概念、執行流程及其在 AI Agent 中的用途。答案必須根據實際文件內容，不可以自行編造。
+limits: max_steps=4 max_new_tokens=128 temperature=0.0
+
+===================== TEST 1: qwen + zero-shot =====================
+[model A] loading Qwen2.5-3B-Instruct (CPU bf16) ...
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights: 100%|██████████| 434/434 [00:00<00:00, 5084.09it/s]
+[model A] loaded in 5.4s
+[test1] TASK: 請搜尋專案中的研究筆記，找到介紹 ReAct 的文件，讀取內容，並整理 ReAct 的核心概念、執行流程及其在 AI Agent 中的用途。答案必須根據實際文件內容，不可以自行編造
+[step 1/4] search_local_files {"directory": "data/", "keyword": "react"} -> success
+[step 2/4] read_text_file {"file_path": "data/research_notes.txt"} -> success
+[step 3/4] analyze_text {"text": "Research Notes — AI Agent Architectures (EriXNet team)\n============== -> success
+[final] ReAct的核心概念是AI代理在推理过程中与行动交织进行。每个步骤的形式为：Thought -> Action -> Observation。当代理发出最终答案时，循环停止。ReAct适用于需要多个工具调用且彼此依赖的任
+[done] status=completed steps=4 llm_gen=566.9s total=566.9s
+[test1] status=completed tools=['search_local_files', 'read_text_file', 'analyze_text'] steps=4 tool_errors=0 parse_errors=1
+
+===================== TEST 2: qwen + few-shot =====================
+[test2] TASK: 請搜尋專案中的研究筆記，找到介紹 ReAct 的文件，讀取內容，並整理 ReAct 的核心概念、執行流程及其在 AI Agent 中的用途。答案必須根據實際文件內容，不可以自行編造
+[step 1/4] search_local_files {"directory": "data", "keyword": "research"} -> success
+[step 2/4] search_local_files {"directory": "data", "keyword": "notes"} -> success
+[step 3/4] search_local_files {"directory": "data", "keyword": "react"} -> success
+[step 4/4] read_text_file {"file_path": "data/research_notes.txt"} -> success
+[done] status=max_steps steps=4 llm_gen=280.4s total=280.5s
+[test2] status=max_steps tools=['search_local_files', 'search_local_files', 'search_local_files', 'read_text_file'] steps=4 tool_errors=0 parse_errors=0
+
+===================== TEST 3: qwen + structured-react =====================
+[test3] TASK: 請搜尋專案中的研究筆記，找到介紹 ReAct 的文件，讀取內容，並整理 ReAct 的核心概念、執行流程及其在 AI Agent 中的用途。答案必須根據實際文件內容，不可以自行編造
+[step 1/4] search_local_files {"directory": "data/", "keyword": "react"} -> success
+[step 2/4] read_text_file {"file_path": "data/research_notes.txt"} -> success
+[step 3/4] analyze_text {"text": "Research Notes — AI Agent Architectures (EriXNet team)\n============== -> success
+[final] ReAct的核心概念是将推理过程与行动相结合，每个步骤的形式为：Thought -> Action -> Observation。当代理发出最终答案时，循环停止。ReAct适用于需要多个工具调用且依赖顺序的任务。其执行流
+[done] status=completed steps=4 llm_gen=490.6s total=490.7s
+[test3] status=completed tools=['search_local_files', 'read_text_file', 'analyze_text'] steps=4 tool_errors=0 parse_errors=1
+
+===================== TEST 4: server + zero-shot =====================
+[model B] ping: {'reachable': True, 'models': ['Qwen3.8-27B-UD-Q4_K_M'], 'backend': 'llama-server-local'}
+[test4] TASK: 請搜尋專案中的研究筆記，找到介紹 ReAct 的文件，讀取內容，並整理 ReAct 的核心概念、執行流程及其在 AI Agent 中的用途。答案必須根據實際文件內容，不可以自行編造
+[step 1/4] search_local_files {"directory": "data", "keyword": "ReAct"} -> success
+[step 2/4] read_text_file {"file_path": "data/research_notes.txt"} -> success
+[step 3/4] PARSE FAILED: invalid JSON: Unterminated string starting at at position 28
+[done] status=failed_parse steps=3 llm_gen=230.0s total=230.0s
+[test4] status=failed_parse tools=['search_local_files', 'read_text_file'] steps=3 tool_errors=0 parse_errors=0
+
+===================== TEST 5: server + few-shot =====================
+[test5] TASK: 請搜尋專案中的研究筆記，找到介紹 ReAct 的文件，讀取內容，並整理 ReAct 的核心概念、執行流程及其在 AI Agent 中的用途。答案必須根據實際文件內容，不可以自行編造
+[step 1/4] search_local_files {"directory": "data", "keyword": "ReAct"} -> success
+[step 2/4] read_text_file {"file_path": "data/research_notes.txt"} -> success
+[step 3/4] PARSE FAILED: invalid JSON: Unterminated string starting at at position 28
+[done] status=failed_parse steps=3 llm_gen=91.5s total=91.5s
+[test5] status=failed_parse tools=['search_local_files', 'read_text_file'] steps=3 tool_errors=0 parse_errors=0
+
+===================== TEST 6: server + structured-react =====================
+[test6] TASK: 請搜尋專案中的研究筆記，找到介紹 ReAct 的文件，讀取內容，並整理 ReAct 的核心概念、執行流程及其在 AI Agent 中的用途。答案必須根據實際文件內容，不可以自行編造
+[step 1/4] search_local_files {"directory": "data", "keyword": "ReAct"} -> success
+[step 2/4] read_text_file {"file_path": "data/research_notes.txt"} -> success
+[step 3/4] PARSE FAILED: invalid JSON: Unterminated string starting at at position 28
+[done] status=failed_parse steps=3 llm_gen=24.3s total=24.3s
+[test6] status=failed_parse tools=['search_local_files', 'read_text_file'] steps=3 tool_errors=0 parse_errors=0
+
+summary -> /home/emily/MMIP/week11/assignment1_llm_agent/logs/phase3/phase3_summary.json
+wall clock for this run: 1689.3s
+
+COMPARISON TABLE
+Test   Model        Technique          Status       Steps  Tools     LLMs    Total(s)  Tok   
+test1  3B-CPU       zero-shot          completed    4      3         566.9   566.9     591   
+test2  3B-CPU       few-shot           max_steps    4      4         280.4   280.5     119   
+test3  3B-CPU       structured-react   completed    4      3         490.6   490.7     475   
+test4  27B-GPU      zero-shot          failed_parse 3      2         229.9   229.9     797   
+test5  27B-GPU      few-shot           failed_parse 3      2         91.5    91.5      797   
+test6  27B-GPU      structured-react   failed_parse 3      2         24.3    24.3      858   
+run_phase3 done
