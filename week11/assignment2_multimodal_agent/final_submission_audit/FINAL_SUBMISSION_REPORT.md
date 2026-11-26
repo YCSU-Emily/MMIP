@@ -87,12 +87,12 @@
 - **Branch:** `main`（既有分支；遠端最新 commit 4058b04，本地與遠端同步後提交，未 force push）
 - **Commit message:** `Add Week 11 Assignment 2 Multimodal AI Agent (EriXNet)`
 - **Commit hash:** 見 push 後的 `git log -1 --oneline`（此報告為該 commit 的一部分，hash 無法預知；push 成功後回報於對話記錄）
-- **Push 狀態：** 見對話最終回報
+- **Push 狀態：** ⚠️ **待推送（本環境無 GitHub 憑證）**。已安全合併遠端新 commit `e8a1bc2`（僅改 A1 README，與 A2 零重疊）；本地 `main` 已就緒（ahead 2）。本環境無 credential helper / token / SSH key / gh CLI，HTTPS push 回報 `could not read Username`——依規範未強推、未猜測。使用者在已認證環境執行 `git push origin main` 即完成；或提供 token 後由本機推送。
 - **工作目錄：** A2 目錄內除既有 untracked 雜項（已 .gitignore 排除）外乾淨；**其他周（week10/week4/Week7）的使用者修改與 untracked 檔案未觸碰、未 stage**（來源非本次作業，依規範不 reset/checkout/clean/stash）。
 
 ## E. Final Verdict
 
-**READY TO SUBMIT**
+**READY TO SUBMIT**（內容與證據全部就緒；剩餘步驟僅為在已認證環境執行 `git push origin main`）
 
 理由：5 項評分標準全部有實際執行證據與 README 對應章節；core 完整性 71/71 + 673/1 通過；證據鏈（MOV→WAV→STT→Agent JSONL→panorama→F7→TTS WAV）可逐檔驗證；所有已知限制（rule-based planner、簡繁 EVAL_WORDS、eSpeak formant 品質、F6 cache key）皆誠實披露，未以文件美化取代實作。
 
