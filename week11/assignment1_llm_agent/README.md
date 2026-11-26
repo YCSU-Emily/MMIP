@@ -350,47 +350,8 @@ all six. Selected deep-dive (test1): `report/phase3_react_walkthrough.md`.
 | `screenshots/phase3_comparison_table.png` | the six-experiment comparison table (report/phase3_comparison.md) |
 | `screenshots/phase3_react_walkthrough.png` | test1 full ReAct execution: 4 steps, raw outputs, observations, final answer |
 
-## 11. Phase Status
-### Completed (Phase 1)
-- [x] LLM backend (Qwen2.5-3B, CPU bf16, single load, timing/token metrics)
-- [x] Reserved llama-server backend interface (ping-verified)
-- [x] 5 functions with validation + structured returns + path safety
-- [x] Function Registry (names/desc/schema/call/to_openai_tools)
-- [x] Test data: project README doc, research notes TXT, numeric experiment data
-- [x] 58 unit tests, all passing; real execution logs + 4 screenshots
 
-### Completed (Phase 2)
-- [x] ReAct agent (strict-JSON protocol, bounded steps/tokens, robust parser,
-      JSONL execution log, mock-LLM unit tests 18/18)
-- [x] Task 1 Prompt A — completed, real observations, grounded final answer
-- [x] Task 1 Prompt B — completed, real observations, grounded final answer
-- [x] Task 2 — completed, real data read, calculate used, average 21.24°C
-- [x] 5/5 functions used by real ReAct runs; call records in JSONL logs
-- [x] No hard-coded task flow; no faked tool results; failure history preserved
-- [x] 76/76 unit tests; logs + 6 Phase-2 screenshots; report materials
-
-### Completed (Phase 3 — 2026-11-26)
-- [x] Second LLM verified as a genuinely different model: llama-server
-      `Qwen3.8-27B-UD-Q4_K_M` (27.3B, Q4_K-Medium, GPU) vs local
-      Qwen2.5-3B-Instruct (3B, CPU) — model id checked via the server's
-      own `/v1/models` API (`screenshots/phase3_model_b_info.png`)
-- [x] Six real experiments (2 models × 3 techniques), all executed,
-      failures kept: 3B completed/max_steps/completed; 27B
-      failed_parse ×3 (CoT-vs-protocol, documented in
-      `report/phase3_comparison.md` §3–§4)
-- [x] Three prompting techniques implemented in `src/phase3_prompts.py`
-      (shared registry schema + JSON protocol; leak-guarded few-shot)
-- [x] Unified task, max_steps=4, 128 tokens/step (bounded retries),
-      temperature 0 — identical across all six
-- [x] Auto rubric `tests/phase3_eval.py` (0–5, bilingual keywords,
-      wrong-document guard) + full comparison report
-- [x] One full ReAct execution explained step by step (test1):
-      `report/phase3_react_walkthrough.md`
-- [x] 18 new unit tests → 94/94 total (58 + 18 + 18), Phase 1/2 files
-      untouched (backups in `backup_phase3/`)
-- [ ] Polish `report/` into the final submission text (awaiting review)
-
-## 12. Known Limitations
+## 11. Known Limitations
 - CPU bf16 speed (~2.6 tok/s) means each ReAct step takes ~20–120 s; a full
   5-step task takes ~8–10 minutes. Step and token budgets are bounded for
   this reason (spec section 7 followed).
