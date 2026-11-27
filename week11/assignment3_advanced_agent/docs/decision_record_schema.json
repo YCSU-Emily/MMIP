@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EriXNet A3 per-round decision record",
+  "description": "One JSONL line per ReAct round. ALL 14 candidates MUST be present in 'candidates' in every line. Missing entries are schema violations and must fail tests.",
+  "type": "object",
+  "required": ["task_id", "round", "timestamp", "task", "state", "candidates", "decision", "outcome"],
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1},
+    "round": {"type": "integer", "minimum": 1},
+    "timestamp": {"type": "string"},
+    "task": {
+      "type": "object",
+      "required": ["original", "subgoal", "subgoal_type"],
+      "properties": {
+        "original": {"type": "string"},
+        "subgoal": {"type": "string"},
+        "subgoal_type": {
+          "type": "string",
+          "enum": [
+            "acquire_assets", "inspect", "keypoint_detection", "feature_matching",
+            "homography_estimation", "stitching", "stitch_evaluation", "artifact_save",
+            "image_quality", "geometry_transform", "stt", "tts", "recording",
+            "custom_algorithm", "finalize"
+          ]
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": ["known", "last_observation"],
+      "properties": {
+        "known": {"type": "object"},
+        "last_observation": {"type": ["string", "null"]}
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 14,
+      "maxItems": 14,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "verified", "base", "gates", "final", "reason"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "acquire_photo_pair", "inspect_image", "detect_keypoints",
+              "match_features", "estimate_homography", "stitch_images",
+              "evaluate_stitch", "save_artifacts",
+              "stt_transcribe", "tts_synthesize", "audio_record",
+              "image_quality_analysis", "image_geometry_transform",
+              "self_code_generation"
+            ]
+          },
+          "type": {"type": "string", "enum": ["function", "skill", "codegen"]},
+          "verified": {"type": "boolean"},
+          "base": {"type": "integer", "minimum": 0, "maximum": 5},
+          "gates": {
+            "type": "array",
+            "items": {"type": "string", "enum": ["G1", "G2", "G3", "G4", "G5"]}
+          },
+          "final": {"type": "integer", "minimum": 0, "maximum": 5},
+          "reason": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "required": ["chosen", "confidence", "args"],
+      "properties": {
+        "chosen": {"type": ["string", "null"]},
+        "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+        "args": {"type": "object"},
+        "tie_break": {"type": ["string", "null"]},
+        "self_code_justification": {
+          "type": ["string", "null"],
+          "description": "Required non-null when chosen == self_code_generation: (a) all 13 other candidates <= 2, (b) named capability gap, (c) codegen score >= 3."
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "required": ["status", "summary"],
+      "properties": {
+        "status": {"type": "string", "enum": ["success", "error", "aborted", "environment_limited"]},
+        "summary": {"type": "string"},
+        "artifacts": {"type": "array", "items": {"type": "string"}},
+        "duration_s": {"type": ["number", "null"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "test_id": "test_C",
+  "test_name": "invalid_skill",
+  "mode": "SIMULATED LLM (ScriptedLLMClient test double) + real registry validation",
+  "label": "SIMULATED invalid skill name",
+  "evidence_warning": "This test uses a scripted LLM double. It validates controller GATING logic only; it is NOT real LLM execution evidence.",
+  "task": "（模擬任務，供測試 C/D 驗證控制器行為）",
+  "scripted_responses_used": 4,
+  "trace": {
+    "task": "（模擬任務，供測試 C/D 驗證控制器行為）",
+    "api_base": null,
+    "model_id": "SCRIPTED-DOUBLE (not a real LLM)",
+    "llm_is_real": false,
+    "skills_loaded": [
+      "image_geometry_transform",
+      "image_quality_analysis"
+    ],
+    "skills_loaded_full": {
+      "image_geometry_transform": {
+        "description": "影像幾何轉換：resize、crop、rotate、perspective（自訂 3x3 透視矩陣）、 align（相位相關平移對齊），輸出處理後影像與執行參數 JSON。\n",
+        "entrypoint": "/home/emily/MMIP/week11/assignment3_advanced_agent/skills/image_geometry_transform/scripts/geometry_transform.py"
+      },
+      "image_quality_analysis": {
+        "description": "影像品質分析：解析度、亮度、對比、銳利度（Laplacian 變數）、噪聲估計、 模糊評估，輸出客觀 JSON 報告與結論。\n",
+        "entrypoint": "/home/emily/MMIP/week11/assignment3_advanced_agent/skills/image_quality_analysis/scripts/quality_analysis.py"
+      }
+    },
+    "decision_attempts": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "http_status": 200,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "reasoning_len": 0,
+        "content_len": 125,
+        "response_time_s": 0.0,
+        "error": null,
+        "valid": false,
+        "errors": [
+          "selected_skill 'image_fantasy_enhancer' does not exist in the registry (discovered: image_geometry_transform, image_quality_analysis)"
+        ],
+        "parsed": {
+          "selected_skill": "image_fantasy_enhancer",
+          "reason": " invented skill (simulation)",
+          "task_parameters": {
+            "image": "x.jpg"
+          }
+        },
+        "raw_content": "{\"selected_skill\": \"image_fantasy_enhancer\", \"reason\": \" invented skill (simulation)\", \"task_parameters\": {\"image\": \"x.jpg\"}}"
+      },
+      {
+        "attempt": 2,
+        "ok": true,
+        "http_status": 200,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "reasoning_len": 0,
+        "content_len": 125,
+        "response_time_s": 0.0,
+        "error": null,
+        "valid": false,
+        "errors": [
+          "selected_skill 'image_fantasy_enhancer' does not exist in the registry (discovered: image_geometry_transform, image_quality_analysis)"
+        ],
+        "parsed": {
+          "selected_skill": "image_fantasy_enhancer",
+          "reason": " invented skill (simulation)",
+          "task_parameters": {
+            "image": "x.jpg"
+          }
+        },
+        "raw_content": "{\"selected_skill\": \"image_fantasy_enhancer\", \"reason\": \" invented skill (simulation)\", \"task_parameters\": {\"image\": \"x.jpg\"}}"
+      },
+      {
+        "attempt": 3,
+        "ok": true,
+        "http_status": 200,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "reasoning_len": 0,
+        "content_len": 125,
+        "response_time_s": 0.0,
+        "error": null,
+        "valid": false,
+        "errors": [
+          "selected_skill 'image_fantasy_enhancer' does not exist in the registry (discovered: image_geometry_transform, image_quality_analysis)"
+        ],
+        "parsed": {
+          "selected_skill": "image_fantasy_enhancer",
+          "reason": " invented skill (simulation)",
+          "task_parameters": {
+            "image": "x.jpg"
+          }
+        },
+        "raw_content": "{\"selected_skill\": \"image_fantasy_enhancer\", \"reason\": \" invented skill (simulation)\", \"task_parameters\": {\"image\": \"x.jpg\"}}"
+      }
+    ],
+    "decision": null,
+    "decision_outcome": "invalid_after_retries",
+    "decision_retries_used": 2,
+    "execution": null,
+    "final_response": {
+      "text": "",
+      "ok": false,
+      "error": "scripted responses exhausted",
+      "finish_reason": null,
+      "usage": null,
+      "response_time_s": 0.0,
+      "grounded_in_real_execution": false
+    },
+    "totals": {
+      "llm_calls": 4,
+      "llm_time_s": 0.0,
+      "llm_tokens": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "skill_executions": 0,
+      "skill_execution_time_s": 0
+    }
+  },
+  "assertions": [
+    {
+      "name": "unknown skill rejected (not executed)",
+      "pass": true
+    },
+    {
+      "name": "all attempts logged with registry error",
+      "pass": true
+    },
+    {
+      "name": "zero skill executions",
+      "pass": true
+    }
+  ],
+  "elapsed_s": 0.0,
+  "pass": true,
+  "run_at": "2026-11-27T00:40:28.916424"
+}

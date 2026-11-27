@@ -1,0 +1,6 @@
+{"ret": -14, "nfilters": 0, "delta": 0, "base": "0x703051754000", "fprog_off": 0, "insn_off": 64, "case": "L1", "pid": 3851789}
+{"ret": -14, "nfilters": 0, "delta": 0, "base": "0x7604250b4000", "fprog_off": 256, "insn_off": 0, "case": "L2", "pid": 3851790}
+{"ret": -14, "nfilters": 0, "delta": 0, "base": "0x74b114400000", "fprog_off": 256, "insn_off": 0, "case": "L3", "pid": 3851791}
+{"ret": -14, "nfilters": 0, "delta": 0, "base": "0x73a1c59c5000", "fprog_off": 0, "insn_off": 8, "case": "L4", "pid": 3851792}
+{"ret": -14, "nfilters": 0, "delta": 0, "base": "0x7ab30d814000", "fprog_off": 1000, "insn_off": 1100, "case": "L5", "pid": 3851793}
+{"ret": -22, "nfilters": 0, "delta": 0, "case": "L6", "pid": 3851794}

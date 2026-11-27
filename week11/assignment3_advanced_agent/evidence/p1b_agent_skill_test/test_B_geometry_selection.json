@@ -1,0 +1,194 @@
+{
+  "test_id": "test_B",
+  "test_name": "geometry_selection",
+  "mode": "REAL LLM + REAL skill execution",
+  "llm": {
+    "model_id": "Qwen3.8-27B-UD-Q4_K_M",
+    "api_base": "http://127.0.0.1:33549",
+    "llm_is_real": true,
+    "real_llm_calls": 2,
+    "real_llm_time_s": 8.29,
+    "real_llm_tokens": {
+      "prompt_tokens": 3558,
+      "completion_tokens": 828,
+      "total_tokens": 4386
+    },
+    "max_tokens_per_call": 1024,
+    "temperature": 0.0
+  },
+  "task": "請把這張照片順時針旋轉 90 度，保留完整內容，輸出到新檔 /home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_B_rot90.jpg。照片路徑：/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg",
+  "trace": {
+    "task": "請把這張照片順時針旋轉 90 度，保留完整內容，輸出到新檔 /home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_B_rot90.jpg。照片路徑：/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg",
+    "api_base": "http://127.0.0.1:33549",
+    "model_id": "Qwen3.8-27B-UD-Q4_K_M",
+    "llm_is_real": true,
+    "skills_loaded": [
+      "image_geometry_transform",
+      "image_quality_analysis"
+    ],
+    "skills_loaded_full": {
+      "image_geometry_transform": {
+        "description": "影像幾何轉換：resize、crop、rotate、perspective（自訂 3x3 透視矩陣）、 align（相位相關平移對齊），輸出處理後影像與執行參數 JSON。\n",
+        "entrypoint": "/home/emily/MMIP/week11/assignment3_advanced_agent/skills/image_geometry_transform/scripts/geometry_transform.py"
+      },
+      "image_quality_analysis": {
+        "description": "影像品質分析：解析度、亮度、對比、銳利度（Laplacian 變數）、噪聲估計、 模糊評估，輸出客觀 JSON 報告與結論。\n",
+        "entrypoint": "/home/emily/MMIP/week11/assignment3_advanced_agent/skills/image_quality_analysis/scripts/quality_analysis.py"
+      }
+    },
+    "decision_attempts": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "http_status": 200,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3053,
+          "completion_tokens": 553,
+          "total_tokens": 3606
+        },
+        "reasoning_len": 1435,
+        "content_len": 432,
+        "response_time_s": 5.526,
+        "error": null,
+        "valid": true,
+        "parsed": {
+          "selected_skill": "image_geometry_transform",
+          "reason": "任務要求將單張影像順時針旋轉 90 度並保留完整內容，image_geometry_transform 的 rotate 操作（angle=90）正好對應此需求，且預設 expand 保留全部內容。",
+          "task_parameters": {
+            "image": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg",
+            "op": "rotate",
+            "output": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_B_rot90.jpg",
+            "angle": 90
+          }
+        },
+        "raw_content": "{\"selected_skill\": \"image_geometry_transform\", \"reason\": \"任務要求將單張影像順時針旋轉 90 度並保留完整內容，image_geometry_transform 的 rotate 操作（angle=90）正好對應此需求，且預設 expand 保留全部內容。\", \"task_parameters\": {\"image\": \"/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg\", \"op\": \"rotate\", \"output\": \"/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_B_rot90.jpg\", \"angle\": 90}}"
+      }
+    ],
+    "decision": {
+      "selected_skill": "image_geometry_transform",
+      "reason": "任務要求將單張影像順時針旋轉 90 度並保留完整內容，image_geometry_transform 的 rotate 操作（angle=90）正好對應此需求，且預設 expand 保留全部內容。",
+      "task_parameters": {
+        "image": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg",
+        "op": "rotate",
+        "output": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_B_rot90.jpg",
+        "angle": 90
+      }
+    },
+    "decision_outcome": "ok",
+    "decision_retries_used": 0,
+    "registry_lookup": {
+      "skill": "image_geometry_transform",
+      "found": true,
+      "entrypoint": "/home/emily/MMIP/week11/assignment3_advanced_agent/skills/image_geometry_transform/scripts/geometry_transform.py",
+      "version": "1.0"
+    },
+    "execution": {
+      "skill": "image_geometry_transform",
+      "params": {
+        "image": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg",
+        "op": "rotate",
+        "output": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_B_rot90.jpg",
+        "angle": 90
+      },
+      "entrypoint": "/home/emily/MMIP/week11/assignment3_advanced_agent/skills/image_geometry_transform/scripts/geometry_transform.py",
+      "argv": [
+        "--input",
+        "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg",
+        "--op",
+        "rotate",
+        "--output",
+        "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_B_rot90.jpg",
+        "--angle",
+        "90"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"ok\",\n  \"op\": \"rotate\",\n  \"input\": \"/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg\",\n  \"output\": \"/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_B_rot90.jpg\",\n  \"before\": {\n    \"width\": 4000,\n    \"height\": 2248\n  },\n  \"after\": {\n    \"width\": 2248,\n    \"height\": 4000\n  },\n  \"params\": {\n    \"width\": null,\n    \"height\": null,\n    \"box\": null,\n    \"angle\": 90.0,\n    \"expand\": true,\n    \"matrix\": null,\n    \"ref\": null\n  }\n}\n",
+      "stderr": "",
+      "duration_s": 0.236,
+      "result": {
+        "status": "ok",
+        "op": "rotate",
+        "input": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg",
+        "output": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_B_rot90.jpg",
+        "before": {
+          "width": 4000,
+          "height": 2248
+        },
+        "after": {
+          "width": 2248,
+          "height": 4000
+        },
+        "params": {
+          "width": null,
+          "height": null,
+          "box": null,
+          "angle": 90.0,
+          "expand": true,
+          "matrix": null,
+          "ref": null
+        }
+      },
+      "status": "ok",
+      "skill_status": "ok"
+    },
+    "final_response": {
+      "text": "✅ 已完成。照片 `real_left.jpg` 已順時針旋轉 90 度，輸出至：\n\n`/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_B_rot90.jpg`\n\n| 項目 | 旋轉前 | 旋轉後 |\n|------|--------|--------|\n| 寬 × 高 | 4000 × 2248 | 2248 × 4000 |\n\n使用 `expand=True` 確保完整內容無裁切，耗時約 0.24 秒。",
+      "ok": true,
+      "error": null,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 505,
+        "completion_tokens": 275,
+        "total_tokens": 780
+      },
+      "response_time_s": 2.764,
+      "grounded_in_real_execution": true
+    },
+    "totals": {
+      "llm_calls": 2,
+      "llm_time_s": 8.29,
+      "llm_tokens": {
+        "prompt_tokens": 3558,
+        "completion_tokens": 828,
+        "total_tokens": 4386
+      },
+      "skill_executions": 1,
+      "skill_execution_time_s": 0.236
+    }
+  },
+  "assertions": [
+    {
+      "name": "LLM selected image_geometry_transform",
+      "pass": true
+    },
+    {
+      "name": "op=rotate with angle in params",
+      "pass": true
+    },
+    {
+      "name": "skill executed (real subprocess)",
+      "pass": true
+    },
+    {
+      "name": "real output image written",
+      "pass": true
+    },
+    {
+      "name": "dimensions rotated 4000x2248 -> 2248x4000",
+      "pass": true
+    },
+    {
+      "name": "input asset untouched",
+      "pass": true
+    },
+    {
+      "name": "final response non-empty and grounded in real result",
+      "pass": true
+    }
+  ],
+  "elapsed_s": 8.53,
+  "pass": true,
+  "run_at": "2026-11-27T00:40:28.910139",
+  "label": "REAL LLM + REAL skill"
+}

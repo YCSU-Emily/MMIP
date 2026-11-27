@@ -1,0 +1,284 @@
+[
+  {
+    "id": "acquire_photo_pair",
+    "type": "function",
+    "category": "vision",
+    "source": "assignment2_multimodal_agent/src/tools/acquisition.py:124",
+    "description": "Acquire exactly two images (local paths or URLs) for stitching.",
+    "input_schema": {
+      "sources": "list[2 items: str | {source,name?,license?}]",
+      "output_dir": "str (optional)",
+      "timeout": "int (optional)"
+    },
+    "output_schema": {
+      "status": "ok|partial|error",
+      "images": "list[records]",
+      "errors": "list"
+    },
+    "importable": true,
+    "verified": true,
+    "verification": {
+      "args_summary": "2 local real images (4000x2248)",
+      "observed": "status=ok, 2 images decoded, bytes=2338252/2364099",
+      "method": "real_execution"
+    }
+  },
+  {
+    "id": "inspect_image",
+    "type": "function",
+    "category": "vision",
+    "source": "assignment2_multimodal_agent/src/tools/inspection.py:55",
+    "description": "Analyze a single image (shape, dtype, channels, stats).",
+    "input_schema": {
+      "image": "path | ndarray",
+      "source_path": "str (optional)"
+    },
+    "output_schema": {
+      "status": "ok|error",
+      "summary": "dict|null",
+      "error": "str|null"
+    },
+    "importable": true,
+    "verified": true,
+    "verification": {
+      "args_summary": "acquired left image",
+      "observed": "{\"width\": 4000, \"height\": 2248, \"channels\": 3, \"dtype\": \"uint8\", \"color_space\": \"BGR\", \"mean_brightness\": 153.4518, \"std_brightness\": 63.3925, \"file_size_bytes\": 2338252, \"decoded\": true}",
+      "method": "real_execution"
+    }
+  },
+  {
+    "id": "detect_keypoints",
+    "type": "function",
+    "category": "vision",
+    "source": "assignment2_multimodal_agent/src/tools/features.py:67",
+    "description": "Detect ORB keypoints + descriptors on one image.",
+    "input_schema": {
+      "image": "path | ndarray",
+      "nfeatures": "int=1500",
+      "scale_factor": "float=1.2",
+      "nlevels": "int=8"
+    },
+    "output_schema": {
+      "success": "bool",
+      "keypoints": "list[[x,y,...]]",
+      "descriptors": "list[list]",
+      "keypoint_count": "int"
+    },
+    "importable": true,
+    "verified": true,
+    "verification": {
+      "args_summary": "2 acquired images",
+      "observed": "keypoint_count: 1500 / 1500",
+      "method": "real_execution"
+    }
+  },
+  {
+    "id": "match_features",
+    "type": "function",
+    "category": "vision",
+    "source": "assignment2_multimodal_agent/src/tools/matching.py:49",
+    "description": "Match two descriptor sets (BruteForce + ratio test).",
+    "input_schema": {
+      "descriptors1": "list[list]",
+      "descriptors2": "list[list]",
+      "ratio_threshold": "float=0.75"
+    },
+    "output_schema": {
+      "success": "bool",
+      "good_matches": "list",
+      "good_match_count": "int",
+      "raw_match_count": "int"
+    },
+    "importable": true,
+    "verified": true,
+    "verification": {
+      "args_summary": "descriptor pairs",
+      "observed": "good_match_count=107",
+      "method": "real_execution"
+    }
+  },
+  {
+    "id": "estimate_homography",
+    "type": "function",
+    "category": "vision",
+    "source": "assignment2_multimodal_agent/src/tools/homography.py:51",
+    "description": "Estimate 3x3 homography from matched keypoints (RANSAC).",
+    "input_schema": {
+      "keypoints1": "list",
+      "keypoints2": "list",
+      "good_matches": "list",
+      "ransac": "bool (optional)"
+    },
+    "output_schema": {
+      "success": "bool",
+      "homography_matrix": "3x3",
+      "inlier_count": "int",
+      "inlier_ratio": "float"
+    },
+    "importable": true,
+    "verified": true,
+    "verification": {
+      "args_summary": "keypoints+good_matches",
+      "observed": "inlier_count=65 ratio=0.6075",
+      "method": "real_execution"
+    }
+  },
+  {
+    "id": "stitch_images",
+    "type": "function",
+    "category": "vision",
+    "source": "assignment2_multimodal_agent/src/tools/stitching.py:69",
+    "description": "Warp + blend two images into a panorama via homography.",
+    "input_schema": {
+      "image1": "path|ndarray",
+      "image2": "path|ndarray",
+      "homography": "3x3",
+      "max_canvas_pixels": "int (optional)"
+    },
+    "output_schema": {
+      "success": "bool",
+      "panorama": "ndarray|None",
+      "panorama_path": "str|None",
+      "overlap_pixels": "int"
+    },
+    "importable": true,
+    "verified": true,
+    "verification": {
+      "args_summary": "2 images + homography",
+      "observed": "overlap_pixels=4969657",
+      "method": "real_execution"
+    }
+  },
+  {
+    "id": "evaluate_stitch",
+    "type": "function",
+    "category": "vision",
+    "source": "assignment2_multimodal_agent/src/tools/evaluation.py:65",
+    "description": "Gate-based quality evaluation of a stitch result.",
+    "input_schema": {
+      "stitch_result": "dict (F6 output)",
+      "homography_result": "dict (F5, optional)",
+      "matching_result": "dict (F4, optional)"
+    },
+    "output_schema": {
+      "success": "bool",
+      "quality_pass": "bool",
+      "metrics": "dict",
+      "warnings": "list"
+    },
+    "importable": true,
+    "verified": true,
+    "verification": {
+      "args_summary": "F6+F5+F4 results",
+      "observed": "quality_pass=True, metrics={\"stitching_success\": true, \"overlap_pixels\": 4969657, \"canvas_bounds\": [0.0, -1.901, 4000.0, 2350.767], \"panorama_valid\": true, \"panorama_width\": 4000, \"panorama_height\": 2353, \"panorama_pixels\": 9412000, \"panorama_channels\": 3, \"valid_pixel_coverage\": 0.9706, \"good_match_count\": 107, \"inlier_count\": 65, \"inlier_ratio\": 0.6075, \"gates\": {\"nonempty_panorama\": true, \"minimum_good_matches\": true, \"m",
+      "method": "real_execution"
+    }
+  },
+  {
+    "id": "save_artifacts",
+    "type": "function",
+    "category": "vision",
+    "source": "assignment2_multimodal_agent/src/tools/artifacts.py:140",
+    "description": "Persist panorama + visualizations + evaluation JSON (no overwrite).",
+    "input_schema": {
+      "panorama": "ndarray|path|dict",
+      "image1": "optional",
+      "image2": "optional",
+      "output_dir": "str",
+      "prefix": "str"
+    },
+    "output_schema": {
+      "success": "bool",
+      "saved_files": "list",
+      "panorama_path": "str|None",
+      "error": "str|None"
+    },
+    "importable": true,
+    "verified": true,
+    "verification": {
+      "args_summary": "panorama + evaluation to workspace",
+      "observed": "saved_files=['/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/evidence_run/artifacts/a3_phase2_panorama_8169b18f.png', '/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/evidence_run/artifacts/a3_phase2_evaluation_f5c083e0.json', '/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/evidence_run/artifacts/a3_phase2_metadata_ca20fb71.json']",
+      "method": "real_execution"
+    }
+  },
+  {
+    "id": "stt_transcribe",
+    "type": "function",
+    "category": "audio",
+    "source": "assignment2_multimodal_agent/src/audio/stt/stt_engine.py:80",
+    "description": "Speech-to-text via local faster-whisper (real, offline).",
+    "input_schema": {
+      "audio_path": "str | audio_data: ndarray",
+      "sample_rate": "int (with audio_data)",
+      "language": "str (optional)"
+    },
+    "output_schema": {
+      "success": "bool",
+      "text": "str",
+      "language": "str|null",
+      "duration": "float",
+      "backend": "str"
+    },
+    "importable": true,
+    "verified": true,
+    "verification": {
+      "args_summary": "A2 human_zh_natural 16k wav",
+      "observed": "backend=whisper text='我想把這兩張照片合併成一張全景圖然後幫我檢查拼接品質' duration_s=2.6034",
+      "method": "real_execution"
+    }
+  },
+  {
+    "id": "tts_synthesize",
+    "type": "function",
+    "category": "audio",
+    "source": "assignment2_multimodal_agent/src/audio/tts/tts_engine.py:97",
+    "description": "Text-to-speech via system espeak-ng (real, offline).",
+    "input_schema": {
+      "text": "str",
+      "output_dir": "str (optional)",
+      "output_path": "str (optional)",
+      "language": "str (optional)"
+    },
+    "output_schema": {
+      "success": "bool",
+      "audio_path": "str|null",
+      "sample_rate": "int|null",
+      "duration": "float",
+      "backend": "str"
+    },
+    "importable": true,
+    "verified": true,
+    "verification": {
+      "args_summary": "zh sentence, espeak backend",
+      "observed": "audio_path=/home/emily/MMIP/week11/assignment3_advanced_agent/evidence/tts_phase2_evidence.wav sr=22050",
+      "method": "real_execution"
+    }
+  },
+  {
+    "id": "audio_record",
+    "type": "function",
+    "category": "audio",
+    "source": "assignment2_multimodal_agent/src/audio/audio_io.py:107",
+    "description": "Record N seconds from the microphone. CONSENT REQUIRED: adapter refuses without consent=True + valid consent_source and never touches the recorder in that case. Missing hardware is reported as HARDWARE_UNAVAILABLE.",
+    "input_schema": {
+      "consent": "bool (required)",
+      "consent_source": "str, one of [user_explicit, test_consent]",
+      "duration": "int=5",
+      "device": "int (optional)"
+    },
+    "output_schema": {
+      "success": "bool",
+      "sample_rate": "int",
+      "duration": "float",
+      "consent_verified": "bool",
+      "recorder_touched": "bool"
+    },
+    "importable": true,
+    "verified": true,
+    "verification": {
+      "args_summary": "consent=test_consent, 1s",
+      "observed": "REAL 1s recording on this machine (ALC897, sr=44100, shape=[44100]). Machine-dependent: a host without input hardware would report HARDWARE_UNAVAILABLE instead.",
+      "method": "real_execution"
+    }
+  }
+]

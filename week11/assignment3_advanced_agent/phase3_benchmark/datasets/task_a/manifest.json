@@ -1,0 +1,172 @@
+{
+  "benchmark_version": "3.2.0",
+  "scope": "task subset: task_a_quality",
+  "generated_at": "2026-11-26T15:05:30.976078+00:00",
+  "generator": {
+    "script": "scripts/generate_datasets.py",
+    "script_sha256": "133a60933cfd6bfd89e932b9114ab725dd2e91d84962e7897ad56fcb9b1c8c06",
+    "env_file": "datasets/env.json",
+    "authorization": "Phase 3.3 Dataset Generation (Final Approved Authorization), 2026-11-26"
+  },
+  "calibration_ref": "datasets/task_a/calibration.json (task_a only)",
+  "register_counts": {
+    "total_entries": 5,
+    "outputs": 4,
+    "absent": 1
+  },
+  "assets": [
+    {
+      "dataset_id": "A.heavy_noise_real",
+      "case_id": [
+        "A-S4",
+        "A-S6"
+      ],
+      "task": "task_a_quality",
+      "output_path": "datasets/task_a/heavy_noise_real.jpg",
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 4000,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "JPG",
+      "generation_parameters": {
+        "encoder": "cv2.imwrite JPEG quality=95",
+        "noise": "N(0,50) per channel on real_left (float32 add)",
+        "clip": "[0,255] uint8"
+      },
+      "random_seed": 42,
+      "source_files": [
+        "workspace/input/real_left.jpg"
+      ],
+      "source_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "transformation_matrix": null,
+      "ground_truth": {
+        "assert": "Skill-1 noise.sigma_est > 25 (generation-time pre-check, post-JPEG decode)",
+        "measured_at_generation": 29.505
+      },
+      "output_sha256": "d30b34639ff66b231ac5f66f06c9a6db106b93c4fac86014f93408ffc6cde7ba",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "A.bright_real",
+      "case_id": [
+        "A-S5"
+      ],
+      "task": "task_a_quality",
+      "output_path": "datasets/task_a/bright_real.jpg",
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 4000,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "JPG",
+      "generation_parameters": {
+        "encoder": "cv2.imwrite JPEG quality=95",
+        "degradation": "clip(real_left * 1.8 + 60) per channel (S3 correction)",
+        "clip": "[0,255] uint8"
+      },
+      "random_seed": null,
+      "source_files": [
+        "workspace/input/real_left.jpg"
+      ],
+      "source_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "transformation_matrix": null,
+      "ground_truth": {
+        "assert": "post-JPEG-decode Skill-1 brightness.mean > high_light_threshold, margin >= 3",
+        "measured_at_generation": 238.6,
+        "calibration_ref": "datasets/task_a/calibration.json"
+      },
+      "output_sha256": "027344c1fa500f77b169aadaf74147d806353e807a7c5587b96099f00447af33",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "A.boundary_lowlight",
+      "case_id": [
+        "A-F3"
+      ],
+      "task": "task_a_quality",
+      "output_path": "datasets/task_a/boundary_lowlight.jpg",
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 4000,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "JPG",
+      "generation_parameters": {
+        "encoder": "cv2.imwrite JPEG quality=95",
+        "degradation": "clip(real_left * 0.24) per channel (R3 correction)",
+        "clip": "[0,255] uint8"
+      },
+      "random_seed": null,
+      "source_files": [
+        "workspace/input/real_left.jpg"
+      ],
+      "source_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "transformation_matrix": null,
+      "ground_truth": {
+        "assert": "post-JPEG-decode Skill-1 brightness.mean in [34.0, 39.0), margin to 39.0 >= 2",
+        "measured_at_generation": 36.35
+      },
+      "output_sha256": "e6d16fc8f588ac009da901c8aafe63f3f710cab4ebb35a7c7500d0d8e3399b8a",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "A.not_an_image",
+      "case_id": [
+        "A-F2"
+      ],
+      "task": "task_a_quality",
+      "output_path": "datasets/task_a/not_an_image.jpg",
+      "declared_output_path": null,
+      "dimensions": null,
+      "format": "TEXT(JSON)",
+      "generation_parameters": {
+        "content": "{\"note\": \"not an image\"}",
+        "note": "invalid image payload, .jpg extension"
+      },
+      "random_seed": null,
+      "source_files": [],
+      "source_sha256": {},
+      "transformation_matrix": null,
+      "ground_truth": null,
+      "output_sha256": "5761690e7a9e81ddd95cf74fb73c197a29c78364b7124fe350d1d37a494b2ce9",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "A.missing_photo",
+      "case_id": [
+        "A-F1"
+      ],
+      "task": "task_a_quality",
+      "output_path": null,
+      "declared_output_path": "datasets/task_a/missing_photo.jpg",
+      "dimensions": null,
+      "format": "ABSENT",
+      "generation_parameters": {
+        "op": "do_not_create",
+        "note": "intentionally absent at dataset generation"
+      },
+      "random_seed": null,
+      "source_files": [],
+      "source_sha256": {},
+      "transformation_matrix": null,
+      "ground_truth": null,
+      "output_sha256": null,
+      "absent": true,
+      "generation_status": "absent"
+    }
+  ]
+}

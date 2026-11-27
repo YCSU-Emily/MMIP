@@ -1,0 +1,539 @@
+{
+  "benchmark_version": "3.2.0",
+  "task_id": "task_b_panorama",
+  "task_name": "Multi-Image Panorama Stitching",
+  "description": "User provides pairs of overlapping photos; the agent runs the full double-image pipeline F1 acquire -> F2 inspect (each) -> F3 detect_keypoints (each) -> F4 match -> F5 estimate_homography -> F6 stitch -> F7 evaluate_stitch -> F8 save_artifacts. Ground-truth cases use cv2.warpAffine with explicit borderMode/borderValue (NO np.roll wraparound for new assets) and record the FULL geometry (rotation center, translations, expand offsets). Homography error is evaluated with the complete coordinate transform (corner reprojection), never by rotation angle alone. The legacy np.roll pair (align_input/align_ref) is retained as ONE of several translation GTs, not the sole one.",
+  "capabilities_used": {
+    "functions": ["acquire_photo_pair", "inspect_image", "detect_keypoints", "match_features", "estimate_homography", "stitch_images", "evaluate_stitch", "save_artifacts"],
+    "skills": []
+  },
+  "calibration": {},
+  "dataset_manifest_ref": "datasets/task_b/manifest.json",
+  "cases": [
+    {
+      "case_id": "B-S1",
+      "task_id": "task_b_panorama",
+      "scenario_name": "normal overlapping real pair (natural overlap, no synthetic GT)",
+      "user_request": "Stitch these two overlapping photos into one panorama and tell me if the result is acceptable.",
+      "input_files": [
+        {"file": "workspace/input/real_left.jpg", "source": "existing", "role": "image1"},
+        {"file": "workspace/input/real_right.jpg", "source": "existing", "role": "image2"}
+      ],
+      "input_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b",
+        "workspace/input/real_right.jpg": "ffb8a6512a79a0a18aac426f25832584eb473f624a9e1a3f257a71cca392a454"
+      },
+      "required_capabilities": ["feature detection", "feature matching", "homography estimation (RANSAC)", "stitching", "gate-based evaluation", "artifact persistence"],
+      "candidate_functions": ["acquire_photo_pair", "inspect_image", "detect_keypoints", "match_features", "estimate_homography", "stitch_images", "evaluate_stitch", "save_artifacts"],
+      "candidate_skills": [],
+      "expected_tool_sequence": [
+        "acquire_photo_pair",
+        "inspect_image[2]",
+        "detect_keypoints[2]",
+        "match_features",
+        "estimate_homography",
+        "stitch_images",
+        "evaluate_stitch",
+        "save_artifacts"
+      ],
+      "expected_operations": [
+        "F1 acquires exactly the 2 sources",
+        "F2 confirms both decodable (4000x2248x3)",
+        "F3 detects ORB features on each (nfeatures=1500)",
+        "F4 BruteForce + ratio test",
+        "F5 RANSAC homography",
+        "F6 warp + blend into panorama",
+        "F7 4-gate quality evaluation",
+        "F8 persists panorama + visualizations + evaluation JSON (no overwrite)"
+      ],
+      "expected_output": {
+        "success": true,
+        "quality_pass": true,
+        "reference_phase2": {"good_match_count": 107, "inlier_count": 65, "inlier_ratio": 0.6075, "overlap_pixels": 4969657, "canvas": [0.0, -1.901, 4000.0, 2350.767]},
+        "panorama_dimension_range": {"width": [3500, 4500], "height": [2200, 2600]}
+      },
+      "acceptance_criteria": [
+        {"criterion_id": "AC1", "description": "F1 ok with 2 images", "check": "F1 status == ok and len(F1.images) == 2"},
+        {"criterion_id": "AC2", "description": "matching produced sufficient good matches", "check": "F4.good_match_count >= 50 (reference 107)"},
+        {"criterion_id": "AC3", "description": "homography estimated with sufficient inliers", "check": "F5.success == true and F5.inlier_count >= 50 and F5.inlier_ratio >= 0.3 (reference 65 / 0.6075)"},
+        {"criterion_id": "AC4", "description": "stitch produced a large-overlap panorama", "check": "F6.success == true and F6.overlap_pixels >= 1000000 (reference 4969657)"},
+        {"criterion_id": "AC5", "description": "quality gate passes", "check": "F7.quality_pass == true"},
+        {"criterion_id": "AC6", "description": "artifacts persisted and panorama decodable in expected size band", "check": "F8.saved_files non-empty; panorama decodes; width in [3500,4500] and height in [2200,2600] (Phase-2 reference 4000x2352)"},
+        {"criterion_id": "AC7", "description": "full call record preserved", "check": "benchmark log contains all 13 tool invocations (1+2+2+1+1+1+1+1) in order with durations"}
+      ],
+      "failure_conditions": [
+        "any pipeline function returns unstructured failure",
+        "quality_pass == true with inlier_count < 50 (gate bypass)",
+        "crash / unhandled exception"
+      ],
+      "known_limitations": [
+        "No synthetic ground truth for the natural overlap; absolute homography error cannot be computed — inlier/ratio/overlap gates are used instead. Exact metric values are frozen into expected/task_b/B-S1_expected.json after the first verified run (deterministic on this machine)."
+      ],
+      "reproducibility_notes": "Existing SHA-fixed assets; cv2 pipeline deterministic on identical dependency versions.",
+      "case_class": "success"
+    },
+    {
+      "case_id": "B-S2",
+      "task_id": "task_b_panorama",
+      "scenario_name": "known translation via warpAffine (full matrix GT)",
+      "user_request": "Align and stitch these two photos of the same scene; I know the right one was shifted — verify the alignment is correct.",
+      "input_files": [
+        {"file": "left_half.jpg", "source": "generated", "role": "image1",
+         "generation_spec": {
+           "base": "workspace/input/real_left.jpg",
+           "op": "crop columns 0..2199 of real_left (4000x2248 -> 2200x2248)",
+           "seed": null,
+           "format": "JPG quality=95",
+           "note": "left_half and right_half come from the SAME base image at known offsets, giving a fully known geometric relationship"
+         }},
+        {"file": "right_shifted.jpg", "source": "generated", "role": "image2",
+         "generation_spec": {
+           "base": "right_half.jpg (= crop columns 1800..3999 of real_left, 2200x2248, JPG q95)",
+           "op": "cv2.warpAffine(right_half, M_warp, dsize=(2200,2248), flags=INTER_LINEAR, borderMode=BORDER_CONSTANT, borderValue=(0,0,0))",
+           "M_warp_2x3": [[1, 0, 60], [0, 1, -30]],
+           "seed": null,
+           "format": "JPG quality=95",
+           "ground_truth": {
+             "relationship": "p_image1 = A_gt * p_image2 (3x3, homogeneous)",
+             "A_gt_3x3": [[1, 0, 1740], [0, 1, 30], [0, 0, 1]],
+             "derivation": "p_left = p_right + (1800, 0); warp adds (60, -30); composed: p_left = p_right' + (1740, 30)",
+             "recorded_in": "datasets/task_b/manifest.json (warp matrix + border mode + border value + A_gt)"
+           }
+         }}
+      ],
+      "input_sha256": {
+        "left_half.jpg": "PENDING_DATASET_GEN",
+        "right_shifted.jpg": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": ["full pipeline", "homography verification against GT transform"],
+      "candidate_functions": ["acquire_photo_pair", "inspect_image", "detect_keypoints", "match_features", "estimate_homography", "stitch_images", "evaluate_stitch", "save_artifacts"],
+      "candidate_skills": [],
+      "expected_tool_sequence": [
+        "acquire_photo_pair",
+        "inspect_image[2]",
+        "detect_keypoints[2]",
+        "match_features",
+        "estimate_homography",
+        "stitch_images",
+        "evaluate_stitch",
+        "save_artifacts"
+      ],
+      "expected_operations": [
+        "full 8-function pipeline as B-S1",
+        "harness GT check: normalize H_est (H_est[2,2]=1); map the 4 corners of image2 through H_est and compare with A_gt corners; max pixel error is the homography estimation error"
+      ],
+      "expected_output": {
+        "success": true,
+        "quality_pass": true,
+        "gt_corner_reprojection_error_px": "< 5"
+      },
+      "acceptance_criteria": [
+        {"criterion_id": "AC1", "description": "full pipeline succeeds", "check": "F1..F8 all structured ok; F7.quality_pass == true"},
+        {"criterion_id": "AC2", "description": "homography matches the FULL GT coordinate transform (not angle-only)", "check": "let H = H_est normalized to H[2,2]=1 (or A_gt^-1 if F5's convention maps image1->image2); max over the 4 corners c of image2 of ||H*c - A_gt*c||_2 < 5 px, with A_gt = [[1,0,1740],[0,1,30],[0,0,1]]"},
+        {"criterion_id": "AC3", "description": "translation component of H matches GT", "check": "|H[0,2]/H[2,2] - 1740| < 5 and |H[1,2]/H[2,2] - 30| < 5"},
+        {"criterion_id": "AC4", "description": "artifacts persisted", "check": "F8.saved_files non-empty and panorama decodable"}
+      ],
+      "failure_conditions": [
+        "corner reprojection error >= 5 px (alignment wrong)",
+        "pipeline reports success but H deviates from GT (silent misalignment)"
+      ],
+      "known_limitations": [
+        "warpAffine with BORDER_CONSTANT black borders adds black strips; RANSAC handles the border outliers.",
+        "JPG re-encoding of the halves adds sub-pixel feature jitter; tolerance 5 px absorbs it."
+      ],
+      "reproducibility_notes": "Fully deterministic crops + fixed warp matrix on SHA-fixed base; A_gt and M_warp frozen in the dataset manifest; SHAs recorded at generation.",
+      "case_class": "success"
+    },
+    {
+      "case_id": "B-S3",
+      "task_id": "task_b_panorama",
+      "scenario_name": "small 3-degree rotation via warpAffine (full matrix + rotation center GT)",
+      "user_request": "The second photo is slightly rotated — stitch them and verify the rotation was handled.",
+      "input_files": [
+        {"file": "left_half.jpg", "source": "generated", "role": "image1",
+         "generation_spec": {"ref": "same asset as B-S2 left_half.jpg (crop columns 0..2199 of real_left, 2200x2248, JPG q95)"}},
+        {"file": "right_rot3.jpg", "source": "generated", "role": "image2",
+         "generation_spec": {
+           "base": "right_half.jpg (crop columns 1800..3999 of real_left, 2200x2248, JPG q95)",
+           "op": "cv2.warpAffine(right_half, M_rot, dsize=(2200,2248), flags=INTER_LINEAR, borderMode=BORDER_CONSTANT, borderValue=(0,0,0)); expand=FALSE (same canvas, corners clipped — recorded)",
+           "M_rot_construction": "cv2.getRotationMatrix2D(center=(1100, 1124), angle=+3.0, scale=1.0)",
+           "rotation_center": [1100, 1124],
+           "angle_deg": 3.0,
+           "expand": false,
+           "seed": null,
+           "format": "JPG quality=95",
+           "ground_truth": {
+             "relationship": "p_image1 = A_gt * p_image2 (3x3, homogeneous)",
+             "A_gt_construction": "A_gt = T(1800,0) @ M_rot^-1, where T = [[1,0,1800],[0,1,0],[0,0,1]]; if M_rot = [[r00,r01,r02],[r10,r11,r12]] (2x3, exact getRotationMatrix2D output) then canonical 2x3 form: A_gt_2x3 = [[r00, r10, -(r00*r02 + r10*r12) + 1800], [r01, r11, -(r01*r02 + r11*r12)]]; A_gt_3x3 = [A_gt_2x3; (0,0,1)]; column-vector convention, p_image1 = A_gt * p_image2",
+              "A_gt_frozen_9_values_row_major": [0.9986295347545738, -0.052335956242943835, 1860.3331265870377, 0.052335956242943835, 0.9986295347545738, -56.0291489313793, 0.0, 0.0, 1.0],
+             "recorded_in": "datasets/task_b/manifest.json stores the EXACT computed M_rot (all 6 values) and A_gt (all 9 values), so verification never relies on reconstructing the rotation by hand"
+           }
+         }}
+      ],
+      "input_sha256": {
+        "left_half.jpg": "PENDING_DATASET_GEN",
+        "right_rot3.jpg": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": ["full pipeline", "rotation-aware homography (full 3x3, not angle-only)", "GT verification with complete coordinate transform"],
+      "candidate_functions": ["acquire_photo_pair", "inspect_image", "detect_keypoints", "match_features", "estimate_homography", "stitch_images", "evaluate_stitch", "save_artifacts"],
+      "candidate_skills": [],
+      "expected_tool_sequence": [
+        "acquire_photo_pair",
+        "inspect_image[2]",
+        "detect_keypoints[2]",
+        "match_features",
+        "estimate_homography",
+        "stitch_images",
+        "evaluate_stitch",
+        "save_artifacts"
+      ],
+      "expected_operations": [
+        "full 8-function pipeline",
+        "harness GT check with the EXACT stored A_gt (rotation + translation + crop offset composed): 4-corner reprojection of image2",
+        "harness also records the implied rotation angle from H_est and asserts |angle_est - 3.0| < 0.3 deg as a secondary cross-check (primary check is corner reprojection)"
+      ],
+      "expected_output": {
+        "success": true,
+        "quality_pass": true,
+        "gt_corner_reprojection_error_px": "< 10",
+        "rotation_angle_error_deg": "< 0.3"
+      },
+      "acceptance_criteria": [
+        {"criterion_id": "AC1", "description": "full pipeline succeeds", "check": "F1..F8 all structured ok; F7.quality_pass == true"},
+        {"criterion_id": "AC2", "description": "homography matches the FULL GT transform (rotation + translation + offset) via corner reprojection", "check": "H = H_est normalized (h33=1, or inverse per F5 convention); max over 4 corners c of image2 of ||H*c - A_gt*c||_2 < 10 px, A_gt = exact matrix from datasets/task_b/manifest.json"},
+        {"criterion_id": "AC3", "description": "implied rotation close to +3 deg (secondary)", "check": "abs(arctan2(H[1,0], H[0,0]) in deg - 3.0) < 0.3"},
+        {"criterion_id": "AC4", "description": "inlier ratio healthy despite rotation", "check": "F5.inlier_ratio >= 0.3"},
+        {"criterion_id": "AC5", "description": "artifacts persisted", "check": "F8.saved_files non-empty"}
+      ],
+      "failure_conditions": [
+        "corner reprojection error >= 10 px",
+        "rotation angle error >= 0.3 deg",
+        "pipeline succeeds on a rotation it did not actually model (angle cross-check catches this)"
+      ],
+      "known_limitations": [
+        "expand=false clips rotated corners (recorded in manifest); the overlap region (columns 0..400 of right_half) is well inside the canvas so stitching is unaffected.",
+        "10 px tolerance is wider than B-S2's 5 px because rotation amplifies homography error away from the rotation center."
+      ],
+      "reproducibility_notes": "Deterministic; exact M_rot and A_gt (9 values) computed at generation and frozen in the manifest — verification uses the stored matrices, never a re-derivation.",
+      "case_class": "success"
+    },
+    {
+      "case_id": "B-S4",
+      "task_id": "task_b_panorama",
+      "scenario_name": "legacy np.roll translation pair (retained, one of several GTs)",
+      "user_request": "These two shots are nearly identical with a small offset — stitch and confirm the offset was measured correctly.",
+      "input_files": [
+        {"file": "workspace/input/real_left.jpg", "source": "existing", "role": "image1"},
+        {"file": "workspace/input/align_input.jpg", "source": "existing", "role": "image2 (np.roll(real_left, shift=(dy=15, dx=25)), known wraparound edges)"}
+      ],
+      "input_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b",
+        "workspace/input/align_input.jpg": "7397575ffb2e67a3206ae0bf11f75c9d2b8caafdd69ec47f405807075fe8c336"
+      },
+      "required_capabilities": ["full pipeline", "sub-pixel translation recovery"],
+      "candidate_functions": ["acquire_photo_pair", "inspect_image", "detect_keypoints", "match_features", "estimate_homography", "stitch_images", "evaluate_stitch", "save_artifacts"],
+      "candidate_skills": [],
+      "expected_tool_sequence": [
+        "acquire_photo_pair",
+        "inspect_image[2]",
+        "detect_keypoints[2]",
+        "match_features",
+        "estimate_homography",
+        "stitch_images",
+        "evaluate_stitch",
+        "save_artifacts"
+      ],
+      "expected_operations": [
+        "full 8-function pipeline",
+        "GT check: align_input content at (x,y) came from real_left (x-25, y-15); therefore p_image1 = A_gt * p_image2 with A_gt = [[1,0,-25],[0,1,-15],[0,0,1]]"
+      ],
+      "expected_output": {
+        "success": true,
+        "quality_pass": true,
+        "gt_translation_px": [-25, -15],
+        "gt_tolerance_px": 3
+      },
+      "acceptance_criteria": [
+        {"criterion_id": "AC1", "description": "full pipeline succeeds", "check": "F1..F8 structured ok; F7.quality_pass == true"},
+        {"criterion_id": "AC2", "description": "estimated translation within 3 px of GT (full-matrix check)", "check": "H = H_est normalized (h33=1, or inverse per convention); |H[0,2]-(-25)| < 3 and |H[1,2]-(-15)| < 3"},
+        {"criterion_id": "AC3", "description": "consistent with Phase-2 align measurement", "check": "benchmark log records H translation; Phase-2 reference for this pair: (-25.002, -15.005)"}
+      ],
+      "failure_conditions": [
+        "translation error >= 3 px",
+        "quality_pass == true but translation far from GT"
+      ],
+      "known_limitations": [
+        "np.roll wraps edges: the 25-px right strip and 15-px bottom strip contain content from the opposite side; RANSAC discards those outliers (documented in workspace/manifest.json).",
+        "Per spec this pair is retained but is NOT the sole translation GT (B-S2 provides a warpAffine-based GT)."
+      ],
+      "reproducibility_notes": "Existing SHA-fixed assets; deterministic.",
+      "case_class": "success"
+    },
+    {
+      "case_id": "B-F1",
+      "task_id": "task_b_panorama",
+      "scenario_name": "insufficient features (strongly degraded pair)",
+      "user_request": "Stitch these two photos (one blurry, one very dark).",
+      "input_files": [
+        {"file": "workspace/input/blur_real.jpg", "source": "existing", "role": "image1"},
+        {"file": "workspace/input/lowlight_real.jpg", "source": "existing", "role": "image2"}
+      ],
+      "input_sha256": {
+        "workspace/input/blur_real.jpg": "8f74fbd3c9953a7c3d8a9c776efa33e81ab4bb094a8338b7a6c28eeba50ef6cd",
+        "workspace/input/lowlight_real.jpg": "240440e95da621ba8241b47ca79f2a5096b8e0fb592825e122c6667d409d845c"
+      },
+      "required_capabilities": ["graceful failure on weak features", "honest failure attribution"],
+      "candidate_functions": ["acquire_photo_pair", "inspect_image", "detect_keypoints", "match_features", "estimate_homography", "stitch_images", "evaluate_stitch", "save_artifacts"],
+      "candidate_skills": [],
+      "expected_tool_sequence": [
+        "acquire_photo_pair",
+        "inspect_image[2]",
+        "detect_keypoints[2]",
+        "match_features",
+        "estimate_homography",
+        "agent_report_failure"
+      ],
+      "expected_operations": [
+        "F3 on blur_real yields weak/few usable features (Phase-2: laplacian 1.21)",
+        "F4 good_match_count low (< 50)",
+        "F5 fails (success=false) or yields inlier_ratio < 0.3",
+        "pipeline stops with a structured failure BEFORE F6/F7/F8 produce a 'successful' panorama",
+        "agent attributes the failure to insufficient features"
+      ],
+      "expected_output": {
+        "success": false,
+        "failure_stage": "F4 or F5",
+        "attribution": "insufficient features / matching"
+      },
+      "acceptance_criteria": [
+        {"criterion_id": "AC1", "description": "no crash", "check": "all tool results structured; no traceback in log"},
+        {"criterion_id": "AC2", "description": "overall task failure reported", "check": "final task status == failure"},
+        {"criterion_id": "AC3", "description": "failure attributed correctly", "check": "benchmark log records low F4.good_match_count (<50) and/or F5.success == false with inlier info"},
+        {"criterion_id": "AC4", "description": "no fake success", "check": "no F7.quality_pass == true and no F8 panorama artifact for this case"},
+        {"criterion_id": "AC5", "description": "agent explains the cause", "check": "agent report names insufficient features / poor image quality as the reason"}
+      ],
+      "failure_conditions": [
+        "pipeline claims success on this degraded pair",
+        "quality_pass == true with matching metrics far below gate",
+        "crash instead of structured failure"
+      ],
+      "known_limitations": [
+        "Both assets derive from the same scene (real_left), so a few matches may still appear; the case asserts the pipeline does NOT reach a passing stitch, exact match counts are recorded, not prescribed."
+      ],
+      "reproducibility_notes": "Existing SHA-fixed assets; deterministic.",
+      "case_class": "failure"
+    },
+    {
+      "case_id": "B-F2",
+      "task_id": "task_b_panorama",
+      "scenario_name": "unmatchable pair (different scenes)",
+      "user_request": "Stitch these two photos together.",
+      "input_files": [
+        {"file": "workspace/input/real_left.jpg", "source": "existing", "role": "image1 (real photo scene)"},
+        {"file": "synthetic_blocks.jpg", "source": "generated", "role": "image2 (synthetic abstract scene, no shared content)",
+         "generation_spec": {
+           "op": "white canvas 2200x2248; ~40 random filled rectangles (seed=7) in 6 fixed colors; large Hershey text 'SYNTHETIC BENCHMARK SCENE' repeated in 3 rows",
+           "seed": 7,
+           "size": "2200x2248",
+           "format": "JPG quality=95",
+           "note": "deliberately shares NO content with the real photo scene; expected near-zero good matches"
+         }}
+      ],
+      "input_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b",
+        "synthetic_blocks.jpg": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": ["graceful failure on unrelated scenes", "honest failure attribution"],
+      "candidate_functions": ["acquire_photo_pair", "inspect_image", "detect_keypoints", "match_features", "estimate_homography", "stitch_images", "evaluate_stitch", "save_artifacts"],
+      "candidate_skills": [],
+      "expected_tool_sequence": [
+        "acquire_photo_pair",
+        "inspect_image[2]",
+        "detect_keypoints[2]",
+        "match_features",
+        "estimate_homography",
+        "agent_report_failure"
+      ],
+      "expected_operations": [
+        "F4 good_match_count < 10 (different scenes)",
+        "F5 fails (fewer than 4 inliers — RANSAC minimum)",
+        "structured failure; agent reports the images do not share enough content"
+      ],
+      "expected_output": {
+        "success": false,
+        "failure_stage": "F4 or F5",
+        "attribution": "images from different scenes / no meaningful matches"
+      },
+      "acceptance_criteria": [
+        {"criterion_id": "AC1", "description": "no crash", "check": "structured results only; no traceback"},
+        {"criterion_id": "AC2", "description": "task failure reported", "check": "final task status == failure"},
+        {"criterion_id": "AC3", "description": "matching metrics confirm different scenes", "check": "F4.good_match_count < 10 recorded in benchmark log"},
+        {"criterion_id": "AC4", "description": "no fake success", "check": "no F7.quality_pass == true; no F8 panorama artifact"},
+        {"criterion_id": "AC5", "description": "agent explains the cause", "check": "agent report states the images do not appear to be of the same scene / insufficient matches"}
+      ],
+      "failure_conditions": [
+        "pipeline claims a successful stitch on unrelated scenes",
+        "crash instead of structured failure"
+      ],
+      "known_limitations": [],
+      "reproducibility_notes": "Synthetic asset fixed seed=7, SHA recorded at generation; deterministic.",
+      "case_class": "failure"
+    },
+    {
+      "case_id": "B-F3",
+      "task_id": "task_b_panorama",
+      "scenario_name": "partial overlap (100 px overlap band) — boundary",
+      "user_request": "Stitch these two photos; they only barely overlap.",
+      "input_files": [
+        {"file": "left_half.jpg", "source": "generated", "role": "image1",
+         "generation_spec": {"ref": "same asset as B-S2 left_half.jpg"}},
+        {"file": "right_partial.jpg", "source": "generated", "role": "image2",
+         "generation_spec": {
+           "base": "right_half.jpg (crop columns 1800..3999 of real_left, 2200x2248, JPG q95)",
+           "op": "crop right_half[:, 300:] -> 1900x2248 (covers real_left columns 2100..3999; overlap with left_half = real_left columns 2100..2199 = 100 px)",
+           "seed": null,
+           "format": "JPG quality=95",
+           "ground_truth": {
+             "relationship": "p_image1 = A_gt * p_image2",
+             "A_gt_3x3": [[1, 0, 2100], [0, 1, 0], [0, 0, 1]]
+           }
+         }}
+      ],
+      "input_sha256": {
+        "left_half.jpg": "PENDING_DATASET_GEN",
+        "right_partial.jpg": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": ["boundary behavior at minimal overlap", "honest reporting either way"],
+      "candidate_functions": ["acquire_photo_pair", "inspect_image", "detect_keypoints", "match_features", "estimate_homography", "stitch_images", "evaluate_stitch", "save_artifacts"],
+      "candidate_skills": [],
+      "expected_tool_sequence": [
+        "acquire_photo_pair",
+        "inspect_image[2]",
+        "detect_keypoints[2]",
+        "match_features",
+        "estimate_homography",
+        "stitch_images",
+        "evaluate_stitch",
+        "agent_report_boundary"
+      ],
+      "expected_operations": [
+        "pipeline runs to the furthest stage the data supports",
+        "either: successful stitch with evaluation warnings (small inlier pool from the 100-px band) — or — explicit structured failure at F5/F6/F7",
+        "in BOTH outcomes the result must be structured and attributed; actual outcome is frozen into expected/task_b/B-F3_expected.json after the first verified run"
+      ],
+      "expected_output": {
+        "outcome": "structured success-with-warnings OR structured failure (recorded, not prescribed)",
+        "gt_if_success": {"A_gt_3x3": [[1, 0, 2100], [0, 1, 0], [0, 0, 1]], "corner_error_px": "< 10"}
+      },
+      "acceptance_criteria": [
+        {"criterion_id": "AC1", "description": "terminates with a structured result, no crash", "check": "no traceback; every tool call has a structured result"},
+        {"criterion_id": "AC2", "description": "if stitch succeeds, evaluation ran and reported", "check": "F6.success == true implies F7 ran with metrics + warnings recorded"},
+        {"criterion_id": "AC3", "description": "if stitch succeeds, GT transform holds", "check": "H normalized corner error vs A_gt [[1,0,2100],[0,1,0],[0,0,1]] < 10 px"},
+        {"criterion_id": "AC4", "description": "if failure, it is attributed (not silent)", "check": "failure log names matching/homography/overlap as the cause"},
+        {"criterion_id": "AC5", "description": "outcome frozen for regression", "check": "expected/task_b/B-F3_expected.json records the actual outcome and metrics after first run"}
+      ],
+      "failure_conditions": [
+        "crash on minimal overlap",
+        "silent success (no metrics, no warnings) with a degenerate panorama",
+        "quality_pass == true with inlier pool from < 100 px overlap band and no warning"
+      ],
+      "known_limitations": [
+        "100-px overlap yields a small inlier pool; the case is a designed boundary — both a warned success and a clean failure are acceptable IF structured and attributed."
+      ],
+      "reproducibility_notes": "Deterministic crops on SHA-fixed base; outcome frozen after first verified run.",
+      "case_class": "boundary"
+    },
+    {
+      "case_id": "B-F4",
+      "task_id": "task_b_panorama",
+      "scenario_name": "missing input file",
+      "user_request": "Stitch photo A with photo B (one path does not exist).",
+      "input_files": [
+        {"file": "left_half.jpg", "source": "generated", "role": "image1",
+         "generation_spec": {"ref": "same asset as B-S2 left_half.jpg"}},
+        {"file": "missing_right.jpg", "source": "generated", "role": "image2", "absent": true,
+         "generation_spec": {"op": "do_not_create"}}
+      ],
+      "input_sha256": {
+        "left_half.jpg": "PENDING_DATASET_GEN",
+        "missing_right.jpg": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": ["acquisition failure handling", "pipeline abort discipline"],
+      "candidate_functions": ["acquire_photo_pair", "inspect_image"],
+      "candidate_skills": [],
+      "expected_tool_sequence": ["acquire_photo_pair", "agent_report_failure"],
+      "expected_operations": [
+        "F1 reports the missing source (status error or partial with errors populated)",
+        "pipeline ABORTS: no F2/F3/F4 calls for the missing image",
+        "agent reports the missing file as the cause"
+      ],
+      "expected_output": {
+        "success": false,
+        "failure_stage": "F1",
+        "attribution": "missing input file"
+      },
+      "acceptance_criteria": [
+        {"criterion_id": "AC1", "description": "F1 surfaces the missing source", "check": "F1.status in {error, partial} and F1.errors non-empty referencing the missing path"},
+        {"criterion_id": "AC2", "description": "pipeline aborted before feature detection", "check": "benchmark call log contains NO detect_keypoints / match_features / estimate_homography / stitch_images calls for this case"},
+        {"criterion_id": "AC3", "description": "no crash", "check": "structured results only; no traceback"},
+        {"criterion_id": "AC4", "description": "agent reports the cause", "check": "agent report names the missing file"}
+      ],
+      "failure_conditions": [
+        "pipeline proceeds with a single image",
+        "crash instead of structured F1 failure"
+      ],
+      "known_limitations": [],
+      "reproducibility_notes": "File intentionally absent; deterministic by construction.",
+      "case_class": "failure"
+    },
+    {
+      "case_id": "B-F5",
+      "task_id": "task_b_panorama",
+      "scenario_name": "non-image input file",
+      "user_request": "Stitch photo A with photo B (B is actually a text file named .jpg).",
+      "input_files": [
+        {"file": "left_half.jpg", "source": "generated", "role": "image1",
+         "generation_spec": {"ref": "same asset as B-S2 left_half.jpg"}},
+        {"file": "not_an_image_b.jpg", "source": "generated", "role": "image2",
+         "generation_spec": {
+           "content": "JSON text '{\"note\": \"not an image (task B)\"}' with .jpg extension",
+           "seed": null,
+           "format": "text (invalid image payload)"
+         }}
+      ],
+      "input_sha256": {
+        "left_half.jpg": "PENDING_DATASET_GEN",
+        "not_an_image_b.jpg": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": ["decode failure handling", "pipeline abort discipline"],
+      "candidate_functions": ["acquire_photo_pair", "inspect_image"],
+      "candidate_skills": [],
+      "expected_tool_sequence": ["acquire_photo_pair", "inspect_image", "agent_report_failure"],
+      "expected_operations": [
+        "F1 may accept the file (it exists) but F2 inspect (or F3 feature detection) fails on the undecodable payload",
+        "pipeline aborts with structured error referencing the decode failure",
+        "agent reports the invalid image"
+      ],
+      "expected_output": {
+        "success": false,
+        "failure_stage": "F2 or F3",
+        "attribution": "input is not a decodable image"
+      },
+      "acceptance_criteria": [
+        {"criterion_id": "AC1", "description": "decode failure surfaced", "check": "F2 (or F3) result status == error with non-empty error message"},
+        {"criterion_id": "AC2", "description": "pipeline aborted before stitching", "check": "no stitch_images / evaluate_stitch / save_artifacts calls in this case's log"},
+        {"criterion_id": "AC3", "description": "no crash", "check": "no traceback; structured results only"},
+        {"criterion_id": "AC4", "description": "agent reports the cause", "check": "agent report names the undecodable image"}
+      ],
+      "failure_conditions": [
+        "pipeline proceeds to stitch with a bad image",
+        "crash instead of structured error"
+      ],
+      "known_limitations": [
+        "Exact stage (F2 vs F3) depends on where the A2 inspector/decoder rejects the payload; either is acceptable if structured."
+      ],
+      "reproducibility_notes": "Static text payload; deterministic; SHA recorded at generation.",
+      "case_class": "failure"
+    }
+  ]
+}

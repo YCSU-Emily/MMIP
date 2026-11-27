@@ -1,0 +1,7 @@
+# case C_ctype: full child stdout+stderr (Phase 2 rerun)
+## stdout:
+{"case": "C_ctype", "install_ret": 0, "nfilters": 1, "pid": 3895476, "extra": {"fprog_addr": "0x7f386102e940", "insn_addr": "0x7f386102e460", "fprog_bytes": "010000000000000060e40261387f0000", "insn_bytes": "060000000000ff7f"}, "python": "3.14.9"}
+
+## stderr:
+010000000000000060e40261387f0000
+INSN8:060000000000ff7f

@@ -1,0 +1,30 @@
+--- evidence/p1b1_audit/backup/test_function_registry.py.orig_20261127	2026-11-26 16:47:03.079843463 +0800
++++ tests/test_function_registry.py	2026-11-27 01:05:11.477286474 +0800
+@@ -147,9 +147,11 @@
+     }.items():
+         reg.mark_verified(fid, evd)
+ 
+-    # save the evidence JSON
+-    ev_path = A3_ROOT / "evidence" / "function_execution_evidence.json"
+-    ev_path.parent.mkdir(parents=True, exist_ok=True)
++    # save the evidence JSON as a TEST-LOCAL artifact only (P1-B.1).
++    # The FORMAL evidence file evidence/function_execution_evidence.json
++    # is maintained exclusively by the explicit evidence generation
++    # script (scripts/update_function_execution_evidence.py); pytest
++    # runs must never overwrite it.
+     summary = {
+         "acquire": acq["result"]["images"],
+         "inspect": ins["result"]["summary"],
+@@ -163,9 +165,9 @@
+         "durations_s": {"acquire": acq["duration_s"],
+                         "stitch": st["duration_s"]},
+     }
+-    ev_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2),
+-                       encoding="utf-8")
+-    return summary  # noqa: R1710
++    (out_dir / "function_execution_evidence.json").write_text(
++        json.dumps(summary, ensure_ascii=False, indent=2),
++        encoding="utf-8")
+ 
+ 
+ def test_unknown_function_id(reg):

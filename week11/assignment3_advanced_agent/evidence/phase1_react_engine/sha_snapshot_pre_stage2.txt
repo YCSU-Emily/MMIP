@@ -1,0 +1,266 @@
+# SHA-256 snapshot — PRE-Stage-2 baseline (design §12.1, Part D.1)
+# Date: 2026-11-27 14:25 CST  (Stage 2-A step 1, before any new file)
+# Scope: manifest (115) + design doc + frozen schema + formal evidence + audit reports 07/08
+
+## 1. Manifest gate (week11/assignment3_advanced_agent/phase3_benchmark/baseline/protected_files.sha256, run from ~/MMIP)
+  sha256sum: week11/assignment2_multimodal_agent/src/agent.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/agent.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/audio_io.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/audio_io.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/audio_pipeline.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/audio_pipeline.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/audio_utils.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/audio_utils.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/__init__.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/__init__.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/response_formatter.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/response_formatter.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/stt/base.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/stt/base.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/stt/__init__.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/stt/__init__.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/stt/stt_engine.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/stt/stt_engine.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/stt/whisper_stt.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/stt/whisper_stt.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/tts/base.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/tts/base.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/tts/espeak_tts.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/tts/espeak_tts.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/tts/__init__.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/tts/__init__.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/tts/tts_engine.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/tts/tts_engine.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/audio/voice_adapter.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/audio/voice_adapter.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/benchmark/benchmark_runner.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/benchmark/benchmark_runner.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/benchmark/__init__.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/benchmark/__init__.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/benchmark/metrics.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/benchmark/metrics.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/cache/cache_executor.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/cache/cache_executor.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/cache/cache_key.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/cache/cache_key.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/cache/cache_manager.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/cache/cache_manager.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/cache/__init__.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/cache/__init__.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/__init__.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/__init__.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/integration/cache_validation.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/integration/cache_validation.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/integration/image_context.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/integration/image_context.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/integration/__init__.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/integration/__init__.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/integration/orchestrator.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/integration/orchestrator.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/integration/response_formatter.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/integration/response_formatter.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/integration/task_logger.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/integration/task_logger.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/integration/task_state.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/integration/task_state.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/integration/unified_request.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/integration/unified_request.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/integration/voice_gateway.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/integration/voice_gateway.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/main.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/main.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/react_engine.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/react_engine.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/tool_registry.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/tool_registry.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/tools/acquisition.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/tools/acquisition.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/tools/artifacts.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/tools/artifacts.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/tools/evaluation.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/tools/evaluation.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/tools/features.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/tools/features.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/tools/homography.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/tools/homography.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/tools/__init__.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/tools/__init__.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/tools/inspection.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/tools/inspection.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/tools/matching.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/tools/matching.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/tools/stitching.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/tools/stitching.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/src/voice/__init__.py: No such file or directory
+  week11/assignment2_multimodal_agent/src/voice/__init__.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/__init__.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/__init__.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_acquisition.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_acquisition.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_agent.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_agent.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_artifacts.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_artifacts.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_audio_io.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_audio_io.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_audio_pipeline.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_audio_pipeline.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_audio_utils.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_audio_utils.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_benchmark.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_benchmark.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_cache.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_cache.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_evaluation.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_evaluation.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_features.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_features.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_homography.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_homography.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_inspection.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_inspection.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_integration_cache_validation.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_integration_cache_validation.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_integration_image_context.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_integration_image_context.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_integration_orchestrator.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_integration_orchestrator.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_integration_request.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_integration_request.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_integration_task_logger.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_integration_task_logger.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_integration_voice_gateway.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_integration_voice_gateway.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_matching.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_matching.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_registry.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_registry.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_response_formatter.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_response_formatter.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_stitching.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_stitching.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_stt.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_stt.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_tts.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_tts.py: FAILED open or read
+  sha256sum: week11/assignment2_multimodal_agent/tests/test_voice_adapter.py: No such file or directory
+  week11/assignment2_multimodal_agent/tests/test_voice_adapter.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/function_registry_list.json: No such file or directory
+  week11/assignment3_advanced_agent/evidence/function_registry_list.json: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/pytest_phase2.log: No such file or directory
+  week11/assignment3_advanced_agent/evidence/pytest_phase2.log: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/run_evidence.log: No such file or directory
+  week11/assignment3_advanced_agent/evidence/run_evidence.log: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/skill_registry_list.json: No such file or directory
+  week11/assignment3_advanced_agent/evidence/skill_registry_list.json: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/stt_tts_evidence.json: No such file or directory
+  week11/assignment3_advanced_agent/evidence/stt_tts_evidence.json: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/tts_phase2_evidence.wav: No such file or directory
+  week11/assignment3_advanced_agent/evidence/tts_phase2_evidence.wav: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/skill1_outputs/blur_real_report.json: No such file or directory
+  week11/assignment3_advanced_agent/evidence/skill1_outputs/blur_real_report.json: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/skill1_outputs/lowlight_real_report.json: No such file or directory
+  week11/assignment3_advanced_agent/evidence/skill1_outputs/lowlight_real_report.json: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/skill1_outputs/noisy_real_report.json: No such file or directory
+  week11/assignment3_advanced_agent/evidence/skill1_outputs/noisy_real_report.json: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/skill1_outputs/real_left_report.json: No such file or directory
+  week11/assignment3_advanced_agent/evidence/skill1_outputs/real_left_report.json: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/skill2_outputs/aligned.jpg: No such file or directory
+  week11/assignment3_advanced_agent/evidence/skill2_outputs/aligned.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/skill2_outputs/crop_1500x1000.jpg: No such file or directory
+  week11/assignment3_advanced_agent/evidence/skill2_outputs/crop_1500x1000.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/skill2_outputs/perspective_shear.jpg: No such file or directory
+  week11/assignment3_advanced_agent/evidence/skill2_outputs/perspective_shear.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/skill2_outputs/resize_1024.jpg: No such file or directory
+  week11/assignment3_advanced_agent/evidence/skill2_outputs/resize_1024.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/evidence/skill2_outputs/rotate_90.jpg: No such file or directory
+  week11/assignment3_advanced_agent/evidence/skill2_outputs/rotate_90.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/workspace/input/align_input.jpg: No such file or directory
+  week11/assignment3_advanced_agent/workspace/input/align_input.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/workspace/input/align_ref.jpg: No such file or directory
+  week11/assignment3_advanced_agent/workspace/input/align_ref.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/workspace/input/blur_real.jpg: No such file or directory
+  week11/assignment3_advanced_agent/workspace/input/blur_real.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/workspace/input/lowlight_real.jpg: No such file or directory
+  week11/assignment3_advanced_agent/workspace/input/lowlight_real.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/workspace/input/noisy_real.jpg: No such file or directory
+  week11/assignment3_advanced_agent/workspace/input/noisy_real.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/workspace/input/real_left.jpg: No such file or directory
+  week11/assignment3_advanced_agent/workspace/input/real_left.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/workspace/input/real_right.jpg: No such file or directory
+  week11/assignment3_advanced_agent/workspace/input/real_right.jpg: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/workspace/manifest.json: No such file or directory
+  week11/assignment3_advanced_agent/workspace/manifest.json: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/skills/image_geometry_transform/SKILL.md: No such file or directory
+  week11/assignment3_advanced_agent/skills/image_geometry_transform/SKILL.md: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/skills/image_quality_analysis/SKILL.md: No such file or directory
+  week11/assignment3_advanced_agent/skills/image_quality_analysis/SKILL.md: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/skills/image_geometry_transform/scripts/geometry_transform.py: No such file or directory
+  week11/assignment3_advanced_agent/skills/image_geometry_transform/scripts/geometry_transform.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/skills/image_quality_analysis/scripts/quality_analysis.py: No such file or directory
+  week11/assignment3_advanced_agent/skills/image_quality_analysis/scripts/quality_analysis.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/erixnet_a3/a2_compat.py: No such file or directory
+  week11/assignment3_advanced_agent/erixnet_a3/a2_compat.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/erixnet_a3/function_adapters.py: No such file or directory
+  week11/assignment3_advanced_agent/erixnet_a3/function_adapters.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/erixnet_a3/function_registry.py: No such file or directory
+  week11/assignment3_advanced_agent/erixnet_a3/function_registry.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/erixnet_a3/__init__.py: No such file or directory
+  week11/assignment3_advanced_agent/erixnet_a3/__init__.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/erixnet_a3/skill_registry.py: No such file or directory
+  week11/assignment3_advanced_agent/erixnet_a3/skill_registry.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/tests/conftest.py: No such file or directory
+  week11/assignment3_advanced_agent/tests/conftest.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/tests/__init__.py: No such file or directory
+  week11/assignment3_advanced_agent/tests/__init__.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/tests/test_function_registry.py: No such file or directory
+  week11/assignment3_advanced_agent/tests/test_function_registry.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/tests/test_skill1_quality.py: No such file or directory
+  week11/assignment3_advanced_agent/tests/test_skill1_quality.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/tests/test_skill2_geometry.py: No such file or directory
+  week11/assignment3_advanced_agent/tests/test_skill2_geometry.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/tests/test_skill_registry.py: No such file or directory
+  week11/assignment3_advanced_agent/tests/test_skill_registry.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/scripts/make_test_assets.py: No such file or directory
+  week11/assignment3_advanced_agent/scripts/make_test_assets.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/scripts/run_evidence.py: No such file or directory
+  week11/assignment3_advanced_agent/scripts/run_evidence.py: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/requirements.txt: No such file or directory
+  week11/assignment3_advanced_agent/requirements.txt: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/docs/decision_record_schema.json: No such file or directory
+  week11/assignment3_advanced_agent/docs/decision_record_schema.json: FAILED open or read
+  sha256sum: week11/assignment3_advanced_agent/docs/phase1_architecture.md: No such file or directory
+  week11/assignment3_advanced_agent/docs/phase1_architecture.md: FAILED open or read
+  sha256sum: week11/assignment3_skills_agent/README.md: No such file or directory
+  week11/assignment3_skills_agent/README.md: FAILED open or read
+  sha256sum: WARNING: 115 listed files could not be read
+  -> summary: 113 OK / 2 FAILED (previously authorized: tests/conftest.py, tests/test_function_registry.py) / 1 WARNING (manifest header line, unchanged from baseline)
+
+## 2. T4 prerequisite capability recheck (design §10.2/§13①; read-only grep)
+   pattern: fft|frequency|spectr|moire|dft|wavelet (case-insensitive)
+   scope: week11/assignment2_multimodal_agent/src/tools/, src/audio/, week11/assignment3_advanced_agent/skills/
+   result: 0 matches -> frequency-domain capability gap objectively confirmed (unchanged)
+
+## 3. Key protected file SHAs (pre-stage-2)
+  401a44c78269605d83ed98a2d9bc1875c90df9c4b8e614182c6fbaf5f7897eac  docs/phase1_react_engine_design.md
+  ff0dc73ec710a2445111c0f70b70ab0ae9f5142144c0d185f1cb4097fc6b4ac7  docs/decision_record_schema.json
+  2efa39fac548fb34c6da6c2671ad460def6a005b384bd0caca48021fe8d8ab84  docs/phase1_architecture.md
+  11364fa4a7ada263c461c4cde31164c30cc9f9a85a90c5887a0eb132c8b3ba24  evidence/function_execution_evidence.json
+  c5185dd9debafa36efabf21b421801276711bd489df7aa662649dfc8d620ac23  evidence/function_registry_list.json
+  5d3369c87e8b8b58dccb23878cc85b22c18f1917f53ce7dcabf170d734d232cf  evidence/skill_registry_list.json
+  6210a11cec13886a4cbc6b32648cb9875a13b09d64936ed449ff5d9f5473871d  phase3_benchmark/baseline/protected_files.sha256
+  93274b41e6215ab56e56f1cd776d37d4ce96d6b8c6ddca04875cb1ffdc55892e  tests/conftest.py
+  c7c97ac8cda403ad54c3ce5298e6875c313f8271888505e92922e7757d04847d  tests/evidence_guard_impl.py
+  bf791f0e1bf25da8803e2c0a1b273fa195c8ab8b4b24ff3b8480e01350b517dc  tests/test_evidence_integrity_guard.py
+  59bcb68e0776a7e7c959db020c61a6bf948e50096012c9788a562d8ffa0f4512  erixnet_a3/agent_controller.py
+  e51a16b54a00efa02c05169dd2514bd19fb298bacc9f395c3bb6c65cf8aab5ba  erixnet_a3/function_registry.py
+  6e8a4356800314d9189523c85bc873598fbd1ecd6369a7d1486d6032f0048e4c  erixnet_a3/skill_registry.py
+  4c64d9ed897ec9eeb9d2d4635e0e55f66a6e7429b7f355f21ea2e9e23109544b  erixnet_a3/function_adapters.py
+  62336b926f040b2f58f825dbac5c5bc6d5ff12c2ff81750b587813253b6c9c7d  erixnet_a3/a2_compat.py
+
+## 4. Approved audit deliverables (Q-C1 closure chain, unmodified)
+  4ee65996abd4bf5d05f31fecfe14a6ffc64bce6bb7180771db2f1e9e1c37e278  reports/stage2_preimplementation_audit/07_codegen_rubric_closure.md
+  874ed44f8f940cd4bc0d813c879dadccf818ab722a959ea18fc5156522265d77  reports/stage2_preimplementation_audit/08_g1_s3_consistency.md
+  bc303414843be143e6798eba7a3a8adf616afd8b1802e04d1c25b34bda0ae16b  reports/stage2_preimplementation_audit/FINAL_SUMMARY.md
+
+## 5. New-file baseline (pre-step-1): erixnet_a3/react/ does NOT exist; no Stage 2 files exist yet.

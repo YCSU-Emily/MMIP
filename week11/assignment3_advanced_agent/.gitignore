@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Exclude temporary pytest outputs, but retain official P1-B evidence
+workspace/output/pytest/*
+!workspace/output/pytest/p1b_20261127_004010_d713/
+!workspace/output/pytest/p1b_20261127_004010_d713/**
+
+# Exclude duplicated / superseded panorama execution artifacts
+workspace/output/evidence_run/
+
+# Local temporary files
+*.tmp
+*.log
+.DS_Store

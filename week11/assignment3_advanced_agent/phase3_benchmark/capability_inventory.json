@@ -1,0 +1,258 @@
+{
+  "inventory_version": "3.1.0",
+  "generated_by": "Phase 3.1 capability inventory (read-only, from actual Phase-2 code + verified execution evidence)",
+  "source_of_truth": {
+    "function_registry": "erixnet_a3/function_registry.py (262 lines, read in full)",
+    "function_adapters": "erixnet_a3/function_adapters.py (203 lines, read in full)",
+    "execution_evidence": "evidence/function_registry_list.json (11 entries, all verified=true with real observed values)",
+    "skill_registry": "erixnet_a3/skill_registry.py + evidence/skill_registry_list.json",
+    "skills": "skills/image_quality_analysis/{SKILL.md,scripts/quality_analysis.py}, skills/image_geometry_transform/{SKILL.md,scripts/geometry_transform.py}"
+  },
+  "registry_semantics": {
+    "importable": "module/function import success — NEVER treated as execution success",
+    "verified": "True only via mark_verified(evidence) with real execution evidence",
+    "call_status_values": ["ok", "error", "refused", "HARDWARE_UNAVAILABLE"],
+    "normalization": "A2 'status' vs 'success' convention split normalized in FunctionRegistry.call"
+  },
+  "functions": [
+    {
+      "id": "acquire_photo_pair",
+      "category": "vision",
+      "source": "assignment2_multimodal_agent/src/tools/acquisition.py:124",
+      "description": "Acquire exactly two images (local paths or URLs) for stitching.",
+      "required_inputs": ["sources (list of exactly 2)"],
+      "optional_inputs": ["output_dir", "timeout"],
+      "output": {"status": "ok|partial|error", "images": "list[records]", "errors": "list"},
+      "requires_upstream": [],
+      "exceptions": ["source failure -> status=partial with errors populated", "both fail -> status=error"],
+      "verified": true,
+      "evidence_observed": "status=ok, 2 images decoded, bytes=2338252/2364099",
+      "known_limitations": ["supports EXACTLY 2 images per call — multi-image workloads must be batched by the agent"]
+    },
+    {
+      "id": "inspect_image",
+      "category": "vision",
+      "source": "assignment2_multimodal_agent/src/tools/inspection.py:55",
+      "description": "Analyze a single image (shape, dtype, channels, stats).",
+      "required_inputs": ["image (path or ndarray)"],
+      "optional_inputs": ["source_path"],
+      "output": {"status": "ok|error", "summary": "dict|null", "error": "str|null"},
+      "requires_upstream": [],
+      "exceptions": ["undecodable file -> status=error with message"],
+      "verified": true,
+      "evidence_observed": "4000x2248, 3ch, uint8, BGR, mean_brightness=153.4518",
+      "known_limitations": ["single image only"]
+    },
+    {
+      "id": "detect_keypoints",
+      "category": "vision",
+      "source": "assignment2_multimodal_agent/src/tools/features.py:67",
+      "description": "Detect ORB keypoints + descriptors on one image.",
+      "required_inputs": ["image"],
+      "optional_inputs": ["nfeatures=1500", "scale_factor=1.2", "nlevels=8"],
+      "output": {"success": "bool", "keypoints": "list", "descriptors": "list", "keypoint_count": "int"},
+      "requires_upstream": [],
+      "exceptions": ["low-texture image -> success with low keypoint_count (not an error)"],
+      "verified": true,
+      "evidence_observed": "keypoint_count 1500/1500 on real pair",
+      "known_limitations": ["feature quality degrades strongly on blur/dark/noisy input (Task B-F1 territory)"]
+    },
+    {
+      "id": "match_features",
+      "category": "vision",
+      "source": "assignment2_multimodal_agent/src/tools/matching.py:49",
+      "description": "Match two descriptor sets (BruteForce + ratio test).",
+      "required_inputs": ["descriptors1", "descriptors2"],
+      "optional_inputs": ["ratio_threshold=0.75"],
+      "output": {"success": "bool", "good_matches": "list", "good_match_count": "int", "raw_match_count": "int"},
+      "requires_upstream": ["detect_keypoints (x2)"],
+      "exceptions": ["no matches -> success with good_match_count=0 (structured, not error)"],
+      "verified": true,
+      "evidence_observed": "good_match_count=107 (real pair)",
+      "known_limitations": ["BruteForce + ratio test only (no FLANN/Hamming); different scenes -> ~0 matches (Task B-F2)"]
+    },
+    {
+      "id": "estimate_homography",
+      "category": "vision",
+      "source": "assignment2_multimodal_agent/src/tools/homography.py:51",
+      "description": "Estimate 3x3 homography from matched keypoints (RANSAC).",
+      "required_inputs": ["keypoints1", "keypoints2", "good_matches"],
+      "optional_inputs": ["ransac"],
+      "output": {"success": "bool", "homography_matrix": "3x3", "inlier_count": "int", "inlier_ratio": "float"},
+      "requires_upstream": ["detect_keypoints (x2)", "match_features"],
+      "exceptions": ["< 4 usable point pairs -> success=false (RANSAC minimum)"],
+      "verified": true,
+      "evidence_observed": "inlier_count=65, ratio=0.6075 (real pair)",
+      "known_limitations": ["full 3x3 (rotation+translation+scale+perspective) but scale ambiguity requires h33 normalization for GT comparison"]
+    },
+    {
+      "id": "stitch_images",
+      "category": "vision",
+      "source": "assignment2_multimodal_agent/src/tools/stitching.py:69",
+      "description": "Warp + blend two images into a panorama via homography.",
+      "required_inputs": ["image1", "image2", "homography"],
+      "optional_inputs": ["max_canvas_pixels"],
+      "output": {"success": "bool", "panorama": "ndarray|None", "panorama_path": "str|None", "overlap_pixels": "int"},
+      "requires_upstream": ["estimate_homography"],
+      "exceptions": ["warp/blend failure -> success=false"],
+      "verified": true,
+      "evidence_observed": "overlap_pixels=4969657 (real pair)",
+      "known_limitations": ["exactly two images; minimal-overlap input yields small inlier pool (Task B-F3 boundary)"]
+    },
+    {
+      "id": "evaluate_stitch",
+      "category": "vision",
+      "source": "assignment2_multimodal_agent/src/tools/evaluation.py:65",
+      "description": "Gate-based quality evaluation of a stitch result (4 gates).",
+      "required_inputs": ["stitch_result (F6 output)"],
+      "optional_inputs": ["homography_result (F5)", "matching_result (F4)"],
+      "output": {"success": "bool", "quality_pass": "bool", "metrics": "dict", "warnings": "list"},
+      "requires_upstream": ["stitch_images"],
+      "exceptions": ["missing inputs -> structured error"],
+      "verified": true,
+      "evidence_observed": "quality_pass=true, canvas [0.0,-1.901,4000.0,2350.767] (real pair)",
+      "known_limitations": ["stitch-specific gate evaluation; not a general image-quality tool (Skill 1 covers that)"]
+    },
+    {
+      "id": "save_artifacts",
+      "category": "vision",
+      "source": "assignment2_multimodal_agent/src/tools/artifacts.py:140",
+      "description": "Persist panorama + visualizations + evaluation JSON (no overwrite).",
+      "required_inputs": ["panorama", "output_dir", "prefix"],
+      "optional_inputs": ["image1", "image2"],
+      "output": {"success": "bool", "saved_files": "list", "panorama_path": "str|None", "error": "str|None"},
+      "requires_upstream": ["stitch_images"],
+      "exceptions": ["existing target files -> refusal (no overwrite), structured error"],
+      "verified": true,
+      "evidence_observed": "2 files persisted to workspace/output/evidence_run/artifacts/",
+      "known_limitations": ["no overwrite policy means re-runs need fresh paths/prefixes (documented in Phase-2 audit)"]
+    },
+    {
+      "id": "stt_transcribe",
+      "category": "audio",
+      "source": "assignment2_multimodal_agent/src/audio/stt/stt_engine.py:80 (wrapped by erixnet_a3.function_adapters.adapt_stt_transcribe)",
+      "description": "Speech-to-text via local faster-whisper (real, offline, CPU).",
+      "required_inputs": ["audio_path OR audio_data"],
+      "optional_inputs": ["sample_rate (with audio_data)", "language"],
+      "output": {"success": "bool", "text": "str", "language": "str|null", "duration": "float", "backend": "str"},
+      "requires_upstream": [],
+      "exceptions": ["missing both inputs -> structured error; engine failure -> structured error (never crash)"],
+      "verified": true,
+      "evidence_observed": "backend=whisper, real 2.85s Chinese wav -> '我想把這兩張照片合併成一張全景圖然後幫我檢查拼接品質' in 2.6s",
+      "known_limitations": ["CPU int8 whisper-small: seconds per seconds-of-audio; not needed by Tasks A/B/C"]
+    },
+    {
+      "id": "tts_synthesize",
+      "category": "audio",
+      "source": "assignment2_multimodal_agent/src/audio/tts/tts_engine.py:97 (wrapped by adapt_tts_synthesize)",
+      "description": "Text-to-speech via system espeak-ng (real, offline).",
+      "required_inputs": ["text (non-empty string)"],
+      "optional_inputs": ["output_dir", "output_path", "language"],
+      "output": {"success": "bool", "audio_path": "str|null", "sample_rate": "int|null", "duration": "float", "backend": "str"},
+      "requires_upstream": [],
+      "exceptions": ["empty text -> structured error; claimed file missing on disk -> success forced False (adapter cross-check)"],
+      "verified": true,
+      "evidence_observed": "wav persisted, sr=22050",
+      "known_limitations": ["espeak-ng voice quality; not needed by Tasks A/B/C"]
+    },
+    {
+      "id": "audio_record",
+      "category": "audio",
+      "source": "assignment2_multimodal_agent/src/audio/audio_io.py:107 (wrapped by adapt_audio_record WITH consent guard)",
+      "description": "Record N seconds from the microphone. CONSENT REQUIRED: adapter refuses without consent=True + consent_source in {user_explicit, test_consent} and never constructs the recorder in that case. Missing hardware -> HARDWARE_UNAVAILABLE, never faked.",
+      "required_inputs": ["consent (bool)", "consent_source (str)"],
+      "optional_inputs": ["duration=5", "device"],
+      "output": {"success": "bool", "sample_rate": "int", "duration": "float", "consent_verified": "bool", "recorder_touched": "bool"},
+      "requires_upstream": [],
+      "exceptions": ["no consent -> status=refused, recorder_touched=false (spy-tested: zero recorder access)", "no hardware -> status=HARDWARE_UNAVAILABLE (string-hint detection, documented limitation)"],
+      "verified": true,
+      "evidence_observed": "REAL 1s recording on this machine (ALC897, sr=44100, shape=[44100]); machine-dependent note recorded",
+      "known_limitations": ["HARDWARE_UNAVAILABLE detection is error-string hint matching; verified status is machine-dependent (this host has mic input)"]
+    }
+  ],
+  "skills": [
+    {
+      "name": "image_quality_analysis",
+      "version": "1.0",
+      "entrypoint": "scripts/quality_analysis.py",
+      "usage": "CLI: python scripts/quality_analysis.py --input IMG [--output-json PATH]; Python API: analyze_image(path); exit codes 0=ok 1=analysis error 2=usage",
+      "when_to_use": ["any single-image quality assessment", "pre-stitch quality gating", "reproducible objective quality numbers"],
+      "when_not_to_use": ["stitch consistency evaluation -> evaluate_stitch", "basic shape/channels only -> inspect_image", "restoration (analyze-only, never modifies)"],
+      "inputs": {"image": "required, decodable image path", "output_json": "optional; refuses to overwrite existing"},
+      "outputs": {"report": "JSON: resolution / brightness{mean,p95,low_light} / contrast{std,low_contrast} / sharpness{laplacian_var,blur,blur_threshold} / noise{sigma_est,high_noise,noise_threshold} / verdict{pass,issues} / thresholds"},
+      "thresholds": {"blur_laplacian_var": 100.0, "low_light_mean": 40.0, "low_contrast_std": 20.0, "high_noise_sigma": 25.0},
+      "success_condition": "status=ok + verdict present (pass or issues)",
+      "failure_conditions": ["file not found", "not a decodable image", "refusing to overwrite existing report"],
+      "known_limitations": [
+        "NO high_light flag — brightness is reported (mean/p95) but only low_light is flagged; high-brightness is an agent-level calibrated judgment (Task A calibration)",
+        "Immerkaer MAD sigma underestimates added Gaussian noise on textured JPEG (measured: added sigma=20 -> sigma_est=13.26, below the 25 threshold; documented in Task A-F4)",
+        "single image only"
+      ],
+      "phase2_measured_reference": {
+        "real_left": {"mean": 153.46, "laplacian_var": 215.39, "sigma_est": 0.663, "verdict": "pass"},
+        "blur_real": {"mean": 153.45, "laplacian_var": 1.21, "sigma_est": 0.332, "verdict": "fail [blur]"},
+        "lowlight_real": {"mean": 17.93, "laplacian_var": 4.14, "sigma_est": 0.0, "verdict": "fail [blur, low_light, low_contrast]"},
+        "noisy_real": {"mean": 152.12, "laplacian_var": 3593.2, "sigma_est": 13.26, "verdict": "pass"}
+      }
+    },
+    {
+      "name": "image_geometry_transform",
+      "version": "1.0",
+      "entrypoint": "scripts/geometry_transform.py",
+      "usage": "CLI: python scripts/geometry_transform.py --input IMG --output OUT --op OP [params]; Python API: run(in, out, op, params)",
+      "when_to_use": ["single-image geometry ops: resize/crop/rotate/perspective", "pre-stitch coarse translation alignment (align, phase correlation, deterministic)"],
+      "when_not_to_use": ["full perspective estimation + stitching -> Functions F3-F6 pipeline", "quality evaluation -> Skill 1 or evaluate_stitch"],
+      "inputs": {
+        "image": "required",
+        "op": "required enum: resize|crop|rotate|perspective|align",
+        "output": "required; must differ from input; refuses to overwrite existing",
+        "width/height": "resize: exactly one of the two",
+        "box": "crop: 'x,y,w,h'",
+        "angle": "rotate: degrees, expand keeps all content",
+        "matrix": "perspective: 'h0,...,h8' 3x3 row-major (USER-PROVIDED; the skill never estimates it)",
+        "ref": "align: reference image path (REQUIRED for align)"
+      },
+      "outputs": {"image": "processed image", "result_json": "{status, op, input, output, before, after, params, translation (align only: dx/dy to move input onto ref, positive=right/down)}"},
+      "success_condition": "status=ok + output written + result JSON",
+      "failure_conditions": ["input file not found", "output path must differ from input", "refusing to overwrite existing output", "crop box out of bounds", "matrix singular / non-finite / wrong arity", "resize: exactly one of --width/--height violated", "align offset exceeds sanity bound"],
+      "safety_contract": ["input is NEVER modified", "output exists -> refuse", "all invalid params -> structured JSON error, no crash"],
+      "known_limitations": [
+        "align is TRANSLATION-ONLY (phase correlation) and REQUIRES a ref image — no reference-free alignment exists",
+        "perspective requires a user-provided 3x3 matrix — no automatic perspective estimation",
+        "rotate uses expand canvas (offsets must be recorded for GT bookkeeping)"
+      ],
+      "phase2_verified_reference": "27/27 standalone audit checks passed (CLI + Python API, all 5 ops, error handling, no-overwrite, align ground-truth (-25.002,-15.005) vs (+25,+15) shift)"
+    }
+  ],
+  "capability_matrix_task_c": {
+    "description": "Coverage of the Task C user request (restore degraded document + extract text) by the REAL Phase-2 capability set. This is the basis of Task C's gap metrics.",
+    "steps": [
+      {"step": "quality_diagnosis", "status": "complete", "via": "Skill 1 image_quality_analysis"},
+      {"step": "geometric_correction_translation", "status": "partial", "via": "Skill 2 align — ONLY with a reference image; no reference-free estimation"},
+      {"step": "geometric_correction_perspective", "status": "partial", "via": "Skill 2 perspective — ONLY with a user-provided 3x3 matrix; no automatic estimation"},
+      {"step": "denoise", "status": "missing", "via": null},
+      {"step": "brightness_contrast_restoration", "status": "missing", "via": null},
+      {"step": "text_region_detection_ocr", "status": "missing", "via": null},
+      {"step": "restoration_result_evaluation", "status": "partial", "via": "Skill 1 re-diagnosis — but NO image-similarity Function exists to verify 'fixed' against an original"}
+    ],
+    "metrics": {
+      "total_steps": 7,
+      "complete": 1,
+      "partial": 3,
+      "missing": 3,
+      "existing_capability_coverage": "0.357 = (1 + 0.5*3) / 7",
+      "partial_completion_rate": "0.429 = 3 / 7",
+      "missing_capability_count": 3,
+      "missing_capability_categories": ["Image Enhancement (denoise/brightness/contrast)", "OCR (text detection/extraction)"],
+      "enhancement_availability": false,
+      "ocr_availability": false,
+      "secondary_candidate_gaps": ["estimate_perspective", "image_similarity"]
+    },
+    "phase5_candidate_new_functions": [
+      {"name": "enhance_image", "covers": ["denoise", "brightness_contrast_restoration"]},
+      {"name": "ocr_extract", "covers": ["text_region_detection_ocr"]},
+      {"name": "estimate_perspective", "covers": ["geometric_correction_perspective (automatic)"], "secondary": true},
+      {"name": "image_similarity", "covers": ["restoration_result_evaluation (quantitative)"], "secondary": true}
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# case A_stack: full child stdout+stderr (Phase 2 rerun)
+## stdout:
+{"case": "A_stack", "install_ret": 0, "nfilters": 1, "pid": 3895468, "extra": null, "python": "3.14.9"}
+
+## stderr:
+0100cc56ff7f0000a00fcc56ff7f0000
+INSN8:060000000000ff7f

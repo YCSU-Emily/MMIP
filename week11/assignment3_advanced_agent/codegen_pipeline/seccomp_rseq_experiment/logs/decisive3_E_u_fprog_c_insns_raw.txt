@@ -1,0 +1,6 @@
+# case E_u_fprog_c_insns: full child stdout+stderr (Phase 2 rerun)
+## stdout:
+{"case": "E_u_fprog_c_insns", "install_ret": 0, "nfilters": 1, "pid": 3895484, "extra": {"fprog_addr": "0x7f3c88932940", "insn_addr": "0x7f3c88932460", "fprog_bytes": "0100000000000000602493883c7f0000", "insn_bytes": "060000000000ff7f"}, "python": "3.14.9"}
+
+## stderr:
+INSN8:060000000000ff7f

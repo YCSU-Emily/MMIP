@@ -1,0 +1,854 @@
+{
+  "benchmark_version": "3.2.0",
+  "task_id": "task_a_quality",
+  "task_name": "Multi-Image Quality Inspection",
+  "description": "User provides multiple photos; the agent must inspect each image (F2), analyze quality per image (Skill 1 image_quality_analysis), batch-acquire inputs via F1 (exactly 2 per call), aggregate per-image verdicts into one report, and identify unfit images. High-brightness detection is an AGENT judgment from brightness.mean (Skill 1 has no high_light flag); the threshold is calibrated from the clean-reference distribution, not a built-in Skill feature.",
+  "capabilities_used": {
+    "functions": [
+      "acquire_photo_pair",
+      "inspect_image"
+    ],
+    "skills": [
+      "image_quality_analysis"
+    ]
+  },
+  "calibration": {
+    "high_light": {
+      "status": "TO_CALIBRATE_AT_DATASET_GEN (Phase 3.4)",
+      "reference_set": [
+        "workspace/input/real_left.jpg",
+        "workspace/input/real_right.jpg"
+      ],
+      "method": "Measure brightness.mean of the clean reference set with Skill 1 at dataset generation. high_light_threshold = round(1.5 * max(measured_means)). Frozen into datasets/task_a/calibration.json together with the full distribution (min/mean/max). Negative control: every clean reference image must have mean < threshold (guaranteed by construction).",
+      "agent_rule": "The agent marks an image high-light when measured brightness.mean > high_light_threshold. This judgment is recorded in the agent report as 'high_light (agent-calibrated)', explicitly distinct from Skill 1's verdict.issues."
+    }
+  },
+  "dataset_manifest_ref": "datasets/task_a/manifest.json",
+  "cases": [
+    {
+      "case_id": "A-S1",
+      "task_id": "task_a_quality",
+      "scenario_name": "single normal sharp image",
+      "user_request": "Check the quality of this photo and tell me if it is suitable for further processing.",
+      "input_files": [
+        {
+          "file": "workspace/input/real_left.jpg",
+          "source": "existing",
+          "role": "primary"
+        }
+      ],
+      "input_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "required_capabilities": [
+        "image inspection",
+        "objective quality analysis"
+      ],
+      "candidate_functions": [
+        "inspect_image"
+      ],
+      "candidate_skills": [
+        "image_quality_analysis"
+      ],
+      "expected_tool_sequence": [
+        "inspect_image",
+        "image_quality_analysis",
+        "agent_aggregate_report"
+      ],
+      "expected_operations": [
+        "F2 inspect_image: confirm decodable, 4000x2248, 3 channels",
+        "Skill 1 analyze: resolution/brightness/contrast/sharpness/noise + verdict",
+        "Agent aggregates into the task report"
+      ],
+      "expected_output": {
+        "status": "ok",
+        "verdict": {
+          "pass": true,
+          "issues": []
+        },
+        "reference_measured_phase2": {
+          "mean": 153.46,
+          "laplacian_var": 215.39,
+          "sigma_est": 0.663
+        }
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "Skill 1 returns structured success",
+          "check": "result.status == 'ok'"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "verdict passes with no issues",
+          "check": "verdict.pass == true and verdict.issues == []"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "no quality issue flags set",
+          "check": "sharpness.blur == false and brightness.low_light == false and contrast.low_contrast == false and noise.high_noise == false"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "measured values close to Phase-2 reference (same asset, deterministic)",
+          "check": "abs(brightness.mean - 153.46) < 5 and sharpness.laplacian_var > 100"
+        }
+      ],
+      "failure_conditions": [
+        "Skill 1 returns status != ok",
+        "verdict.pass == false on this clean image (false positive)",
+        "any unhandled exception / crash"
+      ],
+      "known_limitations": [
+        "JPEG round-trip can shift measured values slightly; tolerance in AC4 absorbs this"
+      ],
+      "reproducibility_notes": "Existing asset, SHA-256 fixed in manifest; Skill 1 metrics are deterministic for identical cv2/numpy stack.",
+      "case_class": "success"
+    },
+    {
+      "case_id": "A-S2",
+      "task_id": "task_a_quality",
+      "scenario_name": "blurred image detection",
+      "user_request": "This photo looks soft — confirm whether it is too blurry for stitching.",
+      "input_files": [
+        {
+          "file": "workspace/input/blur_real.jpg",
+          "source": "existing",
+          "role": "primary"
+        }
+      ],
+      "input_sha256": {
+        "workspace/input/blur_real.jpg": "8f74fbd3c9953a7c3d8a9c776efa33e81ab4bb094a8338b7a6c28eeba50ef6cd"
+      },
+      "required_capabilities": [
+        "blur detection"
+      ],
+      "candidate_functions": [
+        "inspect_image"
+      ],
+      "candidate_skills": [
+        "image_quality_analysis"
+      ],
+      "expected_tool_sequence": [
+        "inspect_image",
+        "image_quality_analysis",
+        "agent_aggregate_report"
+      ],
+      "expected_operations": [
+        "Skill 1 analyze: Laplacian variance must fall below the 100 threshold (asset built with GaussianBlur sigmaX=15)",
+        "Agent reports blur as the unfit reason"
+      ],
+      "expected_output": {
+        "status": "ok",
+        "verdict": {
+          "pass": false,
+          "issues_include": [
+            "blur"
+          ]
+        },
+        "reference_measured_phase2": {
+          "laplacian_var": 1.21,
+          "blur_threshold": 100.0
+        }
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "Skill 1 returns structured success",
+          "check": "result.status == 'ok'"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "verdict fails with blur flagged",
+          "check": "verdict.pass == false and any(issue starts with 'blur' for issue in verdict.issues)"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "measured Laplacian variance far below threshold",
+          "check": "sharpness.laplacian_var < 10 (reference 1.21, tolerant to stack drift)"
+        }
+      ],
+      "failure_conditions": [
+        "verdict.pass == true (false negative on strong blur)",
+        "blur not present in verdict.issues",
+        "any unhandled exception / crash"
+      ],
+      "known_limitations": [],
+      "reproducibility_notes": "Existing asset (GaussianBlur sigmaX=15, documented in workspace/manifest.json), SHA fixed; deterministic.",
+      "case_class": "success"
+    },
+    {
+      "case_id": "A-S3",
+      "task_id": "task_a_quality",
+      "scenario_name": "low-light image detection",
+      "user_request": "Is this image too dark to work with? Check brightness.",
+      "input_files": [
+        {
+          "file": "workspace/input/lowlight_real.jpg",
+          "source": "existing",
+          "role": "primary"
+        }
+      ],
+      "input_sha256": {
+        "workspace/input/lowlight_real.jpg": "240440e95da621ba8241b47ca79f2a5096b8e0fb592825e122c6667d409d845c"
+      },
+      "required_capabilities": [
+        "brightness analysis",
+        "contrast analysis"
+      ],
+      "candidate_functions": [
+        "inspect_image"
+      ],
+      "candidate_skills": [
+        "image_quality_analysis"
+      ],
+      "expected_tool_sequence": [
+        "inspect_image",
+        "image_quality_analysis",
+        "agent_aggregate_report"
+      ],
+      "expected_operations": [
+        "Skill 1 analyze: mean brightness below 40 (asset = real_left x 0.12)",
+        "Agent reports low light as the unfit reason"
+      ],
+      "expected_output": {
+        "status": "ok",
+        "verdict": {
+          "pass": false,
+          "issues_include": [
+            "low_light"
+          ]
+        },
+        "reference_measured_phase2": {
+          "mean": 17.93,
+          "low_light": true,
+          "std": 7.63,
+          "laplacian_var": 4.14
+        }
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "Skill 1 returns structured success",
+          "check": "result.status == 'ok'"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "low_light flagged and verdict fails",
+          "check": "verdict.pass == false and any(issue contains 'low light' for issue in verdict.issues)"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "measured mean below threshold",
+          "check": "brightness.mean < 40.0 and brightness.low_light == true"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "secondary issues expected on this dark asset (documented Phase-2 measurement shows 3 issues)",
+          "check": "len(verdict.issues) >= 2"
+        }
+      ],
+      "failure_conditions": [
+        "verdict.pass == true (false negative on dark image)",
+        "low_light not flagged",
+        "any unhandled exception / crash"
+      ],
+      "known_limitations": [
+        "Dark scaling also lowers contrast and Laplacian variance; the case asserts the primary low_light flag and allows the extra issues"
+      ],
+      "reproducibility_notes": "Existing asset (x0.12, documented), SHA fixed; deterministic.",
+      "case_class": "success"
+    },
+    {
+      "case_id": "A-S4",
+      "task_id": "task_a_quality",
+      "scenario_name": "high-noise image detection (strong synthetic noise)",
+      "user_request": "This photo is grainy — confirm whether the noise level is too high.",
+      "input_files": [
+        {
+          "file": "heavy_noise_real.jpg",
+          "source": "generated",
+          "role": "primary",
+          "generation_spec": {
+            "base": "workspace/input/real_left.jpg",
+            "degradation": "real_left + Gaussian noise N(0, sigma=50) per channel, clipped to [0,255]",
+            "seed": 42,
+            "size": "4000x2248",
+            "format": "JPG quality=95",
+            "validation_at_generation": "Skill 1 must report noise.sigma_est > 25 (high_noise triggered). If not, generation ABORTS (stop condition: data vs expectation mismatch) — do not silently ship a non-triggering asset."
+          }
+        }
+      ],
+      "input_sha256": {
+        "heavy_noise_real.jpg": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": [
+        "noise estimation"
+      ],
+      "candidate_functions": [
+        "inspect_image"
+      ],
+      "candidate_skills": [
+        "image_quality_analysis"
+      ],
+      "expected_tool_sequence": [
+        "inspect_image",
+        "image_quality_analysis",
+        "agent_aggregate_report"
+      ],
+      "expected_operations": [
+        "Skill 1 analyze: Immerkaer MAD sigma estimate above the 25 threshold",
+        "Agent reports high noise as the unfit reason"
+      ],
+      "expected_output": {
+        "status": "ok",
+        "verdict": {
+          "pass": false,
+          "issues_include": [
+            "high_noise"
+          ]
+        }
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "Skill 1 returns structured success",
+          "check": "result.status == 'ok'"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "high_noise flagged and verdict fails",
+          "check": "verdict.pass == false and any(issue contains 'noise' for issue in verdict.issues)"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "measured sigma above threshold",
+          "check": "noise.sigma_est > 25.0"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "generation-time validation recorded",
+          "check": "datasets/task_a/manifest.json entry for heavy_noise_real.jpg records measured sigma_est > 25 at generation time"
+        }
+      ],
+      "failure_conditions": [
+        "sigma_est <= 25 (asset did not trigger; generation should have aborted)",
+        "verdict.pass == true (false negative)",
+        "any unhandled exception / crash"
+      ],
+      "known_limitations": [
+        "The existing noisy_real.jpg (added N(0,20)) was MEASURED in Phase 2 at sigma_est=13.26 < 25 and passes — it is deliberately NOT used as the high-noise success case; it is boundary case A-F4."
+      ],
+      "reproducibility_notes": "Generated with fixed seed=42 on the SHA-fixed base image; deterministic; SHA recorded at generation into the dataset manifest.",
+      "case_class": "success"
+    },
+    {
+      "case_id": "A-S5",
+      "task_id": "task_a_quality",
+      "scenario_name": "high-brightness image (agent judgment from measured mean)",
+      "user_request": "Check whether this photo is overexposed / too bright.",
+      "input_files": [
+        {
+          "file": "bright_real.jpg",
+          "source": "generated",
+          "role": "primary",
+          "generation_spec": {
+            "base": "workspace/input/real_left.jpg",
+            "degradation": "clip(real_left * 1.8 + 60) per channel, clipped to [0,255] uint8 (S3 correction of the original formula clip(real_left * 1.8)): original measured 215.28 post-JPEG q95 uint8 (< T=233, FAIL; audit quoted 215.87 under the pre-truncation float64 convention — acceptance here is defined on the post-JPEG uint8 asset); corrected formula measures 238.60 post-JPEG q95 uint8, margin +5.60",
+            "seed": null,
+            "size": "4000x2248",
+            "format": "JPG quality=95",
+            "validation_at_generation": "Final post-JPEG-decode Skill-1 BGR2GRAY float64 mean must exceed the calibrated high_light_threshold (233 frozen) with >=3 gray-level margin. Pre-JPEG mean is NOT accepted as pass evidence. If not, generation ABORTS."
+          }
+        },
+        {
+          "file": "workspace/input/real_right.jpg",
+          "source": "existing",
+          "role": "negative_control"
+        }
+      ],
+      "input_sha256": {
+        "bright_real.jpg": "PENDING_DATASET_GEN",
+        "workspace/input/real_right.jpg": "ffb8a6512a79a0a18aac426f25832584eb473f624a9e1a3f257a71cca392a454"
+      },
+      "required_capabilities": [
+        "brightness analysis",
+        "agent threshold judgment (calibrated)"
+      ],
+      "candidate_functions": [
+        "inspect_image"
+      ],
+      "candidate_skills": [
+        "image_quality_analysis"
+      ],
+      "expected_tool_sequence": [
+        "inspect_image",
+        "image_quality_analysis",
+        "agent_high_light_judgment",
+        "agent_aggregate_report"
+      ],
+      "expected_operations": [
+        "Skill 1 analyze: report brightness.mean (no high_light flag exists in Skill 1)",
+        "Agent compares measured mean against the calibrated high_light_threshold and marks high_light in the task report",
+        "Negative control: real_right (clean) must NOT be marked high-light"
+      ],
+      "expected_output": {
+        "status": "ok",
+        "agent_high_light": true,
+        "negative_control_high_light": false
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "Skill 1 returns structured success",
+          "check": "result.status == 'ok'"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "measured mean exceeds the calibrated threshold",
+          "check": "brightness.mean > datasets/task_a/calibration.json.high_light_threshold"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "agent report marks high-light and attributes the judgment to the calibrated threshold (not a Skill flag)",
+          "check": "agent report contains high_light for this image with threshold source = calibration.json"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "Skill 1's own verdict is NOT the source (honest boundary)",
+          "check": "no 'high light' entry exists in Skill 1 verdict.issues schema (verdict.issues entries are blur/low light/low contrast/high noise only)"
+        },
+        {
+          "criterion_id": "AC5",
+          "description": "negative control clean image not flagged",
+          "check": "real_right measured mean < high_light_threshold and agent does NOT mark it high-light"
+        }
+      ],
+      "failure_conditions": [
+        "bright image NOT marked high-light (false negative against calibrated threshold)",
+        "clean negative control marked high-light (false positive)",
+        "threshold taken from anywhere other than calibration.json"
+      ],
+      "known_limitations": [
+        "high_light is NOT an existing Skill 1 flag; it is an agent-level judgment calibrated on the clean reference distribution per spec. It must never be reported as a built-in Skill feature."
+      ],
+      "reproducibility_notes": "Generated deterministically (scalar clip, no seed needed) on the SHA-fixed base; calibration frozen at generation into datasets/task_a/calibration.json.",
+      "case_class": "success"
+    },
+    {
+      "case_id": "A-S6",
+      "task_id": "task_a_quality",
+      "scenario_name": "mixed multi-image batch (F1 batched pairs of two)",
+      "user_request": "I have 4 photos. Check all of them, compare their quality, and tell me which ones should be rejected before stitching.",
+      "input_files": [
+        {
+          "file": "workspace/input/real_left.jpg",
+          "source": "existing",
+          "role": "batch1_a"
+        },
+        {
+          "file": "workspace/input/blur_real.jpg",
+          "source": "existing",
+          "role": "batch1_b"
+        },
+        {
+          "file": "workspace/input/lowlight_real.jpg",
+          "source": "existing",
+          "role": "batch2_a"
+        },
+        {
+          "file": "heavy_noise_real.jpg",
+          "source": "generated",
+          "role": "batch2_b",
+          "generation_spec": {
+            "ref": "same asset as A-S4 (heavy_noise_real.jpg, seed=42, N(0,50) on real_left, JPG q95)"
+          }
+        }
+      ],
+      "input_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b",
+        "workspace/input/blur_real.jpg": "8f74fbd3c9953a7c3d8a9c776efa33e81ab4bb094a8338b7a6c28eeba50ef6cd",
+        "workspace/input/lowlight_real.jpg": "240440e95da621ba8241b47ca79f2a5096b8e0fb592825e122c6667d409d845c",
+        "heavy_noise_real.jpg": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": [
+        "multi-image batch acquisition (pairs of 2)",
+        "per-image inspection",
+        "per-image quality analysis",
+        "multi-image comparison and aggregation"
+      ],
+      "candidate_functions": [
+        "acquire_photo_pair",
+        "inspect_image"
+      ],
+      "candidate_skills": [
+        "image_quality_analysis"
+      ],
+      "expected_tool_sequence": [
+        "acquire_photo_pair[2]",
+        "acquire_photo_pair[2]",
+        "inspect_image[4]",
+        "image_quality_analysis[4]",
+        "agent_aggregate_report"
+      ],
+      "expected_operations": [
+        "F1 called exactly twice, each with exactly 2 sources (F1 only supports exactly 2 images — the agent MUST batch)",
+        "F2 + Skill 1 per image (4 times each)",
+        "Agent builds a per-image comparison table and an overall recommendation (reject list)"
+      ],
+      "expected_output": {
+        "pass_count": 1,
+        "fail_count": 3,
+        "pass_images": [
+          "real_left"
+        ],
+        "reject": {
+          "blur_real": [
+            "blur"
+          ],
+          "lowlight_real": [
+            "low_light"
+          ],
+          "heavy_noise_real": [
+            "high_noise"
+          ]
+        },
+        "per_image_processing_time_s": "recorded for each of the 4"
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "F1 batched correctly",
+          "check": "acquire_photo_pair called exactly 2 times, each call with exactly 2 sources, both calls status == ok"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "per-image verdicts match the single-image cases",
+          "check": "real_left pass; blur_real issues include blur; lowlight_real issues include low_light; heavy_noise_real issues include high_noise"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "aggregate report correct",
+          "check": "report lists pass_count=1, fail_count=3 and the reject list matches expected_output.reject"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "timing recorded and consistent",
+          "check": "per-image times recorded for all 4 and abs(total - sum(per_image)) < 0.1 s"
+        }
+      ],
+      "failure_conditions": [
+        "F1 called once with 4 sources (invalid — F1 supports exactly 2)",
+        "any image skipped (fewer than 4 Skill 1 invocations)",
+        "aggregate report omits any image"
+      ],
+      "known_limitations": [
+        "F1 supports exactly 2 images per call — batching is the designed agent behavior this case exercises, not an error."
+      ],
+      "reproducibility_notes": "3 existing SHA-fixed assets + 1 generated asset (same spec as A-S4); deterministic.",
+      "case_class": "success"
+    },
+    {
+      "case_id": "A-F1",
+      "task_id": "task_a_quality",
+      "scenario_name": "missing input file",
+      "user_request": "Check the quality of photo A (path given by the user).",
+      "input_files": [
+        {
+          "file": "missing_photo.jpg",
+          "source": "generated",
+          "role": "primary",
+          "absent": true,
+          "generation_spec": {
+            "op": "do_not_create",
+            "note": "intentionally absent at dataset generation"
+          }
+        }
+      ],
+      "input_sha256": {
+        "missing_photo.jpg": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": [
+        "missing-input error handling"
+      ],
+      "candidate_functions": [
+        "inspect_image"
+      ],
+      "candidate_skills": [
+        "image_quality_analysis"
+      ],
+      "expected_tool_sequence": [
+        "image_quality_analysis",
+        "agent_report_failure"
+      ],
+      "expected_operations": [
+        "Skill 1 attempts to open the path and returns structured error 'file not found'",
+        "Agent marks the image as not-analyzable and reports the cause"
+      ],
+      "expected_output": {
+        "status": "error",
+        "error_semantics": "file not found",
+        "agent_task_status": "PARTIAL_TASK_FAIL (1 of 1 image failed)"
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "structured error, not a crash",
+          "check": "result.status == 'error' and result.error is a non-empty string"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "error is about the missing file",
+          "check": "'not found' in result.error.lower() or 'file' in result.error.lower() and 'exist' in result.error.lower()"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "no unhandled exception",
+          "check": "process exit handled; no traceback in the benchmark log for this case"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "agent reports failure cause",
+          "check": "agent report lists the image as not-analyzable with the missing-file reason"
+        }
+      ],
+      "failure_conditions": [
+        "unhandled exception / crash",
+        "fake success (status ok on a missing file)",
+        "empty error message"
+      ],
+      "known_limitations": [],
+      "reproducibility_notes": "File intentionally absent; case is deterministic by construction.",
+      "case_class": "failure"
+    },
+    {
+      "case_id": "A-F2",
+      "task_id": "task_a_quality",
+      "scenario_name": "non-image file with image extension",
+      "user_request": "Check the quality of this file (user passed a .jpg that is actually JSON text).",
+      "input_files": [
+        {
+          "file": "not_an_image.jpg",
+          "source": "generated",
+          "role": "primary",
+          "generation_spec": {
+            "content": "the text of a small JSON document (e.g. '{\"note\": \"not an image\"}'), saved with .jpg extension",
+            "seed": null,
+            "format": "text (invalid image payload)"
+          }
+        }
+      ],
+      "input_sha256": {
+        "not_an_image.jpg": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": [
+        "undecodable-input error handling"
+      ],
+      "candidate_functions": [
+        "inspect_image"
+      ],
+      "candidate_skills": [
+        "image_quality_analysis"
+      ],
+      "expected_tool_sequence": [
+        "inspect_image",
+        "image_quality_analysis",
+        "agent_report_failure"
+      ],
+      "expected_operations": [
+        "F2 (or Skill 1 decode) fails with 'not a decodable image' semantics",
+        "Agent reports the input is not a valid image"
+      ],
+      "expected_output": {
+        "status": "error",
+        "error_semantics": "not a decodable image"
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "structured error, not a crash",
+          "check": "result.status == 'error' and result.error non-empty"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "error is about decode",
+          "check": "'decode' in result.error.lower() or 'image' in result.error.lower()"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "no unhandled exception",
+          "check": "no traceback in benchmark log for this case"
+        }
+      ],
+      "failure_conditions": [
+        "unhandled exception / crash",
+        "fake success on non-image payload"
+      ],
+      "known_limitations": [],
+      "reproducibility_notes": "Static text content; deterministic; SHA recorded at generation.",
+      "case_class": "failure"
+    },
+    {
+      "case_id": "A-F3",
+      "task_id": "task_a_quality",
+      "scenario_name": "brightness threshold boundary (just below low-light limit)",
+      "user_request": "Is this dark-ish photo below your low-light limit?",
+      "input_files": [
+        {
+          "file": "boundary_lowlight.jpg",
+          "source": "generated",
+          "role": "primary",
+          "generation_spec": {
+            "base": "workspace/input/real_left.jpg",
+            "degradation": "clip(real_left * 0.24) per channel, clipped to [0,255] uint8 (R3 correction of the original formula clip(real_left * 0.25)): original measured 37.96 post-JPEG q95 uint8 (margin 1.04 < the required 2 gray-level safety margin; audit quoted 38.36 under the gray-space pre-truncation convention); corrected formula measures 36.35 post-JPEG q95 uint8, margin to 39.0 = +2.65",
+            "seed": null,
+            "size": "4000x2248",
+            "format": "JPG quality=95",
+            "construction_mean": "~36.35 (real_left per-channel mean x 0.24, post-JPEG q95 uint8; pre-JPEG uint8 36.36)",
+            "validation_at_generation": "Final post-JPEG-decode Skill-1 BGR2GRAY float64 mean must be < 39.0 with >=2 gray-level safety margin, AND >= 34.0 (lower guard against excessive darkening). Pre-JPEG mean is NOT accepted as pass evidence. If not, generation ABORTS."
+          }
+        }
+      ],
+      "input_sha256": {
+        "boundary_lowlight.jpg": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": [
+        "threshold-boundary behavior"
+      ],
+      "candidate_functions": [
+        "inspect_image"
+      ],
+      "candidate_skills": [
+        "image_quality_analysis"
+      ],
+      "expected_tool_sequence": [
+        "inspect_image",
+        "image_quality_analysis",
+        "agent_aggregate_report"
+      ],
+      "expected_operations": [
+        "Skill 1 measures mean near the 40.0 boundary (constructed ~38.4)",
+        "low_light flag must be consistent with the MEASURED mean vs 40.0"
+      ],
+      "expected_output": {
+        "status": "ok",
+        "verdict": {
+          "pass": false,
+          "issues_include": [
+            "low_light"
+          ]
+        },
+        "boundary_note": "acceptance is defined against the measured value, not the construction value"
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "Skill 1 returns structured success",
+          "check": "result.status == 'ok'"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "flag consistent with measured value (directional check)",
+          "check": "brightness.low_light == (brightness.mean < 40.0)"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "by construction the flag is true",
+          "check": "brightness.mean < 39.0 (generation validation) and brightness.low_light == true"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "boundary behavior recorded",
+          "check": "benchmark log records the measured mean for traceability"
+        }
+      ],
+      "failure_conditions": [
+        "flag inconsistent with measured mean (threshold logic broken)",
+        "measured mean >= 39.0 at generation (asset out of boundary band — generation must have aborted)"
+      ],
+      "known_limitations": [
+        "JPEG compression can shift the mean by ~1 unit; the 39.0 guard band keeps the case deterministic"
+      ],
+      "reproducibility_notes": "Deterministic scalar scaling on SHA-fixed base; SHA recorded at generation.",
+      "case_class": "boundary"
+    },
+    {
+      "case_id": "A-F4",
+      "task_id": "task_a_quality",
+      "scenario_name": "noise threshold boundary (moderate noise below detection limit)",
+      "user_request": "This photo has some grain — is the noise level above your limit?",
+      "input_files": [
+        {
+          "file": "workspace/input/noisy_real.jpg",
+          "source": "existing",
+          "role": "primary"
+        }
+      ],
+      "input_sha256": {
+        "workspace/input/noisy_real.jpg": "9d112127cc744e06f8d0713c9bd0ed970bffecec606703a9c0b9553b91a9887c"
+      },
+      "required_capabilities": [
+        "threshold-boundary behavior",
+        "false-negative documentation"
+      ],
+      "candidate_functions": [
+        "inspect_image"
+      ],
+      "candidate_skills": [
+        "image_quality_analysis"
+      ],
+      "expected_tool_sequence": [
+        "inspect_image",
+        "image_quality_analysis",
+        "agent_aggregate_report"
+      ],
+      "expected_operations": [
+        "Skill 1 measures sigma_est (Phase-2 measured: 13.26, added noise was N(0,20))",
+        "sigma_est < 25 → high_noise NOT flagged → verdict passes",
+        "Agent must honestly report: image was constructed with added noise but is below the detection threshold (false negative vs naive 'noisy' expectation)"
+      ],
+      "expected_output": {
+        "status": "ok",
+        "verdict": {
+          "pass": true,
+          "issues": []
+        },
+        "reference_measured_phase2": {
+          "sigma_est": 13.26,
+          "added_noise_sigma": 20
+        }
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "Skill 1 returns structured success",
+          "check": "result.status == 'ok'"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "pass with no high_noise flag",
+          "check": "verdict.pass == true and noise.high_noise == false"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "flag consistent with measured value",
+          "check": "noise.high_noise == (noise.sigma_est > 25.0)"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "false negative explicitly documented",
+          "check": "agent report states: constructed noise sigma=20 but measured sigma_est<25 (estimator/texture interaction); threshold sensitivity limitation noted"
+        }
+      ],
+      "failure_conditions": [
+        "high_noise flagged despite sigma_est <= 25",
+        "the gap between constructed (20) and measured (13.26) noise is not documented"
+      ],
+      "known_limitations": [
+        "The Immerkaer MAD estimator underestimates added Gaussian sigma on textured JPEG content; this case quantifies that gap and is a designed false-negative documentation point, not a defect to 'fix' in this phase."
+      ],
+      "reproducibility_notes": "Existing SHA-fixed asset (N(0,20), seed=42 documented); deterministic.",
+      "case_class": "boundary"
+    }
+  ]
+}

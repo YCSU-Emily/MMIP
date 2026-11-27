@@ -1,0 +1,11 @@
+[PASS] 1_schema: 3 task docs validated against draft-07 schema
+[PASS] 2_case_ids: 24 case IDs, all unique; per-task minimums met
+[PASS] 3_acceptance: every case has >=1 complete acceptance criterion
+[PASS] 4_registry_names: all Function/Skill names resolve to the real registry (11 functions, 2 skills)
+[PASS] 5_input_mapping: existing inputs exist with matching SHAs; generated inputs have complete specs
+[PASS] 6_A2_71: A2: 71/71 entries, all SHA-256 OK
+[PASS] 7_A3_43: A3: 43/43 entries, all SHA-256 OK
+[PASS] 8_skills_agent: skills_agent: 1/1 entries, all SHA-256 OK
+[PASS] 9_git: git status: +26 lines (11 new under phase3_benchmark/, 15 untracked test-suite runtime outputs under workspace/output/, 0 baseline lines removed)
+
+=== Phase 3.2 verification: 9/9 passed ===

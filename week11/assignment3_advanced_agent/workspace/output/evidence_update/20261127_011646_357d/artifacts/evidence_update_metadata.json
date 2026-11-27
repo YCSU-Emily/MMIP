@@ -1,0 +1,43 @@
+{
+  "project": "EriXNet — REACT-based Multimodal Vision Agent (Assignment 2)",
+  "timestamp": "2026-11-26T17:16:48.636146+00:00",
+  "source": {
+    "source": "unknown",
+    "source_name": "unknown",
+    "attribution": "unknown",
+    "license": "unknown"
+  },
+  "images": {
+    "image1": {
+      "provided": true,
+      "path": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/evidence_update/20261127_011646_357d/acquired/real_left.jpg",
+      "width": 4000,
+      "height": 2248,
+      "channels": 3
+    },
+    "image2": {
+      "provided": true,
+      "path": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/evidence_update/20261127_011646_357d/acquired/real_right.jpg",
+      "width": 4000,
+      "height": 2248,
+      "channels": 3
+    }
+  },
+  "pipeline_parameters": {
+    "detector": "unknown",
+    "matching_method": "unknown",
+    "ratio_threshold": "unknown",
+    "homography": "unknown",
+    "stitching": "unknown"
+  },
+  "evaluation": {
+    "evaluation_result": null,
+    "note": "no evaluation result was provided to save_artifacts; this file records that absence instead of fake metrics"
+  },
+  "artifacts": {
+    "panorama": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/evidence_update/20261127_011646_357d/artifacts/evidence_update_panorama.png",
+    "matching_visualization": null,
+    "evaluation_report": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/evidence_update/20261127_011646_357d/artifacts/evidence_update_evaluation.json"
+  },
+  "test_data": "unknown"
+}

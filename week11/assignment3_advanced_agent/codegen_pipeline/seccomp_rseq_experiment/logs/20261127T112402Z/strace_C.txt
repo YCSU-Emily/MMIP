@@ -1,0 +1,16 @@
+execve("/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/cprobe", ["/home/emily/MMIP/week11/assignme"..., "C"], 0x7fff7d660820 /* 131 vars */) = 0
+mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7df3bc8c0000
+mmap(NULL, 85688, PROT_READ, MAP_PRIVATE, 3, 0) = 0x7df3bc8ab000
+mmap(NULL, 2174352, PROT_READ, MAP_PRIVATE|MAP_DENYWRITE, 3, 0) = 0x7df3bc600000
+mmap(0x7df3bc628000, 1609728, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x28000) = 0x7df3bc628000
+mmap(0x7df3bc7b1000, 323584, PROT_READ, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1b1000) = 0x7df3bc7b1000
+mmap(0x7df3bc800000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1ff000) = 0x7df3bc800000
+mmap(0x7df3bc806000, 52624, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0x7df3bc806000
+mmap(NULL, 12288, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7df3bc8a8000
+rseq(0x7df3bc8a9060, 0x20, 0, 0x53053053) = 0
+rseq(0x5c3632807050, 0x20, 0, 0x52534543) = -1 EINVAL (Invalid argument)
+rseq(0, 0, 0, 0x52534543)               = -1 EINVAL (Invalid argument)
+prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)  = 0
+prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x7fff16f20d74}) = 0
+{"group":"C","pid":3826723,"tid":3826723,"rseq_result":-1,"rseq_errno":22,"no_new_privs_result":0,"install_result":0,"install_errno":22,"install_errname":"Invalid argument","seccomp_mode_after":2,"seccomp_filters_after":1}
++++ exited with 0 +++

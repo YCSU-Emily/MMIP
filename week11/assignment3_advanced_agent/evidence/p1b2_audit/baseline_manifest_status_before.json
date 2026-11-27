@@ -1,0 +1,585 @@
+{
+  "manifest_sha256": "6210a11cec13886a4cbc6b32648cb9875a13b09d64936ed449ff5d9f5473871d",
+  "summary": {
+    "ok": 113,
+    "bad": 2,
+    "total_items": 115
+  },
+  "items": [
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/agent.py",
+      "status": "OK",
+      "actual_sha": "578f854b53f5bfac"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/audio_io.py",
+      "status": "OK",
+      "actual_sha": "5d4e64ed6e25c323"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/audio_pipeline.py",
+      "status": "OK",
+      "actual_sha": "c2681b41be030864"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/audio_utils.py",
+      "status": "OK",
+      "actual_sha": "fa244b99911bf6fc"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/__init__.py",
+      "status": "OK",
+      "actual_sha": "0f27e0242a9599ed"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/response_formatter.py",
+      "status": "OK",
+      "actual_sha": "b545ffe23a447d38"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/stt/base.py",
+      "status": "OK",
+      "actual_sha": "97796eb96dd51f47"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/stt/__init__.py",
+      "status": "OK",
+      "actual_sha": "7f58129749679616"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/stt/stt_engine.py",
+      "status": "OK",
+      "actual_sha": "00629eadce397813"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/stt/whisper_stt.py",
+      "status": "OK",
+      "actual_sha": "4b003158357db0ae"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/tts/base.py",
+      "status": "OK",
+      "actual_sha": "edc96b6579084487"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/tts/espeak_tts.py",
+      "status": "OK",
+      "actual_sha": "f443ab56aeb958e2"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/tts/__init__.py",
+      "status": "OK",
+      "actual_sha": "b911894bcc305e7e"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/tts/tts_engine.py",
+      "status": "OK",
+      "actual_sha": "36fe4457e4dbd68b"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/audio/voice_adapter.py",
+      "status": "OK",
+      "actual_sha": "be457dc7f9680300"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/benchmark/benchmark_runner.py",
+      "status": "OK",
+      "actual_sha": "6743be899bb7be8d"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/benchmark/__init__.py",
+      "status": "OK",
+      "actual_sha": "7bcdebb47f9069cf"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/benchmark/metrics.py",
+      "status": "OK",
+      "actual_sha": "4e961ddf3d9066ad"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/cache/cache_executor.py",
+      "status": "OK",
+      "actual_sha": "7b396775096f9479"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/cache/cache_key.py",
+      "status": "OK",
+      "actual_sha": "3accebc463249fdb"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/cache/cache_manager.py",
+      "status": "OK",
+      "actual_sha": "a49640cf0a8fd489"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/cache/__init__.py",
+      "status": "OK",
+      "actual_sha": "12e9c3eef209869a"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/__init__.py",
+      "status": "OK",
+      "actual_sha": "4984fe0e54edb8a3"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/integration/cache_validation.py",
+      "status": "OK",
+      "actual_sha": "120204d16459b667"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/integration/image_context.py",
+      "status": "OK",
+      "actual_sha": "eacd3e2650aee2ad"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/integration/__init__.py",
+      "status": "OK",
+      "actual_sha": "4a7630f2ec319a0f"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/integration/orchestrator.py",
+      "status": "OK",
+      "actual_sha": "345e374021296922"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/integration/response_formatter.py",
+      "status": "OK",
+      "actual_sha": "821bad4bccd316e9"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/integration/task_logger.py",
+      "status": "OK",
+      "actual_sha": "7585f821baf1bf58"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/integration/task_state.py",
+      "status": "OK",
+      "actual_sha": "aa2f4dd541d27c30"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/integration/unified_request.py",
+      "status": "OK",
+      "actual_sha": "2814fc8f595e109d"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/integration/voice_gateway.py",
+      "status": "OK",
+      "actual_sha": "942dd963575e6d4d"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/main.py",
+      "status": "OK",
+      "actual_sha": "69d1a97f356a35b6"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/react_engine.py",
+      "status": "OK",
+      "actual_sha": "d95fcd23aa27d967"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/tool_registry.py",
+      "status": "OK",
+      "actual_sha": "dd71ae980909ea55"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/tools/acquisition.py",
+      "status": "OK",
+      "actual_sha": "56f5ff69e8cc2f32"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/tools/artifacts.py",
+      "status": "OK",
+      "actual_sha": "a3a8f5d3b2840ded"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/tools/evaluation.py",
+      "status": "OK",
+      "actual_sha": "accff06666ff37ae"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/tools/features.py",
+      "status": "OK",
+      "actual_sha": "7bac965624acbb72"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/tools/homography.py",
+      "status": "OK",
+      "actual_sha": "81fe67a791de90a0"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/tools/__init__.py",
+      "status": "OK",
+      "actual_sha": "95be31ca0411130c"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/tools/inspection.py",
+      "status": "OK",
+      "actual_sha": "5905e9772c50a9c1"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/tools/matching.py",
+      "status": "OK",
+      "actual_sha": "247fc066c5421416"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/tools/stitching.py",
+      "status": "OK",
+      "actual_sha": "b88337d0f95d041c"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/src/voice/__init__.py",
+      "status": "OK",
+      "actual_sha": "e168de6b2351bf40"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/__init__.py",
+      "status": "OK",
+      "actual_sha": "8a4a7013c0abaed9"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_acquisition.py",
+      "status": "OK",
+      "actual_sha": "4e97051de57b0259"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_agent.py",
+      "status": "OK",
+      "actual_sha": "fe3e311dd4f545cc"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_artifacts.py",
+      "status": "OK",
+      "actual_sha": "ac21cf8e5892ef6c"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_audio_io.py",
+      "status": "OK",
+      "actual_sha": "89e8b0c3c685a055"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_audio_pipeline.py",
+      "status": "OK",
+      "actual_sha": "0dcc13c20b8e8aaa"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_audio_utils.py",
+      "status": "OK",
+      "actual_sha": "dd5922d563d8d9e6"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_benchmark.py",
+      "status": "OK",
+      "actual_sha": "2cd6ef037c046c62"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_cache.py",
+      "status": "OK",
+      "actual_sha": "784a86cbacc38582"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_evaluation.py",
+      "status": "OK",
+      "actual_sha": "6bdaac22967fbb91"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_features.py",
+      "status": "OK",
+      "actual_sha": "f25e8f9d9ad4ea6a"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_homography.py",
+      "status": "OK",
+      "actual_sha": "932c9bc96d120390"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_inspection.py",
+      "status": "OK",
+      "actual_sha": "d15e027ad0780469"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_integration_cache_validation.py",
+      "status": "OK",
+      "actual_sha": "1ec085ddb37cd37a"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_integration_image_context.py",
+      "status": "OK",
+      "actual_sha": "468f8bf617f9c3de"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_integration_orchestrator.py",
+      "status": "OK",
+      "actual_sha": "a1a62dadd05df727"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_integration_request.py",
+      "status": "OK",
+      "actual_sha": "cbf1a216f6c21806"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_integration_task_logger.py",
+      "status": "OK",
+      "actual_sha": "55d11a65c4ac9760"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_integration_voice_gateway.py",
+      "status": "OK",
+      "actual_sha": "eb42074cb209d962"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_matching.py",
+      "status": "OK",
+      "actual_sha": "459c847dec320fc0"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_registry.py",
+      "status": "OK",
+      "actual_sha": "a0312872f7ff3128"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_response_formatter.py",
+      "status": "OK",
+      "actual_sha": "ab01be6cb7e86213"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_stitching.py",
+      "status": "OK",
+      "actual_sha": "ed7f65348e18f95d"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_stt.py",
+      "status": "OK",
+      "actual_sha": "65dd8281c402c431"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_tts.py",
+      "status": "OK",
+      "actual_sha": "5fd35d91d81552c1"
+    },
+    {
+      "rel": "week11/assignment2_multimodal_agent/tests/test_voice_adapter.py",
+      "status": "OK",
+      "actual_sha": "872d22c27e7dc33a"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/function_registry_list.json",
+      "status": "OK",
+      "actual_sha": "c5185dd9debafa36"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/pytest_phase2.log",
+      "status": "OK",
+      "actual_sha": "d6c419e8261c1b92"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/run_evidence.log",
+      "status": "OK",
+      "actual_sha": "936f87cde6a1bee0"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/skill_registry_list.json",
+      "status": "OK",
+      "actual_sha": "5d3369c87e8b8b58"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/stt_tts_evidence.json",
+      "status": "OK",
+      "actual_sha": "93c38f034debf91a"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/tts_phase2_evidence.wav",
+      "status": "OK",
+      "actual_sha": "d8a734fc0cf009e9"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/skill1_outputs/blur_real_report.json",
+      "status": "OK",
+      "actual_sha": "83b0a60a8987e7b3"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/skill1_outputs/lowlight_real_report.json",
+      "status": "OK",
+      "actual_sha": "e89bce61c3eb41a5"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/skill1_outputs/noisy_real_report.json",
+      "status": "OK",
+      "actual_sha": "ce69d3bc6482f67d"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/skill1_outputs/real_left_report.json",
+      "status": "OK",
+      "actual_sha": "eef4fff74ed3f09c"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/skill2_outputs/aligned.jpg",
+      "status": "OK",
+      "actual_sha": "6db7439260c41927"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/skill2_outputs/crop_1500x1000.jpg",
+      "status": "OK",
+      "actual_sha": "b6d118544e12db4d"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/skill2_outputs/perspective_shear.jpg",
+      "status": "OK",
+      "actual_sha": "b2028dddae94231f"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/skill2_outputs/resize_1024.jpg",
+      "status": "OK",
+      "actual_sha": "44f54d4323dc0b3a"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/evidence/skill2_outputs/rotate_90.jpg",
+      "status": "OK",
+      "actual_sha": "da6cf785c62fe8c5"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/workspace/input/align_input.jpg",
+      "status": "OK",
+      "actual_sha": "7397575ffb2e67a3"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/workspace/input/align_ref.jpg",
+      "status": "OK",
+      "actual_sha": "a3b0dc6ecbdd8bac"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/workspace/input/blur_real.jpg",
+      "status": "OK",
+      "actual_sha": "8f74fbd3c9953a7c"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/workspace/input/lowlight_real.jpg",
+      "status": "OK",
+      "actual_sha": "240440e95da621ba"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/workspace/input/noisy_real.jpg",
+      "status": "OK",
+      "actual_sha": "9d112127cc744e06"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/workspace/input/real_left.jpg",
+      "status": "OK",
+      "actual_sha": "a3b0dc6ecbdd8bac"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/workspace/input/real_right.jpg",
+      "status": "OK",
+      "actual_sha": "ffb8a6512a79a0a1"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/workspace/manifest.json",
+      "status": "OK",
+      "actual_sha": "1832b990bb113e7b"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/skills/image_geometry_transform/SKILL.md",
+      "status": "OK",
+      "actual_sha": "7fa2f06d5ee19081"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/skills/image_quality_analysis/SKILL.md",
+      "status": "OK",
+      "actual_sha": "8ed50b48a5b8dab0"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/skills/image_geometry_transform/scripts/geometry_transform.py",
+      "status": "OK",
+      "actual_sha": "b536abb16cf5940b"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/skills/image_quality_analysis/scripts/quality_analysis.py",
+      "status": "OK",
+      "actual_sha": "0ecd0403fda6e1f1"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/erixnet_a3/a2_compat.py",
+      "status": "OK",
+      "actual_sha": "62336b926f040b2f"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/erixnet_a3/function_adapters.py",
+      "status": "OK",
+      "actual_sha": "4c64d9ed897ec9ee"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/erixnet_a3/function_registry.py",
+      "status": "OK",
+      "actual_sha": "e51a16b54a00efa0"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/erixnet_a3/__init__.py",
+      "status": "OK",
+      "actual_sha": "aa70c317e6a602ea"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/erixnet_a3/skill_registry.py",
+      "status": "OK",
+      "actual_sha": "6e8a4356800314d9"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/tests/conftest.py",
+      "status": "BAD",
+      "actual_sha": "d0404b5e0e477203"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/tests/__init__.py",
+      "status": "OK",
+      "actual_sha": "4226d58845404a83"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/tests/test_function_registry.py",
+      "status": "BAD",
+      "actual_sha": "c62fdba4da4d8a94"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/tests/test_skill1_quality.py",
+      "status": "OK",
+      "actual_sha": "9d0764d717cc1e49"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/tests/test_skill2_geometry.py",
+      "status": "OK",
+      "actual_sha": "14110a9eddce15be"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/tests/test_skill_registry.py",
+      "status": "OK",
+      "actual_sha": "ddf81c2bd0448a96"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/scripts/make_test_assets.py",
+      "status": "OK",
+      "actual_sha": "e041c7e3adc13826"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/scripts/run_evidence.py",
+      "status": "OK",
+      "actual_sha": "c81c3a0bc09dcc80"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/requirements.txt",
+      "status": "OK",
+      "actual_sha": "af25d4a30fceff66"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/docs/decision_record_schema.json",
+      "status": "OK",
+      "actual_sha": "ff0dc73ec710a244"
+    },
+    {
+      "rel": "week11/assignment3_advanced_agent/docs/phase1_architecture.md",
+      "status": "OK",
+      "actual_sha": "2efa39fac548fb34"
+    },
+    {
+      "rel": "week11/assignment3_skills_agent/README.md",
+      "status": "OK",
+      "actual_sha": "720701efa1e77e5c"
+    }
+  ]
+}

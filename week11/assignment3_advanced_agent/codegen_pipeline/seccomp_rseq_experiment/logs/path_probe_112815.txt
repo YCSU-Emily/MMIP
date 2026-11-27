@@ -1,0 +1,23 @@
+=== python3 (Python 3.14.9)
+Traceback (most recent call last):
+  File "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/path_probe.py", line 122, in <module>
+    main()
+    ~~~~^^
+  File "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/path_probe.py", line 113, in main
+    recs = [p1_setsockopt(), p2_bpf_prog_load(), p3_new_listener()]
+            ~~~~~~~~~~~~~^^
+  File "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/path_probe.py", line 31, in p1_setsockopt
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_ATTACH_FILTER, fprog)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'socket' has no attribute 'SO_ATTACH_FILTER'
+=== /usr/bin/python3 (Python 3.12.3)
+Traceback (most recent call last):
+  File "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/path_probe.py", line 122, in <module>
+    main()
+  File "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/path_probe.py", line 113, in main
+    recs = [p1_setsockopt(), p2_bpf_prog_load(), p3_new_listener()]
+            ^^^^^^^^^^^^^^^
+  File "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/path_probe.py", line 31, in p1_setsockopt
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_ATTACH_FILTER, fprog)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'socket' has no attribute 'SO_ATTACH_FILTER'

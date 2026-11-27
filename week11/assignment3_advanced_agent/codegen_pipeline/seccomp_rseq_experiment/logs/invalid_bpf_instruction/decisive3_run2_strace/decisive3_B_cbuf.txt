@@ -1,0 +1,3 @@
+3877914 prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) = 0
+3877914 prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x1915f2a0}) = 0
+3877914 +++ exited with 0 +++

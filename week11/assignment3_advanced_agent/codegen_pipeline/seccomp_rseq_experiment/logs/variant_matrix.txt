@@ -1,0 +1,10 @@
+=== python3.14 (Hermes, non-PIE) ===
+{"variant": "stack", "ret": -22, "errno": 0, "errname": "ok", "mode": 0, "nfilters": 0, "pid": 3844224, "python": "3.14.9"}
+{"variant": "malloc", "ret": -22, "errno": 0, "errname": "ok", "mode": 0, "nfilters": 0, "pid": 3844225, "python": "3.14.9"}
+{"variant": "mmap", "ret": -22, "errno": 0, "errname": "ok", "mode": 0, "nfilters": 0, "pid": 3844226, "python": "3.14.9"}
+{"variant": "userptr", "ret": -14, "errno": 0, "errname": "ok", "mode": 0, "nfilters": 0, "pid": 3844227, "python": "3.14.9"}
+=== python3.12 (system, PIE) ===
+{"variant": "stack", "ret": -22, "errno": 0, "errname": "ok", "mode": 0, "nfilters": 0, "pid": 3844229, "python": "3.12.3"}
+{"variant": "malloc", "ret": -22, "errno": 0, "errname": "ok", "mode": 0, "nfilters": 0, "pid": 3844230, "python": "3.12.3"}
+{"variant": "mmap", "ret": -22, "errno": 0, "errname": "ok", "mode": 0, "nfilters": 0, "pid": 3844231, "python": "3.12.3"}
+{"variant": "userptr", "ret": -14, "errno": 0, "errname": "ok", "mode": 0, "nfilters": 0, "pid": 3844232, "python": "3.12.3"}

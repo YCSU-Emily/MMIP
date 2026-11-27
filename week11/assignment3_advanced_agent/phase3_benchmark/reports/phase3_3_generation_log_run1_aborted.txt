@@ -1,0 +1,68 @@
+==============================================================================
+Phase 3.3 dataset generation — mode=PRIMARY tasks=['a', 'b', 'c'] root=/home/emily/MMIP/week11/assignment3_advanced_agent/phase3_benchmark/datasets
+python 3.11.17 | opencv 5.0.0 | numpy 2.4.6
+==============================================================================
+[preflight] verifying 7 source asset SHAs ...
+[preflight]   7/7 source SHAs OK
+[preflight] loading Skill 1 (read-only) ...
+[preflight]   skill1 sha256 = 0ecd0403fda6e1f1d61ae70e2c6fdd130a06c478a5ee96cea238af7bcd5f4c91
+[calibration] measuring clean references with Skill-1 conventions (BGR2GRAY, float64 mean, same decode pipeline) ...
+[calibration]   workspace/input/real_left.jpg: mean=153.4557 (report 153.46), p95=249.0000 (report 249.0)
+[calibration]   workspace/input/real_right.jpg: mean=155.0844 (report 155.08), p95=255.0000 (report 255.0)
+[calibration] T_raw=232.6265800155694 -> T=233 (== expected 233) -> FROZEN
+[generate] task_a ...
+[generate]   task_a: 4 files staged
+[generate] task_b ...
+[generate]   task_b: 7 files staged
+[generate] task_c ...
+[generate]   task_c: 4 files staged
+[assert] running generation-time assertions on staged assets ...
+[assert]   A.heavy_noise_real decode+shape: PASS — status=ok, res={'width': 4000, 'height': 2248, 'megapixels': 8.992}
+[assert]   A.heavy_noise_real sigma_est > 25: PASS — Skill-1 sigma_est=29.505 (threshold 25.0, no lowering)
+[assert]   A.bright_real decode+shape: PASS — status=ok
+[assert]   A.bright_real post-JPEG mean > T, margin >= 3: PASS — Skill-1 mean=238.6 (post-JPEG q95 uint8 decode), T=233, margin=5.60
+[assert]   A.boundary_lowlight decode+shape: PASS — status=ok
+[assert]   A.boundary_lowlight 34.0 <= post-JPEG mean < 39.0, margin >= 2: PASS — Skill-1 mean=36.35 (post-JPEG q95 uint8 decode), margin to 39.0=2.65
+[assert]   A.not_an_image text payload, decode failure: PASS — content='{"note": "not an image"}', cv2.imread -> False
+[assert]   B.left_half.jpg decode+shape: FAIL — shape=(2248, 2200, 3)
+[assert]   B.right_half.png decode+shape: FAIL — shape=(2248, 2200, 3)
+[assert]   B.right_shifted.jpg decode+shape: FAIL — shape=(2248, 2200, 3)
+[assert]   B.right_rot3.jpg decode+shape: FAIL — shape=(2248, 2200, 3)
+[assert]   B.right_partial.jpg decode+shape: FAIL — shape=(2248, 1900, 3)
+[assert]   B.synthetic_blocks.jpg decode+shape: FAIL — shape=(2248, 2200, 3)
+[assert]   B-S2 A_gt 5-point round-trip < 5 px: PASS — max=0.000e+00 px (exact translation, expected 0)
+[assert]   B-S3 frozen A_gt == recomposed T(1800,0)@M_rot^-1 (bit-exact): PASS — max|diff|=0.000e+00 (frozen from spec field A_gt_frozen_9_values_row_major; recomposed from actual M_rot)
+[assert]   B-S3 9-point round-trip (geometric): PASS — max=4.547e-13 px over 9 pts (4 corners + center + 4 interior)
+[assert]   B-S3 AC2: 4-corner reprojection < 10 px: PASS — max corner err=2.291e-13 px
+[assert]   B-S3 AC3: implied angle +3.0 deg within 0.3 deg: PASS — angle=+3.000000 deg (expected +3.000000)
+[assert]   B-S3 A_gt x inv(A_gt) = I: PASS — max|diff|=2.274e-13
+[assert]   B-F3 A_gt 5-point round-trip < 5 px: PASS — max=0.000e+00 px (exact translation, expected 0)
+[assert]   B.not_an_image_b text payload, decode failure: PASS — content='{"note": "not an image (task B)"}', cv2.imread -> False
+[assert]   C.clean_doc.png decode+shape: FAIL — shape=(1600, 1200, 3)
+[assert]   C.doc_ref.png decode+shape: FAIL — shape=(1600, 1200, 3)
+[assert]   C.degraded_doc.png decode+shape: FAIL — shape=(1600, 1200, 3)
+[assert]   C.doc_persp.png decode+shape: FAIL — shape=(1600, 1200, 3)
+[assert]   C.degraded_doc low_light sanity (mean < 40): PASS — Skill-1 mean=33.15
+[assert]   C-P2 recomputed H_dist == frozen spec H_dist: PASS — max|diff|=0.000e+00 (4-corner getPerspectiveTransform, same build)
+[assert]   C-P2 inv(H_dist) == frozen spec user_provided_correction_matrix: PASS — max|diff|=0.000e+00
+[assert]   C-P2 4-corner mapping == dst_pts: PASS — max err=2.274e-13 px
+[assert]   C-P2 det(H_dist) != 0 and finite: PASS — det=0.695603
+[assert]   C-P2 projected area >= 70% of canvas: PASS — area=1758100px^2 (91.57%)
+[assert]   C-P2 all 4 dst corners in-frame: PASS — dst=[[100.0, 0.0], [1100.0, 0.0], [1199.0, 1599.0], [0.0, 1599.0]]
+[assert]   C-P2 round-trip GEOMETRIC inv(H)@H = I: PASS — max|diff|=1.110e-16
+[assert]   C-P2 round-trip RASTER corner displacement < 2 px: PASS — max displacement=0.2064 px (interpolation error only; reported separately from geometric=1.110e-16)
+  FAILED: B.left_half.jpg decode+shape — shape=(2248, 2200, 3)
+  FAILED: B.right_half.png decode+shape — shape=(2248, 2200, 3)
+  FAILED: B.right_shifted.jpg decode+shape — shape=(2248, 2200, 3)
+  FAILED: B.right_rot3.jpg decode+shape — shape=(2248, 2200, 3)
+  FAILED: B.right_partial.jpg decode+shape — shape=(2248, 1900, 3)
+  FAILED: B.synthetic_blocks.jpg decode+shape — shape=(2248, 2200, 3)
+  FAILED: C.clean_doc.png decode+shape — shape=(1600, 1200, 3)
+  FAILED: C.doc_ref.png decode+shape — shape=(1600, 1200, 3)
+  FAILED: C.degraded_doc.png decode+shape — shape=(1600, 1200, 3)
+  FAILED: C.doc_persp.png decode+shape — shape=(1600, 1200, 3)
+
+==============================================================================
+ABORT: 10 assertion(s) failed. No parameter tuning, no relaxation — aborting per authorization.
+==============================================================================
+No formal outputs will be published. Staging artifacts will be removed.

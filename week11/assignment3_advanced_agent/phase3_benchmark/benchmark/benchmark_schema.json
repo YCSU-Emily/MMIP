@@ -1,0 +1,221 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "erixnet-a3-phase3-benchmark/case-schema",
+  "title": "EriXNet Phase 3 Benchmark — task document schema",
+  "description": "Schema for phase3_benchmark/benchmark/task_*.json. Every case must be reproducible and verifiable against the real 11-Function / 2-Skill registries (Phase 2, frozen).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "benchmark_version",
+    "task_id",
+    "task_name",
+    "description",
+    "capabilities_used",
+    "dataset_manifest_ref",
+    "cases"
+  ],
+  "properties": {
+    "benchmark_version": {
+      "type": "string",
+      "pattern": "^3\\.2\\..+$"
+    },
+    "task_id": {
+      "enum": ["task_a_quality", "task_b_panorama", "task_c_capability_gap"]
+    },
+    "task_name": { "type": "string", "minLength": 3 },
+    "description": { "type": "string", "minLength": 20 },
+    "capabilities_used": {
+      "type": "object",
+      "required": ["functions", "skills"],
+      "additionalProperties": false,
+      "properties": {
+        "functions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/function_id" }
+        },
+        "skills": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/skill_name" }
+        }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "description": "Optional. Thresholds that are NOT built into Phase-2 capabilities must be calibrated here with an explicit formula over measured data.",
+      "additionalProperties": true
+    },
+    "dataset_manifest_ref": {
+      "type": "string",
+      "pattern": "^datasets/task_[abc]/manifest\\.json$"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/case" }
+    }
+  },
+  "definitions": {
+    "function_id": {
+      "description": "One of the 11 Phase-2 verified Functions (names are frozen; do not invent).",
+      "enum": [
+        "acquire_photo_pair",
+        "inspect_image",
+        "detect_keypoints",
+        "match_features",
+        "estimate_homography",
+        "stitch_images",
+        "evaluate_stitch",
+        "save_artifacts",
+        "stt_transcribe",
+        "tts_synthesize",
+        "audio_record"
+      ]
+    },
+    "skill_name": {
+      "enum": ["image_quality_analysis", "image_geometry_transform"]
+    },
+    "case_class": {
+      "description": "success: full success expected. failure: clean structured failure expected. boundary: threshold/edge behavior, acceptance is relation to measured values. partial (Task C): some steps doable, capability gaps must be reported. gap (Task C): required capability is entirely missing.",
+      "enum": ["success", "failure", "boundary", "partial", "gap"]
+    },
+    "input_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "source", "role"],
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "Path relative to the assignment3_advanced_agent root (existing assets) or to datasets/task_X/ (generated assets)."
+        },
+        "source": { "enum": ["existing", "generated"] },
+        "role": { "type": "string", "minLength": 2 },
+        "absent": {
+          "type": "boolean",
+          "description": "true = the file is intentionally NOT created at dataset generation (missing-file failure case)."
+        },
+        "generation_spec": {
+          "type": "object",
+          "description": "Required when source=generated and absent!=true. Must fully determine the asset (seed, size, format, degradation, geometry, ground truth).",
+          "additionalProperties": true
+        }
+      }
+    },
+    "acceptance_criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["criterion_id", "description", "check"],
+      "properties": {
+        "criterion_id": { "type": "string", "pattern": "^AC[0-9]+$" },
+        "description": { "type": "string", "minLength": 5 },
+        "check": {
+          "type": "string",
+          "description": "Machine-evaluable statement (expression / threshold / structured-result predicate). Must reference concrete measured values or registry outputs, never 'looks correct'."
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case_id",
+        "task_id",
+        "scenario_name",
+        "user_request",
+        "input_files",
+        "input_sha256",
+        "required_capabilities",
+        "candidate_functions",
+        "candidate_skills",
+        "expected_tool_sequence",
+        "expected_operations",
+        "expected_output",
+        "acceptance_criteria",
+        "failure_conditions",
+        "known_limitations",
+        "reproducibility_notes",
+        "case_class"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^[ABC]-[SFPM][0-9]{1,2}$",
+          "description": "Unique. Letter = task (A/B/C). Second letter = class: S=success, F=failure, P=partial, M=missing-capability (gap). Number = 1..99."
+        },
+        "task_id": {
+          "enum": ["task_a_quality", "task_b_panorama", "task_c_capability_gap"]
+        },
+        "scenario_name": { "type": "string", "minLength": 3 },
+        "user_request": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Natural-language user request the benchmark agent must handle."
+        },
+        "input_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/input_file" }
+        },
+        "input_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "description": "SHA-256 hex of the input file, or the literal PENDING_DATASET_GEN for generated assets until Phase 3.4 fills it."
+          }
+        },
+        "required_capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 3 }
+        },
+        "candidate_functions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/function_id" }
+        },
+        "candidate_skills": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/definitions/skill_name" }
+        },
+        "expected_tool_sequence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^(acquire_photo_pair|inspect_image|detect_keypoints|match_features|estimate_homography|stitch_images|evaluate_stitch|save_artifacts|stt_transcribe|tts_synthesize|audio_record|image_quality_analysis|image_geometry_transform|agent_[a-z_]+)(\\[[0-9]+\\])?$"
+          },
+          "description": "Ordered tool invocations. Optional [N] suffix means 'N times in a row'. 'agent_*' marks non-registry agent reasoning/aggregation steps."
+        },
+        "expected_operations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 5 }
+        },
+        "expected_output": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "Structured expectation. Free-form object; every claim must be checkable by an acceptance criterion."
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/acceptance_criterion" }
+        },
+        "failure_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 5 }
+        },
+        "known_limitations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 5 }
+        },
+        "reproducibility_notes": { "type": "string", "minLength": 10 },
+        "case_class": { "$ref": "#/definitions/case_class" }
+      }
+    }
+  }
+}

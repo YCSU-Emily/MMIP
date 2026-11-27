@@ -1,0 +1,58 @@
+{
+  "acquire": [
+    {
+      "index": 0,
+      "source": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg",
+      "source_name": "real_left.jpg",
+      "license": "unknown",
+      "kind": "local",
+      "file_path": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/20261127_004301_cf16/acquired/real_left.jpg",
+      "width": 4000,
+      "height": 2248,
+      "channels": 3,
+      "file_size_bytes": 2338252,
+      "decoded": true
+    },
+    {
+      "index": 1,
+      "source": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_right.jpg",
+      "source_name": "real_right.jpg",
+      "license": "unknown",
+      "kind": "local",
+      "file_path": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/20261127_004301_cf16/acquired/real_right.jpg",
+      "width": 4000,
+      "height": 2248,
+      "channels": 3,
+      "file_size_bytes": 2364099,
+      "decoded": true
+    }
+  ],
+  "inspect": {
+    "width": 4000,
+    "height": 2248,
+    "channels": 3,
+    "dtype": "uint8",
+    "color_space": "BGR",
+    "mean_brightness": 153.4518,
+    "std_brightness": 63.3925,
+    "file_size_bytes": 2338252,
+    "decoded": true
+  },
+  "keypoints": {
+    "left": 1500,
+    "right": 1500
+  },
+  "match_good_count": 107,
+  "homography_inliers": 65,
+  "stitch_overlap_pixels": 4969657,
+  "evaluate_quality_pass": true,
+  "save_artifacts_saved_files": [
+    "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/20261127_004301_cf16/artifacts/a3_phase2_panorama.png",
+    "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/20261127_004301_cf16/artifacts/a3_phase2_evaluation.json",
+    "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/20261127_004301_cf16/artifacts/a3_phase2_metadata.json"
+  ],
+  "durations_s": {
+    "acquire": 0.1413,
+    "stitch": 0.8253
+  }
+}

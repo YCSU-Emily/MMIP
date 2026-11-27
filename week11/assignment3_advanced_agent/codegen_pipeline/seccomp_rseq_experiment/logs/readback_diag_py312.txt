@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/readback_diag.py", line 105, in <module>
+    main()
+  File "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/readback_diag.py", line 61, in main
+    "parsed_filter": struct.unpack_from("<Q",
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+struct.error: unpack_from requires a buffer of at least 8 bytes for unpacking 8 bytes at offset 0 (actual buffer size is 4)

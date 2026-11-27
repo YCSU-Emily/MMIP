@@ -1,0 +1,51 @@
+{
+  "stt": {
+    "audio": "/home/emily/MMIP/week11/assignment2_multimodal_agent/phase7_6_supplement/voice_samples/human/converted/human_zh_natural_16k.wav",
+    "status": "ok",
+    "result": {
+      "success": true,
+      "text": "我想把這兩張照片合併成一張全景圖然後幫我檢查拼接品質",
+      "language": "zh",
+      "duration": 7.5506875,
+      "backend": "whisper",
+      "error": null,
+      "synthetic_probe": false,
+      "language_probability": 1,
+      "resampled": false
+    },
+    "duration_s": 2.6034
+  },
+  "tts": {
+    "text": "照片拼接已經完成。",
+    "status": "ok",
+    "result": {
+      "success": true,
+      "audio_path": "/home/emily/MMIP/week11/assignment3_advanced_agent/evidence/tts_phase2_evidence.wav",
+      "sample_rate": 22050,
+      "duration": 3.51124716553288,
+      "backend": "espeak",
+      "error": null,
+      "voice": "cmn",
+      "rms": 0.08539558197437869,
+      "status": "ok"
+    }
+  },
+  "record": {
+    "consent_source": "test_consent",
+    "status": "ok",
+    "result": {
+      "success": true,
+      "sample_rate": 44100,
+      "duration": 1.0,
+      "native_sample_rate": 44100,
+      "resampled": false,
+      "consent_verified": true,
+      "recorder_touched": true,
+      "hardware_unavailable": false
+    },
+    "samples_shape": [
+      44100
+    ],
+    "note": "This machine has a real input device (ALC897, 44.1kHz). The HARDWARE_UNAVAILABLE branch is covered by test_record_consent_with_injected_failure."
+  }
+}

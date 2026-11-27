@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "image": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/lowlight_real.jpg",
+  "resolution": {
+    "width": 4000,
+    "height": 2248,
+    "megapixels": 8.992
+  },
+  "brightness": {
+    "mean": 17.93,
+    "p95": 29.0,
+    "low_light": true
+  },
+  "contrast": {
+    "std": 7.63,
+    "low_contrast": true
+  },
+  "sharpness": {
+    "laplacian_var": 4.14,
+    "blur": true,
+    "blur_threshold": 100.0
+  },
+  "noise": {
+    "sigma_est": 0.0,
+    "high_noise": false,
+    "noise_threshold": 25.0
+  },
+  "verdict": {
+    "pass": false,
+    "issues": [
+      "blur (laplacian_var 4.1 < 100)",
+      "low light (mean 17.9 < 40)",
+      "low contrast (std 7.6 < 20)"
+    ]
+  },
+  "thresholds": {
+    "blur_laplacian_var": 100.0,
+    "low_light_mean": 40.0,
+    "low_contrast_std": 20.0,
+    "high_noise_sigma": 25.0
+  }
+}

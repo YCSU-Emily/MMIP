@@ -1,0 +1,6 @@
+=== python3
+{"test": "malloc_full64", "buf": "0x347a1530", "buf_is_48bit": false, "insn_bytes": "000600000000ff7f", "fpg_bytes": "010000000000000030157a3400000000", "filter_ptr_readback": "0x347a1530", "filter_ptr_correct": true, "pid": 3831597, "python": "3.14.9"}
+{"test": "malloc_full64_result", "result": -1, "errno": 22, "errname": "EINVAL", "pid": 3831597}
+=== /usr/bin/python3
+{"test": "malloc_full64", "buf": "0x11a50fa0", "buf_is_48bit": false, "insn_bytes": "000600000000ff7f", "fpg_bytes": "0100000000000000a00fa51100000000", "filter_ptr_readback": "0x11a50fa0", "filter_ptr_correct": true, "pid": 3831598, "python": "3.12.3"}
+{"test": "malloc_full64_result", "result": -1, "errno": 22, "errname": "EINVAL", "pid": 3831598}

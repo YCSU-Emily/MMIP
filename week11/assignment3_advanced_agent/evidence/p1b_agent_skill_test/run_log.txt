@@ -1,0 +1,12 @@
+2026-11-27T00:40:10.148057 workdir: /home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713
+2026-11-27T00:40:10.148096 == test_A (REAL LLM + REAL skill) == task: 請幫我檢查這張照片的品質，判斷它是否適合作為後續處理的輸入。照片路徑：/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/blur_real.jpg。請把 JSON 報告寫到 /home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_A_quality_report.json
+2026-11-27T00:40:20.375625 test_A: PASS=True (6 assertions, 10.22s, 2 real LLM calls, 1 skill exec)
+2026-11-27T00:40:20.375672 == test_B (REAL LLM + REAL skill) == task: 請把這張照片順時針旋轉 90 度，保留完整內容，輸出到新檔 /home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713/test_B_rot90.jpg。照片路徑：/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg
+2026-11-27T00:40:28.910419 test_B: PASS=True (7 assertions, 8.53s, 2 real LLM calls, 1 skill exec)
+2026-11-27T00:40:28.910454 == test_C (SIMULATED invalid skill name) == SIMULATED LLM (scripted double — NOT real LLM evidence)
+2026-11-27T00:40:28.916739 test_C: PASS=True (3 assertions)
+2026-11-27T00:40:28.916763 == test_D (SIMULATED invalid decision JSON) == SIMULATED LLM (scripted double — NOT real LLM evidence)
+2026-11-27T00:40:28.921367 test_D: PASS=True (3 assertions)
+2026-11-27T00:40:28.921395 == test_E (REAL LLM + REAL skill failure) == task: 請檢查這張照片的品質：/nonexistent/definitely_missing_photo.jpg
+2026-11-27T00:40:36.275190 test_E: PASS=True (3 assertions, 7.34s, 2 real LLM calls, 1 skill exec)
+2026-11-27T00:40:36.275284 summary: all_pass=True real_llm_calls=6 real_skill_executions=3

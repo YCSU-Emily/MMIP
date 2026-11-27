@@ -1,0 +1,6 @@
+# case F_pybytes_insns: full child stdout+stderr (Phase 2 rerun)
+## stdout:
+{"case": "F_pybytes_insns", "install_ret": 0, "nfilters": 1, "pid": 3895488, "extra": {"insns_addr": "0x718c6a4bc970", "insns_bytes": "060000000000ff7f"}, "python": "3.14.9"}
+
+## stderr:
+INSN8:060000000000ff7f

@@ -1,0 +1,4 @@
+=== python3
+{"pid": 3834281, "python": "3.14.9", "prog_addr": "0x7084277327a0", "action_avail_ALLOW": {"ret": 0, "errno": 0}, "action_avail_KILL": {"ret": 0, "errno": 0}, "action_avail_TRAP": {"ret": 0, "errno": 0}, "action_avail_ERRNO": {"ret": 0, "errno": 0}, "action_avail_USER_NOTIF": {"ret": 0, "errno": 0}, "notif_sizes": {"ret": -1, "errno": 22}, "S1_filter_install": {"ret": -1, "errno": 22, "errname": "EINVAL"}, "status_after": {"Seccomp": 0, "Seccomp_filters": 0}}
+=== /usr/bin/python3
+{"pid": 3834282, "python": "3.12.3", "prog_addr": "0x7ccdad57eb20", "action_avail_ALLOW": {"ret": 0, "errno": 0}, "action_avail_KILL": {"ret": 0, "errno": 0}, "action_avail_TRAP": {"ret": 0, "errno": 0}, "action_avail_ERRNO": {"ret": 0, "errno": 0}, "action_avail_USER_NOTIF": {"ret": 0, "errno": 0}, "notif_sizes": {"ret": -1, "errno": 22}, "S1_filter_install": {"ret": -1, "errno": 22, "errname": "EINVAL"}, "status_after": {"Seccomp": 0, "Seccomp_filters": 0}}

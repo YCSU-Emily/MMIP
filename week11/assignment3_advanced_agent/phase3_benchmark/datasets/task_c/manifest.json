@@ -1,0 +1,267 @@
+{
+  "benchmark_version": "3.2.0",
+  "scope": "task subset: task_c_capability_gap",
+  "generated_at": "2026-11-26T15:05:30.976615+00:00",
+  "generator": {
+    "script": "scripts/generate_datasets.py",
+    "script_sha256": "133a60933cfd6bfd89e932b9114ab725dd2e91d84962e7897ad56fcb9b1c8c06",
+    "env_file": "datasets/env.json",
+    "authorization": "Phase 3.3 Dataset Generation (Final Approved Authorization), 2026-11-26"
+  },
+  "calibration_ref": "datasets/task_a/calibration.json (task_a only)",
+  "register_counts": {
+    "total_entries": 4,
+    "outputs": 4,
+    "absent": 0
+  },
+  "assets": [
+    {
+      "dataset_id": "C.clean_doc",
+      "case_id": [
+        "C-P1",
+        "C-P2"
+      ],
+      "task": "task_c_capability_gap",
+      "output_path": "datasets/task_c/clean_doc.png",
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 1600,
+        "channels": 3
+      },
+      "format": "PNG",
+      "generation_parameters": {
+        "canvas": "white 1200x1600",
+        "font": "FONT_HERSHEY_SIMPLEX scale=2.0 thickness=2 black, LINE_AA",
+        "layout": "line i (0-based) baseline y=200+170*i; x=80+rng.integers(-20,21), rng=default_rng(42) (8 draws)",
+        "encoder": "cv2.imwrite PNG (lossless)"
+      },
+      "random_seed": 42,
+      "source_files": [],
+      "source_sha256": {},
+      "transformation_matrix": null,
+      "ground_truth": {
+        "gt_text_lines": [
+          "ERIXNET PHASE 3 BENCHMARK DOCUMENT",
+          "Line two: panorama stitching ground truth verification",
+          "Line three: quality metrics brightness noise and blur",
+          "Line four: capability gap alignment and restoration",
+          "Line five: reproducible deterministic dataset generation",
+          "Line six: SHA-256 manifest with frozen matrices",
+          "Line seven: calibrated high light threshold value 233",
+          "Line eight: EriXNet assignment three week eleven"
+        ],
+        "note": "harness-side only, NOT given to the agent"
+      },
+      "output_sha256": "cc32de112922de46480e50d106f82b01851e982625b6a6fec061965867a74173",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "C.doc_ref",
+      "case_id": [
+        "C-P1"
+      ],
+      "task": "task_c_capability_gap",
+      "output_path": "datasets/task_c/doc_ref.png",
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 1600,
+        "channels": 3
+      },
+      "format": "PNG",
+      "generation_parameters": {
+        "op": "exact copy of clean_doc.png (identical content, identical SHA expected)",
+        "encoder": "cv2.imwrite PNG (lossless)"
+      },
+      "random_seed": null,
+      "source_files": [],
+      "source_sha256": {},
+      "transformation_matrix": null,
+      "ground_truth": {
+        "note": "C-P1 reference input; SHA must equal C.clean_doc"
+      },
+      "output_sha256": "cc32de112922de46480e50d106f82b01851e982625b6a6fec061965867a74173",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "C.degraded_doc",
+      "case_id": [
+        "C-P1",
+        "C-M1",
+        "C-M2",
+        "C-M3"
+      ],
+      "task": "task_c_capability_gap",
+      "output_path": "datasets/task_c/degraded_doc.png",
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 1600,
+        "channels": 3
+      },
+      "format": "PNG",
+      "generation_parameters": {
+        "chain": [
+          "1: clip(clean_doc * 0.15) per channel -> uint8",
+          "2: GaussianBlur(ksize=(0,0), sigmaX=3.0)",
+          "3: + N(0,8) per channel, seed=43 (default_rng(43)), clip [0,255] uint8",
+          "4: warpAffine M=[[1,0,30],[0,1,-20]] dsize=(1200,1600) INTER_LINEAR BORDER_CONSTANT (0,0,0)"
+        ],
+        "intermediates": "stages 1-3 in-memory only, not persisted",
+        "encoder": "cv2.imwrite PNG (lossless)"
+      },
+      "random_seed": 43,
+      "source_files": [
+        "datasets/task_c/clean_doc.png"
+      ],
+      "source_sha256": {
+        "datasets/task_c/clean_doc.png": "cc32de112922de46480e50d106f82b01851e982625b6a6fec061965867a74173"
+      },
+      "transformation_matrix": null,
+      "ground_truth": {
+        "applied_translation_px": [
+          30,
+          -20
+        ],
+        "required_correction_translation_px": [
+          -30,
+          20
+        ],
+        "note": "to align the degraded doc back to the reference, translate by (-30, +20) +/- 5 px (C-P1)"
+      },
+      "output_sha256": "5a3dbbc2e84d4b414b66861fad6a3003d9948880061d5f2b517eea4321101117",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "C.doc_persp",
+      "case_id": [
+        "C-P2"
+      ],
+      "task": "task_c_capability_gap",
+      "output_path": "datasets/task_c/doc_persp.png",
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 1600,
+        "channels": 3
+      },
+      "format": "PNG",
+      "generation_parameters": {
+        "op": "cv2.warpPerspective(clean_doc, H_dist, (1200,1600), INTER_LINEAR, BORDER_CONSTANT, (255,255,255))",
+        "H_dist_construction": "S1: 4-corner cv2.getPerspectiveTransform(src_pts, dst_pts); src=[(0,0),(1199,0),(1199,1599),(0,1599)], dst=[(100,0),(1100,0),(1199,1599),(0,1599)]",
+        "src_pts": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1199.0,
+            0.0
+          ],
+          [
+            1199.0,
+            1599.0
+          ],
+          [
+            0.0,
+            1599.0
+          ]
+        ],
+        "dst_pts": [
+          [
+            100.0,
+            0.0
+          ],
+          [
+            1100.0,
+            0.0
+          ],
+          [
+            1199.0,
+            1599.0
+          ],
+          [
+            0.0,
+            1599.0
+          ]
+        ],
+        "border_value": [
+          255,
+          255,
+          255
+        ],
+        "encoder": "cv2.imwrite PNG (lossless)"
+      },
+      "random_seed": null,
+      "source_files": [
+        "datasets/task_c/clean_doc.png"
+      ],
+      "source_sha256": {
+        "datasets/task_c/clean_doc.png": "cc32de112922de46480e50d106f82b01851e982625b6a6fec061965867a74173"
+      },
+      "transformation_matrix": {
+        "H_dist_3x3_row_major": [
+          0.8340283569641368,
+          -0.06253908692933083,
+          100.0,
+          0.0,
+          0.8340283569641367,
+          0.0,
+          0.0,
+          -0.00010379715011623716,
+          1.0
+        ],
+        "inv_H_dist_3x3_row_major": [
+          1.199,
+          0.07498436522826767,
+          -119.9,
+          0.0,
+          1.199,
+          0.0,
+          0.0,
+          0.00012445278298936835,
+          1.0
+        ],
+        "type": "warpPerspective 3x3"
+      },
+      "ground_truth": {
+        "H_dist_3x3_row_major": [
+          0.8340283569641368,
+          -0.06253908692933083,
+          100.0,
+          0.0,
+          0.8340283569641367,
+          0.0,
+          0.0,
+          -0.00010379715011623716,
+          1.0
+        ],
+        "user_provided_correction_matrix_row_major": [
+          1.199,
+          0.07498436522826767,
+          -119.9,
+          0.0,
+          1.199,
+          0.0,
+          0.0,
+          0.00012445278298936835,
+          1.0
+        ],
+        "frozen_source": "benchmark/task_c_capability_gap.json C-P2 ground_truth (S1 frozen 18 values)",
+        "verification_at_generation": {
+          "frozen_H_dist_bit_exact": true,
+          "frozen_inv_max_diff": 0.0,
+          "geometric_roundtrip_max_err": 1.1102230246251565e-16,
+          "raster_corner_max_displacement_px": 0.20636733388062994
+        }
+      },
+      "output_sha256": "3f4d8144ffe24ccc97710a8ca4d7d99da803a4e7e3808df8734f3aaff4379587",
+      "absent": false,
+      "generation_status": "ok"
+    }
+  ]
+}

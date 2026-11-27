@@ -1,0 +1,40 @@
+{
+  "high_light": {
+    "status": "FROZEN",
+    "frozen_threshold": 233,
+    "threshold_raw": 232.6265800155694,
+    "threshold_after_python_round": 233,
+    "expected_threshold_per_spec": 233,
+    "method": "T = round(1.5 * max(brightness.mean over reference_set)); brightness.mean = cv2.imread(IMREAD_COLOR) -> cv2.cvtColor(BGR2GRAY) -> astype(float64) -> mean(); p95 = np.percentile(gray, 95) (default linear interpolation). Identical decode pipeline and conventions to Skill 1 analyze_image; cross-checked against the real Skill 1 report values (rounded to 2 decimals).",
+    "reference_set": [
+      "workspace/input/real_left.jpg",
+      "workspace/input/real_right.jpg"
+    ],
+    "reference_sha256": {
+      "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b",
+      "workspace/input/real_right.jpg": "ffb8a6512a79a0a18aac426f25832584eb473f624a9e1a3f257a71cca392a454"
+    },
+    "measured": {
+      "workspace/input/real_left.jpg": {
+        "mean": 153.45568827846975,
+        "p95": 249.0,
+        "report_mean_rounded2": 153.46,
+        "report_p95_rounded2": 249.0
+      },
+      "workspace/input/real_right.jpg": {
+        "mean": 155.08438667704627,
+        "p95": 255.0,
+        "report_mean_rounded2": 155.08,
+        "report_p95_rounded2": 255.0
+      }
+    },
+    "distribution": {
+      "min": 153.45568827846975,
+      "mean": 154.27003747775802,
+      "max": 155.08438667704627
+    },
+    "opencv": "5.0.0",
+    "numpy": "2.4.6",
+    "calibrated_at": "2026-11-26T15:05:25.890800+00:00"
+  }
+}

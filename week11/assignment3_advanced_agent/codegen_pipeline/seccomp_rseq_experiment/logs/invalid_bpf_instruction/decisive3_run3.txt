@@ -1,0 +1,20 @@
+{"case": "A_stack", "install_ret": 0, "nfilters": 1, "pid": 3879194, "extra": null, "python": "3.14.9", "strace_log": "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/logs/decisive3_A_stack.txt"}
+  STRACE: 3879194 prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) = 0
+  STRACE: 3879194 prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x7fffb62091f0}) = 0
+  STRACE: 3879194 +++ exited with 0 +++
+{"case": "B_cbuf", "install_ret": 0, "nfilters": 1, "pid": 3879198, "extra": null, "python": "3.14.9", "strace_log": "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/logs/decisive3_B_cbuf.txt"}
+  STRACE: 3879198 prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) = 0
+  STRACE: 3879198 prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x1189c430}) = 0
+  STRACE: 3879198 +++ exited with 0 +++
+{"case": "C_ctype", "install_ret": -22, "nfilters": 0, "pid": 3879202, "extra": {"fprog_addr": "0x7b6554732940", "insn_addr": "0x7b6554732460", "fprog_bytes": "010000000000000060247354657b0000", "insn_bytes": "000600000000ff7f"}, "python": "3.14.9", "strace_log": "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/logs/decisive3_C_ctype.txt"}
+  STRACE: 3879202 prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) = 0
+  STRACE: 3879202 prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x7b6554732460}) = -1 EINVAL (Invalid argument)
+  STRACE: 3879202 +++ exited with 0 +++
+{"case": "D_c_fprog_u_insns", "install_ret": -22, "nfilters": 0, "pid": 3879206, "extra": {"fprog_addr": "0x70ff6542e940", "insn_addr": "0x70ff6542e460", "fprog_bytes": "010000000000000060e44265ff700000", "insn_bytes": "000600000000ff7f"}, "python": "3.14.9", "strace_log": "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/logs/decisive3_D_c_fprog_u_insns.txt"}
+  STRACE: 3879206 prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) = 0
+  STRACE: 3879206 prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x70ff6542e460}) = -1 EINVAL (Invalid argument)
+  STRACE: 3879206 +++ exited with 0 +++
+{"case": "E_u_fprog_c_insns", "install_ret": 0, "nfilters": 1, "pid": 3879210, "extra": {"fprog_addr": "0x79c940e2e940", "insn_addr": "0x79c940e2e460", "fprog_bytes": "010000000000000060e4e240c9790000", "insn_bytes": "000600000000ff7f"}, "python": "3.14.9", "strace_log": "/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/logs/decisive3_E_u_fprog_c_insns.txt"}
+  STRACE: 3879210 prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) = 0
+  STRACE: 3879210 prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x7ffccb140468}) = 0
+  STRACE: 3879210 +++ exited with 0 +++

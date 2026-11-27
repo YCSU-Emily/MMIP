@@ -1,0 +1,3 @@
+3879397 prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) = 0
+3879397 prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x7e537b180970}) = -1 EINVAL (Invalid argument)
+3879397 +++ exited with 0 +++

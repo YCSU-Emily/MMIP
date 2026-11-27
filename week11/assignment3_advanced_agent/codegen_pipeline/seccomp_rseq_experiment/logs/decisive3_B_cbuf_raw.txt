@@ -1,0 +1,8 @@
+# case B_cbuf: full child stdout+stderr (Phase 2 rerun)
+## stdout:
+{"case": "B_cbuf", "install_ret": 0, "nfilters": 1, "pid": 3895472, "extra": null, "python": "3.14.9"}
+
+## stderr:
+INSN8:060000000000ff7f
+010001000000000030d44c1400000000
+INSN8:060000000000ff7f

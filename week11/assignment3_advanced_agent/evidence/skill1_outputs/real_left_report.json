@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "image": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/real_left.jpg",
+  "resolution": {
+    "width": 4000,
+    "height": 2248,
+    "megapixels": 8.992
+  },
+  "brightness": {
+    "mean": 153.46,
+    "p95": 249.0,
+    "low_light": false
+  },
+  "contrast": {
+    "std": 63.39,
+    "low_contrast": false
+  },
+  "sharpness": {
+    "laplacian_var": 215.39,
+    "blur": false,
+    "blur_threshold": 100.0
+  },
+  "noise": {
+    "sigma_est": 0.663,
+    "high_noise": false,
+    "noise_threshold": 25.0
+  },
+  "verdict": {
+    "pass": true,
+    "issues": []
+  },
+  "thresholds": {
+    "blur_laplacian_var": 100.0,
+    "low_light_mean": 40.0,
+    "low_contrast_std": 20.0,
+    "high_noise_sigma": 25.0
+  }
+}

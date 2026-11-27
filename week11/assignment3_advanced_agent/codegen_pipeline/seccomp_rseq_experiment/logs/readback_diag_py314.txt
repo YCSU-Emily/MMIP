@@ -1,0 +1,36 @@
+{
+ "pid": 3858386,
+ "python": "3.14.9",
+ "machine": "x86_64",
+ "struct_sizes": {
+  "sock_filter": 8,
+  "sock_fprog": 16,
+  "fprog.alignment": 8,
+  "pointer_size": 8,
+  "fprog.len_offset": 0,
+  "fprog.filter_offset": 4
+ },
+ "method1_struct": {
+  "fprog_addr": "0x7b028122f300",
+  "insn_addr": "0x7b028122ee20",
+  "fprog_16bytes": "010000000000000020ee2281027b0000",
+  "insn_8bytes": "000600000000ff7f",
+  "parsed_len": 1,
+  "parsed_filter": 9305261601307230208
+ },
+ "method2_memmove": {
+  "base": "0x7b0282204000",
+  "fprog_16bytes": "0100000040402082027b000000000000",
+  "insn_8bytes": "000600000000ff7f",
+  "parsed_len": 1,
+  "parsed_filter": 135250703302720,
+  "expected_filter": "0x7b0282204040"
+ },
+ "method3_cstack": {
+  "fill_ret": 0,
+  "fprog_16bytes": "01001681027b0000b037e88dfe7f0000",
+  "insn_8bytes": "060000000000ff7f",
+  "parsed_len": 1,
+  "parsed_filter_offset_in_buf": 10225484182998514434
+ }
+}

@@ -1,0 +1,6 @@
+{"case":"X1","result":0,"errno":0,"errname":"Success"}
+{"case":"X2","result":-1,"errno":14,"errname":"Bad address"}
+{"case":"X3","result":-1,"errno":22,"errname":"Invalid argument"}
+{"case":"X4","result":-1,"errno":22,"errname":"Invalid argument"}
+{"case":"X5","result":0,"errno":0,"errname":"Success"}
+{"case":"X6","result":0,"errno":0,"errname":"Success"}

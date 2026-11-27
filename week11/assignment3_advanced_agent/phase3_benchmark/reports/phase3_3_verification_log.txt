@@ -1,0 +1,26 @@
+== Phase 3.3 Part 7 — post-generation verification ==
+PASS  P7-1 formal output files == 15  [15 image/text outputs + 4 JSON artifacts (calibration.json, manifest.json, manifest.json, manifest.json)]
+PASS  P7-2 manifest entries == 17  [found 17]
+PASS  P7-3 absent entries == 2  [['A.missing_photo', 'B.missing_right']]
+PASS  P7-4 all 15 outputs have output_sha256
+PASS  P7-5 SHA-256 recompute all match  [15/15 identical]
+PASS  P7-6 dataset_id all unique  [17 ids, 17 unique]
+PASS  P7-7 all case_id map to benchmark spec  [all mapped (empty case_id = intermediate asset)]
+PASS  P7-8 generation assertions all passed  [log: 34 PASS lines, 0 FAIL lines]
+PASS  P7-9 S1 H_dist & inv(H_dist) == frozen spec  [H_dist max|d|=0.000e+00, inv max|d|=0.000e+00]
+PASS  P7-10 S3 final JPEG brightness pass (T=233, margin>=3)  [post-JPEG mean=238.60, T=233, margin=5.60]
+PASS  P7-11 R3 final JPEG low-light pass (34<=m<39, margin>=2)  [post-JPEG mean=36.35, margin to 39.0 = 2.65]
+PASS  P7-12 R4 heavy noise original assertion (sigma_est > 25)  [Skill-1 sigma_est=29.505 vs 25.0 (threshold not lowered)]
+PASS  P7-13 B-S3 manifest A_gt == frozen spec (bit-exact, inv≈I, round-trip)  [bit_exact=True, inv_A=2.274e-13, AC2=2.291e-13px, AC3 err=0.000000°, 9pt=4.547e-13px]
+PASS  P7-13b B-S3 manifest records M_rot (6 values) and full A_gt (9 values)  [M_rot=[0.9986295347545738, 0.052335956242943835, -57.31810304710008, -0.052335956242943835, 0.9986295347545738, 59.10995480309723]]
+PASS  P7-14 clean_doc & doc_ref relationship (equal SHA, distinct roles/paths)  [sha=cc32de112922de46… (identical bytes by construction), paths distinct]
+PASS  P7-15 no unmanifested formal outputs  [15/15 on disk are in manifest]
+PASS  P7-16 no residual staging artifacts  [datasets/ contains only formal outputs + JSON artifacts]
+PASS  P7-17 no partial-generation artifacts  [15 present with valid SHA / 2 declared absent and non-existent]
+PASS  EXTRA env.json: git_head == bd55b34, seeds fixed, Pillow unused  [head=bd55b34766df…]
+PASS  EXTRA calibration.json status FROZEN with all 12 required fields  [status=FROZEN, required present=12/12]
+PASS  EXTRA not_an_image files undecodable by cv2
+PASS  EXTRA B-S3 pixel: T(1800,0) overlap model holds (float-float, JPEG-level)  [n=500 median=1.03 p95=3.80 max=13.57 (geometric matrix error was 4.55e-13px — reported separately per authorization)]
+PASS  EXTRA B-S3 pixel: shipped right_rot3 matches ideal left under frozen A_gt  [n=471 median=1.87 p90=7.77 max=40.09 (max spikes are edge-crossing raster/JPEG quantization only)]
+
+== verify_phase3_3: 23 PASS, 0 FAIL (of 23 checks) ==

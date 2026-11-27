@@ -1,0 +1,14 @@
+--- evidence/p1b1_audit/backup/conftest.py.orig_20261127	2026-11-26 16:40:50.002725369 +0800
++++ tests/conftest.py	2026-11-27 01:24:52.796100614 +0800
+@@ -87,3 +87,11 @@
+     return subprocess.run(
+         [sys.executable, str(script), *map(str, args)],
+         capture_output=True, text=True, cwd=str(A3_ROOT), timeout=300)
++
++
++# P1-B.1: register the session-scoped evidence integrity guard for the
++# whole tests/ tree so the snapshot is taken at pytest session start.
++# Fixture implementation stays in tests/test_evidence_integrity_guard.py.
++from tests.test_evidence_integrity_guard import (  # noqa: F401
++    evidence_integrity_guard,
++)

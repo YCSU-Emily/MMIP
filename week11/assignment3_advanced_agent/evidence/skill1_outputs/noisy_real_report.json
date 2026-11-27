@@ -1,0 +1,38 @@
+{
+  "status": "ok",
+  "image": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/noisy_real.jpg",
+  "resolution": {
+    "width": 4000,
+    "height": 2248,
+    "megapixels": 8.992
+  },
+  "brightness": {
+    "mean": 152.12,
+    "p95": 246.0,
+    "low_light": false
+  },
+  "contrast": {
+    "std": 63.49,
+    "low_contrast": false
+  },
+  "sharpness": {
+    "laplacian_var": 3593.2,
+    "blur": false,
+    "blur_threshold": 100.0
+  },
+  "noise": {
+    "sigma_est": 13.261,
+    "high_noise": false,
+    "noise_threshold": 25.0
+  },
+  "verdict": {
+    "pass": true,
+    "issues": []
+  },
+  "thresholds": {
+    "blur_laplacian_var": 100.0,
+    "low_light_mean": 40.0,
+    "low_contrast_std": 20.0,
+    "high_noise_sigma": 25.0
+  }
+}

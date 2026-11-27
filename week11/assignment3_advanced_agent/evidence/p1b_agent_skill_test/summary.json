@@ -1,0 +1,54 @@
+{
+  "phase": "P1-B Agent Skill Testing (official evidence run)",
+  "run_at": "2026-11-27T00:40:36.275210",
+  "llm_backend": {
+    "api_base": "http://127.0.0.1:33549",
+    "model_id": "Qwen3.8-27B-UD-Q4_K_M",
+    "note": "local open-source model served by local llama-server; NOT Qwen2.5-3B-Instruct"
+  },
+  "params": {
+    "max_tokens_per_call": 1024,
+    "temperature": 0.0
+  },
+  "tests": {
+    "A": {
+      "name": "quality_selection",
+      "mode": "REAL LLM + REAL skill execution",
+      "pass": true
+    },
+    "B": {
+      "name": "geometry_selection",
+      "mode": "REAL LLM + REAL skill execution",
+      "pass": true
+    },
+    "C": {
+      "name": "invalid_skill",
+      "mode": "SIMULATED LLM (ScriptedLLMClient test double) + real registry validation",
+      "pass": true,
+      "note": "simulation (scripted LLM double)"
+    },
+    "D": {
+      "name": "invalid_json",
+      "mode": "SIMULATED LLM (ScriptedLLMClient test double) + real registry validation",
+      "pass": true,
+      "note": "simulation (scripted LLM double)"
+    },
+    "E": {
+      "name": "execution_failure",
+      "mode": "REAL LLM + REAL skill execution",
+      "pass": true
+    }
+  },
+  "counts": {
+    "real_llm_calls": 6,
+    "real_llm_tokens": {
+      "prompt_tokens": 10520,
+      "completion_tokens": 2450,
+      "total_tokens": 12970
+    },
+    "real_skill_executions": 3,
+    "simulated_llm_tests": 2
+  },
+  "all_pass": true,
+  "workdir": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/output/pytest/p1b_20261127_004010_d713"
+}

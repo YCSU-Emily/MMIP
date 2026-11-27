@@ -1,0 +1,1 @@
+{"cpu": 1, "pid": 3839843, "tid": 3839843, "nnp_result": 0, "install_result": -1, "errno": 22, "errname": "EINVAL", "seccomp_mode_after": 0, "seccomp_filters_after": 0, "insn_bytes": "000600000000ff7f", "prog_addr": "0x790face2e940", "python": "3.14.9"}

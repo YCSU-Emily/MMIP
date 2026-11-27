@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "image": "/home/emily/MMIP/week11/assignment3_advanced_agent/workspace/input/blur_real.jpg",
+  "resolution": {
+    "width": 4000,
+    "height": 2248,
+    "megapixels": 8.992
+  },
+  "brightness": {
+    "mean": 153.45,
+    "p95": 243.0,
+    "low_light": false
+  },
+  "contrast": {
+    "std": 57.27,
+    "low_contrast": false
+  },
+  "sharpness": {
+    "laplacian_var": 1.21,
+    "blur": true,
+    "blur_threshold": 100.0
+  },
+  "noise": {
+    "sigma_est": 0.332,
+    "high_noise": false,
+    "noise_threshold": 25.0
+  },
+  "verdict": {
+    "pass": false,
+    "issues": [
+      "blur (laplacian_var 1.2 < 100)"
+    ]
+  },
+  "thresholds": {
+    "blur_laplacian_var": 100.0,
+    "low_light_mean": 40.0,
+    "low_contrast_std": 20.0,
+    "high_noise_sigma": 25.0
+  }
+}

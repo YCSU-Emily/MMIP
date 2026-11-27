@@ -1,0 +1,6 @@
+3840013 execve("/home/emily/.hermes/installs/30ba9a91bc24bdba/environments/6a0203c6de334813b94c710dedb17011/venv/bin/python3", ["python3", "src/percpu_worker.py", "18"], 0x7ffc7e636dc8 /* 131 vars */) = 0
+3840013 rseq(0x7d0dd0d7a060, 0x20, 0, 0x53053053) = 0
+3840013 sched_setaffinity(3840013, 8, [18]) = 0
+3840013 prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) = 0
+3840013 prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x7d0dcff32460}) = -1 EINVAL (Invalid argument)
+3840013 +++ exited with 0 +++

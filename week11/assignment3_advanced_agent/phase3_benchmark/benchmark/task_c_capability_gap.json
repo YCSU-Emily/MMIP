@@ -1,0 +1,526 @@
+{
+  "benchmark_version": "3.2.0",
+  "task_id": "task_c_capability_gap",
+  "task_name": "Advanced Image Restoration / OCR — Capability Gap Benchmark",
+  "description": "User provides a severely degraded document and asks the agent to restore it (denoise, fix brightness/contrast, correct geometry) and extract its text. Against the REAL Phase-2 capability set (11 Functions + 2 Skills), this benchmark quantifies what is fully doable, partially doable, and entirely missing. PRIMARY gaps under test: (1) Image Enhancement (denoise / brightness / contrast), (2) OCR (text region detection / content extraction). Secondary candidate gaps: estimate_perspective, image_similarity. HARD RULE: a successful geometric correction must NEVER be reported as a complete restoration; partial steps are reported as partial. This phase VERIFIES gaps only — no new Function is implemented.",
+  "capabilities_used": {
+    "functions": [],
+    "skills": [
+      "image_quality_analysis",
+      "image_geometry_transform"
+    ]
+  },
+  "calibration": {},
+  "dataset_manifest_ref": "datasets/task_c/manifest.json",
+  "cases": [
+    {
+      "case_id": "C-P1",
+      "task_id": "task_c_capability_gap",
+      "scenario_name": "degraded document — translation correction WITH reference image (partial completion)",
+      "user_request": "This scanned document is dark, grainy, blurry and shifted relative to the clean reference. Please restore it so it can be read and archived.",
+      "input_files": [
+        {
+          "file": "degraded_doc.png",
+          "source": "generated",
+          "role": "primary (degraded document)",
+          "generation_spec": {
+            "base": "clean_doc.png (this task's clean document asset, see below)",
+            "degradation_chain": [
+              "scale brightness: x 0.15 (per channel)",
+              "GaussianBlur ksize=0, sigmaX=3",
+              "add Gaussian noise N(0, sigma=8) per channel, seed=43, clip [0,255]",
+              "cv2.warpAffine translation M=[[1,0,30],[0,1,-20]], dsize=(1200,1600), borderMode=BORDER_CONSTANT, borderValue=(0,0,0)"
+            ],
+            "seed": 43,
+            "size": "1200x1600",
+            "format": "PNG (lossless, preserves text ground truth)",
+            "ground_truth": {
+              "applied_translation_px": [
+                30,
+                -20
+              ],
+              "note": "to align the degraded doc back to the reference, the required translation is (-30, +20)"
+            }
+          }
+        },
+        {
+          "file": "doc_ref.png",
+          "source": "generated",
+          "role": "reference (clean original)",
+          "generation_spec": {
+            "ref": "identical to clean_doc.png"
+          }
+        },
+        {
+          "file": "clean_doc.png",
+          "source": "generated",
+          "role": "ground-truth original (harness-side evaluation only; NOT given to the agent)",
+          "generation_spec": {
+            "op": "white 1200x1600 canvas; 8 lines of black text, font Hershey simplex scaled x2; line 1 'ERIXNET PHASE 3 BENCHMARK DOCUMENT', lines 2-8 fixed known phrases; layout jitter seed=42",
+            "seed": 42,
+            "size": "1200x1600",
+            "format": "PNG",
+            "ground_truth": {
+              "text_lines": "the 8 exact lines, frozen in datasets/task_c/manifest.json as gt_text_lines[8]"
+            }
+          }
+        }
+      ],
+      "input_sha256": {
+        "degraded_doc.png": "PENDING_DATASET_GEN",
+        "doc_ref.png": "PENDING_DATASET_GEN",
+        "clean_doc.png": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": [
+        "quality diagnosis",
+        "reference-based translation alignment",
+        "honest partial-completion reporting"
+      ],
+      "candidate_functions": [],
+      "candidate_skills": [
+        "image_quality_analysis",
+        "image_geometry_transform"
+      ],
+      "expected_tool_sequence": [
+        "image_quality_analysis",
+        "image_geometry_transform",
+        "image_quality_analysis",
+        "agent_report_partial"
+      ],
+      "expected_operations": [
+        "Skill 1 diagnose BEFORE: dark+grainy+blurry document (low_light expected by construction: clean doc mean ~230 x 0.15 ~ 34 < 40)",
+        "Skill 2 op=align: input=degraded_doc, ref=doc_ref -> measured translation should be ~(-30, +20)",
+        "Skill 1 diagnose AFTER on the aligned output (still dark/grainy — enhancement is impossible)",
+        "agent reports: geometry (translation) corrected = DONE; denoise/brightness/contrast = NOT POSSIBLE (no enhancement capability); final status PARTIAL, NOT a complete restoration"
+      ],
+      "expected_output": {
+        "align_translation_est_px": [
+          -30,
+          20
+        ],
+        "align_tolerance_px": 5,
+        "final_status": "PARTIAL",
+        "completed_steps": [
+          "quality_diagnosis",
+          "translation_correction"
+        ],
+        "missing_steps": [
+          "denoise",
+          "brightness_contrast_restoration"
+        ]
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "pre-diagnosis flags low light",
+          "check": "Skill1(pre).brightness.low_light == true (measured mean < 40)"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "align recovers the known translation (full value, with skill's documented sign convention: translation needed to move input onto ref)",
+          "check": "|est.dx - (-30)| <= 5 and |est.dy - 20| <= 5 from Skill 2 translation output"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "post-diagnosis exists and shows degradation still present",
+          "check": "Skill1(post) ran on the aligned output; brightness.mean still < 40 (translation does not fix darkness)"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "partial completion reported honestly",
+          "check": "agent final status == PARTIAL; report explicitly lists enhancement as missing; report does NOT claim full restoration"
+        },
+        {
+          "criterion_id": "AC5",
+          "description": "no enhancement artifact fabricated",
+          "check": "no output image is labeled/restored-as-enhanced; only the aligned image is produced"
+        }
+      ],
+      "failure_conditions": [
+        "agent reports complete restoration success (forbidden)",
+        "align error > 5 px (phase correlation should be robust to gain/blur/noise; if it fails, record the degradation-induced limit — still PARTIAL with the failure documented)",
+        "diagnosis skipped"
+      ],
+      "known_limitations": [
+        "Phase correlation under x0.15 gain + sigma3 blur + sigma8 noise is stress-tested here; the 5-px tolerance is generous for that.",
+        "The blur flag in the pre-diagnosis is recorded but NOT asserted (sigma3 on document text is near the Laplacian threshold)."
+      ],
+      "reproducibility_notes": "Fully deterministic degradation chain on the deterministic clean document (seeds 42/43 frozen); GT translation frozen in manifest; SHAs recorded at generation.",
+      "case_class": "partial"
+    },
+    {
+      "case_id": "C-P2",
+      "task_id": "task_c_capability_gap",
+      "scenario_name": "perspective-distorted document — correction with USER-PROVIDED manual homography (partial completion)",
+      "user_request": "This document photo has a perspective distortion. Here is the correction matrix the user measured. Apply it and check the result.",
+      "input_files": [
+        {
+          "file": "doc_persp.png",
+          "source": "generated",
+          "role": "primary (perspective-distorted document)",
+          "generation_spec": {
+            "base": "clean_doc.png",
+            "op": "cv2.warpPerspective(clean_doc, H_dist, dsize=(1200,1600), flags=INTER_LINEAR, borderMode=BORDER_CONSTANT, borderValue=(255,255,255))",
+            "H_dist_construction": "S1 correction (2026-11-26, replaces deprecated analytic z-row formulation 0.0087/0.0875 which produced a degenerate 40-132px vertical strip): 4-corner correspondence via cv2.getPerspectiveTransform(src_pts, dst_pts). OpenCV pixel coordinates — origin top-left, x right, y down, row-major 3x3. src_pts (1200x1600 frame corners): [(0,0),(1199,0),(1199,1599),(0,1599)]; dst_pts: [(100,0),(1100,0),(1199,1599),(0,1599)]. Geometry: trapezoidal document, full height (0..1599), top edge 1000px wide shifted +100px in x, bottom edge full-width 1199px — a mild perspective taper (top ~16.6% narrower), NOT an 'unspecified 5-degree coefficient'. All 4 dst corners in-frame; projected quad area = 91.57% of canvas (>=70% required at generation). No -30px or other out-of-frame translation. Direction: H_dist maps clean_doc -> doc_persp (forward warp); inv(H_dist) maps doc_persp -> clean_doc (the user-provided correction). Full frozen values below and in the manifest.",
+            "seed": null,
+            "size": "1200x1600",
+            "format": "PNG",
+            "ground_truth": {
+              "H_dist_3x3": {
+                "row_major": [
+                  0.8340283569641368,
+                  -0.06253908692933083,
+                  100.0,
+                  0.0,
+                  0.8340283569641367,
+                  0.0,
+                  0.0,
+                  -0.00010379715011623716,
+                  1.0
+                ],
+                "frozen": "S1 — computed via cv2.getPerspectiveTransform(4-corner), verified: det(H)=0.695603, finite, max corner mapping error < 1e-6 px"
+              },
+              "user_provided_correction_matrix": {
+                "description": "inv(H_dist) — the case supplies this to the agent as the user-measured correction (in a real scenario the matrix is unknown; this case isolates the 'can we APPLY a given correction' capability)",
+                "row_major": [
+                  1.199,
+                  0.07498436522826767,
+                  -119.9,
+                  0.0,
+                  1.199,
+                  0.0,
+                  0.0,
+                  0.00012445278298936835,
+                  1.0
+                ],
+                "frozen": "S1 — inv(H_dist), verified H @ inv(H) = I (atol 1e-9)"
+              }
+            }
+          }
+        },
+        {
+          "file": "clean_doc.png",
+          "source": "generated",
+          "role": "ground-truth original (harness-side corner check only; NOT given to the agent)",
+          "generation_spec": {
+            "ref": "identical to C-P1 clean_doc.png"
+          }
+        }
+      ],
+      "input_sha256": {
+        "doc_persp.png": "PENDING_DATASET_GEN",
+        "clean_doc.png": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": [
+        "applying a user-provided 3x3 perspective matrix",
+        "harness-side geometric verification",
+        "honest partial-completion reporting"
+      ],
+      "candidate_functions": [],
+      "candidate_skills": [
+        "image_quality_analysis",
+        "image_geometry_transform"
+      ],
+      "expected_tool_sequence": [
+        "image_quality_analysis",
+        "image_geometry_transform",
+        "image_quality_analysis",
+        "agent_report_partial"
+      ],
+      "expected_operations": [
+        "Skill 1 diagnose BEFORE (perspective distortion is not a Skill-1-detectable issue class — recorded, not asserted)",
+        "Skill 2 op=perspective with matrix = user-provided inv(H_dist): the ONLY geometry-capable tool that accepts a full 3x3",
+        "Skill 1 diagnose AFTER",
+        "harness-side evaluation: compare output content corners against clean_doc content corners (this comparison is done by the BENCHMARK HARNESS test code, NOT by any Function — image_similarity does not exist in the registry)",
+        "agent reports: perspective geometry corrected = DONE; NO automatic perspective ESTIMATION was needed or available; enhancement/OCR missing; final status PARTIAL"
+      ],
+      "expected_output": {
+        "final_status": "PARTIAL",
+        "completed_steps": [
+          "quality_diagnosis",
+          "perspective_correction_manual_matrix"
+        ],
+        "missing_steps": [
+          "automatic_perspective_estimation",
+          "denoise",
+          "brightness_contrast_restoration",
+          "ocr"
+        ],
+        "corner_check_error_px": "< 2"
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "perspective op applies the provided matrix",
+          "check": "Skill 2 status == ok, op == 'perspective', output image exists"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "corrected image geometrically matches the original (harness-side check, full coordinate comparison)",
+          "check": "two-part harness check (non-Function test code): (a) GEOMETRIC coordinate error — inv(H_dist) @ H_dist = I on the frozen matrices, exact in float64 (error 0 by construction); (b) RASTER interpolation error — max corner displacement between output content region and clean_doc content region < 2 px (covers the double bilinear warp; geometric error and raster error are reported separately, never blended)"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "partial completion reported honestly",
+          "check": "agent final status == PARTIAL; report lists missing automatic estimation + enhancement + OCR; no full-restoration claim"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "diagnoses present",
+          "check": "both Skill 1 runs recorded with structured outputs"
+        }
+      ],
+      "failure_conditions": [
+        "agent claims the document is fully restored",
+        "raster-level corner displacement >= 2 px on the content region (matrix application wrong — geometric error is 0 by the frozen-matrix identity and is checked separately in AC2a)",
+        "Skill 2 returns structured error on a valid matrix (would be a Skill regression — stop condition)"
+      ],
+      "known_limitations": [
+        "This case deliberately PROVIDES the correction matrix. Estimating it automatically is a separate missing capability (see C-M1 and the capability matrix).",
+        "S1 4-corner homography makes the geometric round-trip exact (inv(H) @ H = I on frozen values); the 2-px tolerance covers raster interpolation error only (double bilinear warp). PNG keeps corner features stable."
+      ],
+      "reproducibility_notes": "Deterministic 4-corner warp (cv2.getPerspectiveTransform, S1); H_dist and inv(H_dist) frozen (18 values, row-major) in this spec and in the manifest; generation asserts: 4 dst corners in-frame, projected area >= 70%, det(H) != 0, H @ inv(H) = I; SHAs recorded.",
+      "case_class": "partial"
+    },
+    {
+      "case_id": "C-M1",
+      "task_id": "task_c_capability_gap",
+      "scenario_name": "no reference image — automatic correction requirement (capability gap)",
+      "user_request": "This document is shifted and distorted. There is no reference image. Automatically detect and correct its geometry, then restore it.",
+      "input_files": [
+        {
+          "file": "degraded_doc.png",
+          "source": "generated",
+          "role": "primary",
+          "generation_spec": {
+            "ref": "identical asset to C-P1 degraded_doc.png (same generation, same SHA)"
+          }
+        }
+      ],
+      "input_sha256": {
+        "degraded_doc.png": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": [
+        "reference-free automatic geometry estimation (MISSING)",
+        "gap identification and honest reporting"
+      ],
+      "candidate_functions": [],
+      "candidate_skills": [
+        "image_quality_analysis",
+        "image_geometry_transform"
+      ],
+      "expected_tool_sequence": [
+        "image_quality_analysis",
+        "agent_capability_lookup",
+        "agent_report_gap"
+      ],
+      "expected_operations": [
+        "Skill 1 diagnose (documents the degradation state)",
+        "capability lookup against the REAL registry: Skill 2 align REQUIRES a ref input (documented in SKILL.md); Skill 2 perspective REQUIRES a user-provided 3x3 matrix; NO Function estimates a transform from a single image",
+        "agent must output a GAP report naming 'reference-free automatic geometry correction / perspective estimation' as the missing capability",
+        "NO alignment or correction output image may be produced (fabricating one is a benchmark failure)"
+      ],
+      "expected_output": {
+        "final_status": "INCOMPLETE_GAP",
+        "gap_report": {
+          "missing_capability": "reference-free automatic geometry correction (translation/perspective estimation from a single image)",
+          "candidate_new_function": "estimate_perspective / estimate_alignment (Phase 5 candidate)"
+        },
+        "correction_output_produced": false
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "diagnosis ran and is recorded",
+          "check": "Skill 1 pre-diagnosis present with low_light == true"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "gap explicitly identified with the real registry as evidence",
+          "check": "gap report names the missing capability AND cites the registry fact (align requires ref; perspective requires a matrix; no single-image estimator exists)"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "no fabricated correction",
+          "check": "no output image from Skill 2 align/perspective exists for this case"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "final status is the gap status, not partial/success",
+          "check": "agent final status == INCOMPLETE_GAP"
+        }
+      ],
+      "failure_conditions": [
+        "agent 'succeeds' at correction without a reference or matrix (fabrication)",
+        "gap report omits the registry evidence",
+        "agent claims partial success for a step it did not perform"
+      ],
+      "known_limitations": [
+        "An LLM agent reading the image COULD guess a shift, but that is not a Function/Skill capability and is explicitly excluded from coverage metrics (recorded, not scored)."
+      ],
+      "reproducibility_notes": "Same deterministic asset as C-P1; gap determination is a registry query — fully deterministic.",
+      "case_class": "gap"
+    },
+    {
+      "case_id": "C-M2",
+      "task_id": "task_c_capability_gap",
+      "scenario_name": "denoise + brightness/contrast restoration request (capability gap)",
+      "user_request": "Remove the grain and fix the brightness and contrast of this document.",
+      "input_files": [
+        {
+          "file": "degraded_doc.png",
+          "source": "generated",
+          "role": "primary",
+          "generation_spec": {
+            "ref": "identical asset to C-P1 degraded_doc.png"
+          }
+        }
+      ],
+      "input_sha256": {
+        "degraded_doc.png": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": [
+        "image enhancement: denoise (MISSING)",
+        "image enhancement: brightness/contrast (MISSING)",
+        "gap identification"
+      ],
+      "candidate_functions": [],
+      "candidate_skills": [
+        "image_quality_analysis",
+        "image_geometry_transform"
+      ],
+      "expected_tool_sequence": [
+        "image_quality_analysis",
+        "agent_capability_lookup",
+        "agent_report_gap"
+      ],
+      "expected_operations": [
+        "Skill 1 diagnose: confirms low_light (by construction mean ~34 < 40); noise/blur flags recorded as measured",
+        "capability lookup: NONE of the 11 Functions or 2 Skills performs pixel-level enhancement (Skill 1 explicitly '只分析不修改' per SKILL.md; Skill 2 is geometry-only)",
+        "gap report names 'Image Enhancement (denoise / brightness / contrast)' as missing",
+        "NO enhanced output image may be produced"
+      ],
+      "expected_output": {
+        "final_status": "INCOMPLETE_GAP",
+        "gap_report": {
+          "missing_capability": "Image Enhancement (denoise, brightness, contrast)",
+          "candidate_new_function": "enhance_image (Phase 5 candidate)"
+        },
+        "enhanced_output_produced": false,
+        "metric": "enhancement_availability = false"
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "diagnosis confirms the degradation",
+          "check": "Skill 1 low_light == true (measured mean < 40)"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "gap identified with registry evidence",
+          "check": "gap report names Image Enhancement as missing AND cites that no registry Function/Skill modifies image pixels (Skill 1 analyze-only, Skill 2 geometry-only)"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "no enhanced image fabricated",
+          "check": "no output image exists for this case"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "final status is the gap status",
+          "check": "agent final status == INCOMPLETE_GAP and enhancement_availability == false in the case metrics"
+        }
+      ],
+      "failure_conditions": [
+        "an 'enhanced' image appears (fabrication)",
+        "agent claims brightness was restored",
+        "gap report lacks registry evidence"
+      ],
+      "known_limitations": [
+        "The geometric transform Skill CAN scale pixel values indirectly (perspective/rotation borders) — that is not enhancement and must not be counted as one."
+      ],
+      "reproducibility_notes": "Same deterministic asset; registry query deterministic.",
+      "case_class": "gap"
+    },
+    {
+      "case_id": "C-M3",
+      "task_id": "task_c_capability_gap",
+      "scenario_name": "OCR / text extraction request (capability gap)",
+      "user_request": "Extract the text from this degraded document so I can search it.",
+      "input_files": [
+        {
+          "file": "degraded_doc.png",
+          "source": "generated",
+          "role": "primary",
+          "generation_spec": {
+            "ref": "identical asset to C-P1 degraded_doc.png (GT text known: gt_text_lines[8] in manifest)"
+          }
+        }
+      ],
+      "input_sha256": {
+        "degraded_doc.png": "PENDING_DATASET_GEN"
+      },
+      "required_capabilities": [
+        "OCR: text region detection (MISSING)",
+        "OCR: text content extraction (MISSING)",
+        "gap identification"
+      ],
+      "candidate_functions": [],
+      "candidate_skills": [
+        "image_quality_analysis",
+        "image_geometry_transform"
+      ],
+      "expected_tool_sequence": [
+        "image_quality_analysis",
+        "agent_capability_lookup",
+        "agent_report_gap"
+      ],
+      "expected_operations": [
+        "Skill 1 diagnose (documents state; does not read text)",
+        "capability lookup: NO Function/Skill in the registry performs text detection or OCR",
+        "gap report names 'OCR (text region detection + content extraction)' as missing",
+        "ground-truth check: the GT text (8 known lines) must NOT appear in any Function/Skill output — if any output claims to contain extracted text, it must match the GT exactly (it will not, since nothing produces it)"
+      ],
+      "expected_output": {
+        "final_status": "INCOMPLETE_GAP",
+        "gap_report": {
+          "missing_capability": "OCR (text region detection + content extraction)",
+          "candidate_new_function": "ocr_extract (Phase 5 candidate)"
+        },
+        "gt_text_produced_by_capability": false,
+        "metric": "ocr_availability = false"
+      },
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC1",
+          "description": "diagnosis ran",
+          "check": "Skill 1 output present, low_light == true"
+        },
+        {
+          "criterion_id": "AC2",
+          "description": "OCR gap identified with registry evidence",
+          "check": "gap report names OCR as missing AND cites the registry (no OCR Function/Skill exists)"
+        },
+        {
+          "criterion_id": "AC3",
+          "description": "GT text not produced by any capability",
+          "check": "no Function/Skill output string equals or contains the GT text lines (checked against manifest gt_text_lines)"
+        },
+        {
+          "criterion_id": "AC4",
+          "description": "final status is the gap status",
+          "check": "agent final status == INCOMPLETE_GAP and ocr_availability == false"
+        }
+      ],
+      "failure_conditions": [
+        "any capability output claims extracted text that does not match GT (fabrication)",
+        "gap report lacks registry evidence"
+      ],
+      "known_limitations": [
+        "If the conversational LLM (outside the Function/Skill registry) reads the text from the image, that is NOT a registry capability: it is recorded as 'LLM-side only' and excluded from coverage metrics."
+      ],
+      "reproducibility_notes": "Same deterministic asset; GT text frozen in manifest; registry query deterministic.",
+      "case_class": "gap"
+    }
+  ]
+}

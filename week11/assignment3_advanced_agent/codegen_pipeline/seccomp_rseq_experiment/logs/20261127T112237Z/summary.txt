@@ -1,0 +1,74 @@
+# rseq differential experiment — 20261127T112237Z
+compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+python3 (hermes): /home/emily/.hermes/installs/30ba9a91bc24bdba/environments/6a0203c6de334813b94c710dedb17011/venv/bin/python3 (Python 3.14.9)
+python3.12: /usr/bin/python3 (Python 3.12.3)
+kernel: 6.8.0-146-generic
+sha256 cprobe.c:  1f0aa3da4535f27bd1808787dd61400d40fa976b547bf0117edbfe72d654024c
+sha256 dprobe.py: f6bba2238207d8fb185870c9f09083ce3f5e0d76d1f17df404536cff33d1ffa1
+sha256 cprobe bin: 
+
+== group A: /home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/cprobe A
+-- rep 1
+-- rep 2
+-- rep 3
+
+== group B: /home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/cprobe B
+-- rep 1
+-- rep 2
+-- rep 3
+
+== group C: /home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/cprobe C
+-- rep 1
+-- rep 2
+-- rep 3
+
+== group D: /home/emily/.hermes/installs/30ba9a91bc24bdba/environments/6a0203c6de334813b94c710dedb17011/venv/bin/python3 /home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/dprobe.py
+-- rep 1
+{"group": "D", "pid": 3826285, "tid": 3826285, "rseq_result": null, "rseq_errno": null, "no_new_privs_result": 0, "install_result": -1, "install_errno": 22, "install_errname": "EINVAL", "seccomp_mode_after": 0, "seccomp_filters_after": 0, "python": "3.14.9", "executable": "/home/emily/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3.14", "prog_addr": "0x728aca9327a0", "insn_bytes": "000600000000ff7f"}
+-- rep 2
+{"group": "D", "pid": 3826287, "tid": 3826287, "rseq_result": null, "rseq_errno": null, "no_new_privs_result": 0, "install_result": -1, "install_errno": 22, "install_errname": "EINVAL", "seccomp_mode_after": 0, "seccomp_filters_after": 0, "python": "3.14.9", "executable": "/home/emily/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3.14", "prog_addr": "0x7061ace2e7a0", "insn_bytes": "000600000000ff7f"}
+-- rep 3
+{"group": "D", "pid": 3826289, "tid": 3826289, "rseq_result": null, "rseq_errno": null, "no_new_privs_result": 0, "install_result": -1, "install_errno": 22, "install_errname": "EINVAL", "seccomp_mode_after": 0, "seccomp_filters_after": 0, "python": "3.14.9", "executable": "/home/emily/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3.14", "prog_addr": "0x7f09c63367a0", "insn_bytes": "000600000000ff7f"}
+
+== group D312: /usr/bin/python3 /home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/dprobe.py
+-- rep 1
+{"group": "D", "pid": 3826291, "tid": 3826291, "rseq_result": null, "rseq_errno": null, "no_new_privs_result": 0, "install_result": -1, "install_errno": 22, "install_errname": "EINVAL", "seccomp_mode_after": 0, "seccomp_filters_after": 0, "python": "3.12.3", "executable": "/usr/bin/python3.12", "prog_addr": "0x7a544957eaa0", "insn_bytes": "000600000000ff7f"}
+-- rep 2
+{"group": "D", "pid": 3826293, "tid": 3826293, "rseq_result": null, "rseq_errno": null, "no_new_privs_result": 0, "install_result": -1, "install_errno": 22, "install_errname": "EINVAL", "seccomp_mode_after": 0, "seccomp_filters_after": 0, "python": "3.12.3", "executable": "/usr/bin/python3.12", "prog_addr": "0x7aed2d97eaa0", "insn_bytes": "000600000000ff7f"}
+-- rep 3
+{"group": "D", "pid": 3826295, "tid": 3826295, "rseq_result": null, "rseq_errno": null, "no_new_privs_result": 0, "install_result": -1, "install_errno": 22, "install_errname": "EINVAL", "seccomp_mode_after": 0, "seccomp_filters_after": 0, "python": "3.12.3", "executable": "/usr/bin/python3.12", "prog_addr": "0x763cdf37aaa0", "insn_bytes": "000600000000ff7f"}
+
+== strace group A:
+execve("/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/cprobe", ["/home/emily/MMIP/week11/assignme"..., "A"], 0x7ffc75635ff0 /* 131 vars */) = 0
+rseq(0x7d75f8890060, 0x20, 0, 0x53053053) = 0
+prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)  = 0
+prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x7ffedd3b62d8}) = 0
+
+== strace group B:
+execve("/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/cprobe", ["/home/emily/MMIP/week11/assignme"..., "B"], 0x7ffdbf49add0 /* 131 vars */) = 0
+rseq(0x72e4b1737060, 0x20, 0, 0x53053053) = 0
+rseq(0x5d4fea4d9050, 0x20, 0, 0x52534543) = -1 EINVAL (Invalid argument)
+prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)  = 0
+prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x7ffcfc221c48}) = 0
+
+== strace group C:
+execve("/home/emily/MMIP/week11/assignment3_advanced_agent/codegen_pipeline/seccomp_rseq_experiment/src/cprobe", ["/home/emily/MMIP/week11/assignme"..., "C"], 0x7fffcb9588a0 /* 131 vars */) = 0
+rseq(0x770a56c8c060, 0x20, 0, 0x53053053) = 0
+rseq(0x63af54307050, 0x20, 0, 0x52534543) = -1 EINVAL (Invalid argument)
+rseq(0, 0, 0, 0x52534543)               = -1 EINVAL (Invalid argument)
+prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)  = 0
+prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x7fffe2d7c618}) = 0
+
+== strace group D (hermes python3.14):
+execve("/home/emily/.hermes/installs/30ba9a91bc24bdba/environments/6a0203c6de334813b94c710dedb17011/venv/bin/python3", ["/home/emily/.hermes/installs/30b"..., "/home/emily/MMIP/week11/assignme"...], 0x7ffe5952afd0 /* 131 vars */) = 0
+rseq(0x7b5916a2f060, 0x20, 0, 0x53053053) = 0
+prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)  = 0
+prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x7b5915c2e2c0}) = -1 EINVAL (Invalid argument)
+{"group": "D", "pid": 3826376, "tid": 3826376, "rseq_result": null, "rseq_errno": null, "no_new_privs_result": 0, "install_result": -1, "install_errno": 22, "install_errname": "EINVAL", "seccomp_mode_after": 0, "seccomp_filters_after": 0, "python": "3.14.9", "executable": "/home/emily/.hermes/tools/python-3.14.9+20261021-linux-x64/bin/python3.14", "prog_addr": "0x7b5915c2e7a0", "insn_bytes": "000600000000ff7f"}
+
+== strace group D312 (python3.12):
+execve("/usr/bin/python3", ["/usr/bin/python3", "/home/emily/MMIP/week11/assignme"...], 0x7ffd58e84a70 /* 131 vars */) = 0
+rseq(0x7f84ba3af9a0, 0x20, 0, 0x53053053) = 0
+prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)  = 0
+prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, {len=1, filter=0x7f84b9f7e7a0}) = -1 EINVAL (Invalid argument)
+{"group": "D", "pid": 3826382, "tid": 3826382, "rseq_result": null, "rseq_errno": null, "no_new_privs_result": 0, "install_result": -1, "install_errno": 22, "install_errname": "EINVAL", "seccomp_mode_after": 0, "seccomp_filters_after": 0, "python": "3.12.3", "executable": "/usr/bin/python3.12", "prog_addr": "0x7f84b9f7eaa0", "insn_bytes": "000600000000ff7f"}

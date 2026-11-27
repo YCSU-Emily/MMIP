@@ -1,0 +1,89 @@
+[
+  {
+    "name": "image_geometry_transform",
+    "version": "1.0",
+    "description": "影像幾何轉換：resize、crop、rotate、perspective（自訂 3x3 透視矩陣）、 align（相位相關平移對齊），輸出處理後影像與執行參數 JSON。\n",
+    "category": "vision",
+    "entrypoint": "scripts/geometry_transform.py",
+    "inputs": {
+      "image": {
+        "type": "image_path",
+        "required": true
+      },
+      "op": {
+        "type": "enum",
+        "required": true,
+        "values": [
+          "resize",
+          "crop",
+          "rotate",
+          "perspective",
+          "align"
+        ]
+      },
+      "output": {
+        "type": "path",
+        "required": true
+      },
+      "width": {
+        "type": "int",
+        "required": false
+      },
+      "height": {
+        "type": "int",
+        "required": false
+      },
+      "box": {
+        "type": "string",
+        "required": false,
+        "format": "x,y,w,h"
+      },
+      "angle": {
+        "type": "float",
+        "required": false
+      },
+      "matrix": {
+        "type": "string",
+        "required": false,
+        "format": "h0,h1,...,h8 (3x3 row-major)"
+      },
+      "ref": {
+        "type": "image_path",
+        "required": false
+      }
+    },
+    "outputs": {
+      "output_image": {
+        "type": "image_path",
+        "required": true
+      },
+      "result": {
+        "type": "json",
+        "required": true
+      }
+    }
+  },
+  {
+    "name": "image_quality_analysis",
+    "version": "1.0",
+    "description": "影像品質分析：解析度、亮度、對比、銳利度（Laplacian 變數）、噪聲估計、 模糊評估，輸出客觀 JSON 報告與結論。\n",
+    "category": "vision",
+    "entrypoint": "scripts/quality_analysis.py",
+    "inputs": {
+      "image": {
+        "type": "image_path",
+        "required": true
+      },
+      "output_json": {
+        "type": "path",
+        "required": false
+      }
+    },
+    "outputs": {
+      "report": {
+        "type": "json",
+        "required": true
+      }
+    }
+  }
+]

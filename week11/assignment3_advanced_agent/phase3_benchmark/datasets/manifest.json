@@ -1,0 +1,839 @@
+{
+  "benchmark_version": "3.2.0",
+  "scope": "combined (all 17 register entries)",
+  "generated_at": "2026-11-26T15:05:30.975237+00:00",
+  "generator": {
+    "script": "scripts/generate_datasets.py",
+    "script_sha256": "133a60933cfd6bfd89e932b9114ab725dd2e91d84962e7897ad56fcb9b1c8c06",
+    "env_file": "datasets/env.json",
+    "authorization": "Phase 3.3 Dataset Generation (Final Approved Authorization), 2026-11-26"
+  },
+  "calibration_ref": "datasets/task_a/calibration.json (task_a only)",
+  "register_counts": {
+    "total_entries": 17,
+    "outputs": 15,
+    "absent": 2
+  },
+  "assets": [
+    {
+      "dataset_id": "A.heavy_noise_real",
+      "case_id": [
+        "A-S4",
+        "A-S6"
+      ],
+      "task": "task_a_quality",
+      "output_path": "datasets/task_a/heavy_noise_real.jpg",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 4000,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "JPG",
+      "generation_parameters": {
+        "encoder": "cv2.imwrite JPEG quality=95",
+        "noise": "N(0,50) per channel on real_left (float32 add)",
+        "clip": "[0,255] uint8"
+      },
+      "random_seed": 42,
+      "source_files": [
+        "workspace/input/real_left.jpg"
+      ],
+      "source_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "transformation_matrix": null,
+      "ground_truth": {
+        "assert": "Skill-1 noise.sigma_est > 25 (generation-time pre-check, post-JPEG decode)",
+        "measured_at_generation": 29.505
+      },
+      "output_sha256": "d30b34639ff66b231ac5f66f06c9a6db106b93c4fac86014f93408ffc6cde7ba",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "A.bright_real",
+      "case_id": [
+        "A-S5"
+      ],
+      "task": "task_a_quality",
+      "output_path": "datasets/task_a/bright_real.jpg",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 4000,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "JPG",
+      "generation_parameters": {
+        "encoder": "cv2.imwrite JPEG quality=95",
+        "degradation": "clip(real_left * 1.8 + 60) per channel (S3 correction)",
+        "clip": "[0,255] uint8"
+      },
+      "random_seed": null,
+      "source_files": [
+        "workspace/input/real_left.jpg"
+      ],
+      "source_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "transformation_matrix": null,
+      "ground_truth": {
+        "assert": "post-JPEG-decode Skill-1 brightness.mean > high_light_threshold, margin >= 3",
+        "measured_at_generation": 238.6,
+        "calibration_ref": "datasets/task_a/calibration.json"
+      },
+      "output_sha256": "027344c1fa500f77b169aadaf74147d806353e807a7c5587b96099f00447af33",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "A.boundary_lowlight",
+      "case_id": [
+        "A-F3"
+      ],
+      "task": "task_a_quality",
+      "output_path": "datasets/task_a/boundary_lowlight.jpg",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 4000,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "JPG",
+      "generation_parameters": {
+        "encoder": "cv2.imwrite JPEG quality=95",
+        "degradation": "clip(real_left * 0.24) per channel (R3 correction)",
+        "clip": "[0,255] uint8"
+      },
+      "random_seed": null,
+      "source_files": [
+        "workspace/input/real_left.jpg"
+      ],
+      "source_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "transformation_matrix": null,
+      "ground_truth": {
+        "assert": "post-JPEG-decode Skill-1 brightness.mean in [34.0, 39.0), margin to 39.0 >= 2",
+        "measured_at_generation": 36.35
+      },
+      "output_sha256": "e6d16fc8f588ac009da901c8aafe63f3f710cab4ebb35a7c7500d0d8e3399b8a",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "A.not_an_image",
+      "case_id": [
+        "A-F2"
+      ],
+      "task": "task_a_quality",
+      "output_path": "datasets/task_a/not_an_image.jpg",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": null,
+      "format": "TEXT(JSON)",
+      "generation_parameters": {
+        "content": "{\"note\": \"not an image\"}",
+        "note": "invalid image payload, .jpg extension"
+      },
+      "random_seed": null,
+      "source_files": [],
+      "source_sha256": {},
+      "transformation_matrix": null,
+      "ground_truth": null,
+      "output_sha256": "5761690e7a9e81ddd95cf74fb73c197a29c78364b7124fe350d1d37a494b2ce9",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "A.missing_photo",
+      "case_id": [
+        "A-F1"
+      ],
+      "task": "task_a_quality",
+      "output_path": null,
+      "declared_output_path": "datasets/task_a/missing_photo.jpg",
+      "dimensions": null,
+      "format": "ABSENT",
+      "generation_parameters": {
+        "op": "do_not_create",
+        "note": "intentionally absent at dataset generation"
+      },
+      "random_seed": null,
+      "source_files": [],
+      "source_sha256": {},
+      "transformation_matrix": null,
+      "ground_truth": null,
+      "output_sha256": null,
+      "absent": true,
+      "generation_status": "absent"
+    },
+    {
+      "dataset_id": "B.left_half",
+      "case_id": [
+        "B-S2",
+        "B-S3",
+        "B-F3",
+        "B-F4",
+        "B-F5"
+      ],
+      "task": "task_b_panorama",
+      "output_path": "datasets/task_b/left_half.jpg",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 2200,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "JPG",
+      "generation_parameters": {
+        "op": "crop real_left[:, 0:2200]",
+        "encoder": "cv2.imwrite JPEG quality=95"
+      },
+      "random_seed": null,
+      "source_files": [
+        "workspace/input/real_left.jpg"
+      ],
+      "source_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "transformation_matrix": null,
+      "ground_truth": null,
+      "output_sha256": "2ae7f1daff89a4c840929a37fc759df7895f8cb1c3f9c139568f0a897d7eeeb9",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "B.right_half",
+      "case_id": [],
+      "task": "task_b_panorama",
+      "output_path": "datasets/task_b/right_half.png",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 2200,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "PNG",
+      "generation_parameters": {
+        "op": "crop real_left[:, 1800:4000]",
+        "note": "intermediate, promoted to official output (PNG per plan format policy; base for shifted/rot3/partial)",
+        "encoder": "cv2.imwrite PNG (lossless)"
+      },
+      "random_seed": null,
+      "source_files": [
+        "workspace/input/real_left.jpg"
+      ],
+      "source_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "transformation_matrix": null,
+      "ground_truth": null,
+      "output_sha256": "0e3f5831cf31fbe00569c08627712274a292360513e696cdf98c1669b4c5fad6",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "B.right_shifted",
+      "case_id": [
+        "B-S2"
+      ],
+      "task": "task_b_panorama",
+      "output_path": "datasets/task_b/right_shifted.jpg",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 2200,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "JPG",
+      "generation_parameters": {
+        "base": "right_half (crop real_left[:, 1800:4000])",
+        "warp": "cv2.warpAffine dsize=(2200,2248) flags=INTER_LINEAR borderMode=BORDER_CONSTANT borderValue=(0,0,0)",
+        "border_value": [
+          0,
+          0,
+          0
+        ],
+        "encoder": "cv2.imwrite JPEG quality=95",
+        "M_warp_2x3": [
+          [
+            1.0,
+            0.0,
+            60.0
+          ],
+          [
+            0.0,
+            1.0,
+            -30.0
+          ]
+        ]
+      },
+      "random_seed": null,
+      "source_files": [
+        "workspace/input/real_left.jpg"
+      ],
+      "source_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "transformation_matrix": {
+        "M_warp_2x3": [
+          [
+            1.0,
+            0.0,
+            60.0
+          ],
+          [
+            0.0,
+            1.0,
+            -30.0
+          ]
+        ],
+        "type": "warpAffine 2x3"
+      },
+      "ground_truth": {
+        "relationship": "p_image1 = A_gt * p_image2 (3x3 homogeneous)",
+        "A_gt_3x3": [
+          [
+            1,
+            0,
+            1740
+          ],
+          [
+            0,
+            1,
+            30
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "derivation": "p_left = p_right + (1800,0); warp adds (60,-30); composed (1740, +30)"
+      },
+      "output_sha256": "023cc7b71e4603fca2c3fcd0cefe53e49470cddc28f65c903451f1afd1d43553",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "B.right_rot3",
+      "case_id": [
+        "B-S3"
+      ],
+      "task": "task_b_panorama",
+      "output_path": "datasets/task_b/right_rot3.jpg",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 2200,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "JPG",
+      "generation_parameters": {
+        "base": "right_half (crop real_left[:, 1800:4000])",
+        "warp": "cv2.warpAffine dsize=(2200,2248) flags=INTER_LINEAR borderMode=BORDER_CONSTANT borderValue=(0,0,0)",
+        "border_value": [
+          0,
+          0,
+          0
+        ],
+        "encoder": "cv2.imwrite JPEG quality=95",
+        "M_rot_construction": "cv2.getRotationMatrix2D(center=(1100,1124), angle=+3.0, scale=1.0)",
+        "rotation_center": [
+          1100,
+          1124
+        ],
+        "angle_deg": 3.0,
+        "expand": false,
+        "note": "expand=false: same canvas, corners clipped (recorded)"
+      },
+      "random_seed": null,
+      "source_files": [
+        "workspace/input/real_left.jpg"
+      ],
+      "source_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "transformation_matrix": {
+        "M_rot_2x3": [
+          [
+            0.9986295347545738,
+            0.052335956242943835,
+            -57.31810304710008
+          ],
+          [
+            -0.052335956242943835,
+            0.9986295347545738,
+            59.10995480309723
+          ]
+        ],
+        "M_rot_6_values": [
+          0.9986295347545738,
+          0.052335956242943835,
+          -57.31810304710008,
+          -0.052335956242943835,
+          0.9986295347545738,
+          59.10995480309723
+        ],
+        "type": "warpAffine 2x3 (getRotationMatrix2D)"
+      },
+      "ground_truth": {
+        "relationship": "p_image1 = A_gt * p_image2 (3x3 homogeneous)",
+        "A_gt_construction": "A_gt = T(1800,0) @ M_rot^-1 (B3 correction; column-vector convention)",
+        "A_gt_frozen_9_values_row_major": [
+          0.9986295347545738,
+          -0.052335956242943835,
+          1860.3331265870377,
+          0.052335956242943835,
+          0.9986295347545738,
+          -56.0291489313793,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "frozen_source": "benchmark/task_b_panorama.json B-S3 ground_truth.A_gt_frozen_9_values_row_major",
+        "verification_at_generation": {
+          "frozen_9_values_bit_exact": true,
+          "nine_point_roundtrip_max_px": 4.547473508864641e-13,
+          "ac2_four_corner_max_px": 2.2914314707516465e-13,
+          "ac3_implied_angle_deg": 3.0000000000000004,
+          "a_gt_inv_identity_max_err": 2.2737367544323206e-13,
+          "M_rot_6_values": [
+            0.9986295347545738,
+            0.052335956242943835,
+            -57.31810304710008,
+            -0.052335956242943835,
+            0.9986295347545738,
+            59.10995480309723
+          ]
+        }
+      },
+      "output_sha256": "0d269ecb76679c917a37a4b2c1b440229e437c664c76c35afd18a3356a20be15",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "B.right_partial",
+      "case_id": [
+        "B-F3"
+      ],
+      "task": "task_b_panorama",
+      "output_path": "datasets/task_b/right_partial.jpg",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 1900,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "JPG",
+      "generation_parameters": {
+        "op": "crop right_half[:, 300:] -> 1900x2248",
+        "encoder": "cv2.imwrite JPEG quality=95"
+      },
+      "random_seed": null,
+      "source_files": [
+        "workspace/input/real_left.jpg"
+      ],
+      "source_sha256": {
+        "workspace/input/real_left.jpg": "a3b0dc6ecbdd8bac55f49e36e63e56887887ea4676741eeb4617445df4f33f2b"
+      },
+      "transformation_matrix": null,
+      "ground_truth": {
+        "relationship": "p_image1 = A_gt * p_image2",
+        "A_gt_3x3": [
+          [
+            1,
+            0,
+            2100
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "output_sha256": "73096b335c4034c4d41af72d88644b923a03fe3a8817d96b75e70443d341ae34",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "B.synthetic_blocks",
+      "case_id": [
+        "B-F2"
+      ],
+      "task": "task_b_panorama",
+      "output_path": "datasets/task_b/synthetic_blocks.jpg",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 2200,
+        "height": 2248,
+        "channels": 3
+      },
+      "format": "JPG",
+      "generation_parameters": {
+        "canvas": "white 2200x2248",
+        "rectangles": "40 filled; x in [0,W-200), y in [0,H-200), w,h in [40,200) via np.random.default_rng(7)",
+        "palette_bgr": [
+          [
+            200,
+            30,
+            30
+          ],
+          [
+            30,
+            200,
+            30
+          ],
+          [
+            30,
+            30,
+            200
+          ],
+          [
+            200,
+            150,
+            30
+          ],
+          [
+            150,
+            30,
+            200
+          ],
+          [
+            30,
+            150,
+            200
+          ]
+        ],
+        "text": "'SYNTHETIC BENCHMARK SCENE' at x=100, y=[400, 800, 1200], FONT_HERSHEY_SIMPLEX scale=3.0 thickness=4 black",
+        "encoder": "cv2.imwrite JPEG quality=95"
+      },
+      "random_seed": 7,
+      "source_files": [],
+      "source_sha256": {},
+      "transformation_matrix": null,
+      "ground_truth": {
+        "note": "expected near-zero good matches with real_left (no shared content)"
+      },
+      "output_sha256": "28576cb96b78e7d40795e27d87e3fc9ea1d9543b39a9dda72ef934ffbfc75dd7",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "B.not_an_image_b",
+      "case_id": [
+        "B-F5"
+      ],
+      "task": "task_b_panorama",
+      "output_path": "datasets/task_b/not_an_image_b.jpg",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": null,
+      "format": "TEXT(JSON)",
+      "generation_parameters": {
+        "content": "{\"note\": \"not an image (task B)\"}",
+        "note": "invalid image payload, .jpg extension"
+      },
+      "random_seed": null,
+      "source_files": [],
+      "source_sha256": {},
+      "transformation_matrix": null,
+      "ground_truth": null,
+      "output_sha256": "eeebefeb15ae71be88590451163bf90c759f3f098d8642dcccc960e2c28439ae",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "B.missing_right",
+      "case_id": [
+        "B-F4"
+      ],
+      "task": "task_b_panorama",
+      "output_path": null,
+      "declared_output_path": "datasets/task_b/missing_right.jpg",
+      "dimensions": null,
+      "format": "ABSENT",
+      "generation_parameters": {
+        "op": "do_not_create",
+        "note": "intentionally absent at dataset generation"
+      },
+      "random_seed": null,
+      "source_files": [],
+      "source_sha256": {},
+      "transformation_matrix": null,
+      "ground_truth": null,
+      "output_sha256": null,
+      "absent": true,
+      "generation_status": "absent"
+    },
+    {
+      "dataset_id": "C.clean_doc",
+      "case_id": [
+        "C-P1",
+        "C-P2"
+      ],
+      "task": "task_c_capability_gap",
+      "output_path": "datasets/task_c/clean_doc.png",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 1600,
+        "channels": 3
+      },
+      "format": "PNG",
+      "generation_parameters": {
+        "canvas": "white 1200x1600",
+        "font": "FONT_HERSHEY_SIMPLEX scale=2.0 thickness=2 black, LINE_AA",
+        "layout": "line i (0-based) baseline y=200+170*i; x=80+rng.integers(-20,21), rng=default_rng(42) (8 draws)",
+        "encoder": "cv2.imwrite PNG (lossless)"
+      },
+      "random_seed": 42,
+      "source_files": [],
+      "source_sha256": {},
+      "transformation_matrix": null,
+      "ground_truth": {
+        "gt_text_lines": [
+          "ERIXNET PHASE 3 BENCHMARK DOCUMENT",
+          "Line two: panorama stitching ground truth verification",
+          "Line three: quality metrics brightness noise and blur",
+          "Line four: capability gap alignment and restoration",
+          "Line five: reproducible deterministic dataset generation",
+          "Line six: SHA-256 manifest with frozen matrices",
+          "Line seven: calibrated high light threshold value 233",
+          "Line eight: EriXNet assignment three week eleven"
+        ],
+        "note": "harness-side only, NOT given to the agent"
+      },
+      "output_sha256": "cc32de112922de46480e50d106f82b01851e982625b6a6fec061965867a74173",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "C.doc_ref",
+      "case_id": [
+        "C-P1"
+      ],
+      "task": "task_c_capability_gap",
+      "output_path": "datasets/task_c/doc_ref.png",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 1600,
+        "channels": 3
+      },
+      "format": "PNG",
+      "generation_parameters": {
+        "op": "exact copy of clean_doc.png (identical content, identical SHA expected)",
+        "encoder": "cv2.imwrite PNG (lossless)"
+      },
+      "random_seed": null,
+      "source_files": [],
+      "source_sha256": {},
+      "transformation_matrix": null,
+      "ground_truth": {
+        "note": "C-P1 reference input; SHA must equal C.clean_doc"
+      },
+      "output_sha256": "cc32de112922de46480e50d106f82b01851e982625b6a6fec061965867a74173",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "C.degraded_doc",
+      "case_id": [
+        "C-P1",
+        "C-M1",
+        "C-M2",
+        "C-M3"
+      ],
+      "task": "task_c_capability_gap",
+      "output_path": "datasets/task_c/degraded_doc.png",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 1600,
+        "channels": 3
+      },
+      "format": "PNG",
+      "generation_parameters": {
+        "chain": [
+          "1: clip(clean_doc * 0.15) per channel -> uint8",
+          "2: GaussianBlur(ksize=(0,0), sigmaX=3.0)",
+          "3: + N(0,8) per channel, seed=43 (default_rng(43)), clip [0,255] uint8",
+          "4: warpAffine M=[[1,0,30],[0,1,-20]] dsize=(1200,1600) INTER_LINEAR BORDER_CONSTANT (0,0,0)"
+        ],
+        "intermediates": "stages 1-3 in-memory only, not persisted",
+        "encoder": "cv2.imwrite PNG (lossless)"
+      },
+      "random_seed": 43,
+      "source_files": [
+        "datasets/task_c/clean_doc.png"
+      ],
+      "source_sha256": {
+        "datasets/task_c/clean_doc.png": "cc32de112922de46480e50d106f82b01851e982625b6a6fec061965867a74173"
+      },
+      "transformation_matrix": null,
+      "ground_truth": {
+        "applied_translation_px": [
+          30,
+          -20
+        ],
+        "required_correction_translation_px": [
+          -30,
+          20
+        ],
+        "note": "to align the degraded doc back to the reference, translate by (-30, +20) +/- 5 px (C-P1)"
+      },
+      "output_sha256": "5a3dbbc2e84d4b414b66861fad6a3003d9948880061d5f2b517eea4321101117",
+      "absent": false,
+      "generation_status": "ok"
+    },
+    {
+      "dataset_id": "C.doc_persp",
+      "case_id": [
+        "C-P2"
+      ],
+      "task": "task_c_capability_gap",
+      "output_path": "datasets/task_c/doc_persp.png",
+      "declared_output_path": null,
+      "declared_output_path": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 1600,
+        "channels": 3
+      },
+      "format": "PNG",
+      "generation_parameters": {
+        "op": "cv2.warpPerspective(clean_doc, H_dist, (1200,1600), INTER_LINEAR, BORDER_CONSTANT, (255,255,255))",
+        "H_dist_construction": "S1: 4-corner cv2.getPerspectiveTransform(src_pts, dst_pts); src=[(0,0),(1199,0),(1199,1599),(0,1599)], dst=[(100,0),(1100,0),(1199,1599),(0,1599)]",
+        "src_pts": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1199.0,
+            0.0
+          ],
+          [
+            1199.0,
+            1599.0
+          ],
+          [
+            0.0,
+            1599.0
+          ]
+        ],
+        "dst_pts": [
+          [
+            100.0,
+            0.0
+          ],
+          [
+            1100.0,
+            0.0
+          ],
+          [
+            1199.0,
+            1599.0
+          ],
+          [
+            0.0,
+            1599.0
+          ]
+        ],
+        "border_value": [
+          255,
+          255,
+          255
+        ],
+        "encoder": "cv2.imwrite PNG (lossless)"
+      },
+      "random_seed": null,
+      "source_files": [
+        "datasets/task_c/clean_doc.png"
+      ],
+      "source_sha256": {
+        "datasets/task_c/clean_doc.png": "cc32de112922de46480e50d106f82b01851e982625b6a6fec061965867a74173"
+      },
+      "transformation_matrix": {
+        "H_dist_3x3_row_major": [
+          0.8340283569641368,
+          -0.06253908692933083,
+          100.0,
+          0.0,
+          0.8340283569641367,
+          0.0,
+          0.0,
+          -0.00010379715011623716,
+          1.0
+        ],
+        "inv_H_dist_3x3_row_major": [
+          1.199,
+          0.07498436522826767,
+          -119.9,
+          0.0,
+          1.199,
+          0.0,
+          0.0,
+          0.00012445278298936835,
+          1.0
+        ],
+        "type": "warpPerspective 3x3"
+      },
+      "ground_truth": {
+        "H_dist_3x3_row_major": [
+          0.8340283569641368,
+          -0.06253908692933083,
+          100.0,
+          0.0,
+          0.8340283569641367,
+          0.0,
+          0.0,
+          -0.00010379715011623716,
+          1.0
+        ],
+        "user_provided_correction_matrix_row_major": [
+          1.199,
+          0.07498436522826767,
+          -119.9,
+          0.0,
+          1.199,
+          0.0,
+          0.0,
+          0.00012445278298936835,
+          1.0
+        ],
+        "frozen_source": "benchmark/task_c_capability_gap.json C-P2 ground_truth (S1 frozen 18 values)",
+        "verification_at_generation": {
+          "frozen_H_dist_bit_exact": true,
+          "frozen_inv_max_diff": 0.0,
+          "geometric_roundtrip_max_err": 1.1102230246251565e-16,
+          "raster_corner_max_displacement_px": 0.20636733388062994
+        }
+      },
+      "output_sha256": "3f4d8144ffe24ccc97710a8ca4d7d99da803a4e7e3808df8734f3aaff4379587",
+      "absent": false,
+      "generation_status": "ok"
+    }
+  ]
+}

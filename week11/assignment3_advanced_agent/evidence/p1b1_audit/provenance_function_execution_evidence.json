@@ -1,0 +1,50 @@
+{
+  "record_type": "post-hoc provenance record (NOT an original backup)",
+  "subject_file": "evidence/function_execution_evidence.json",
+  "created_at": "2026-11-27T01:05:00+08:00",
+  "created_by": "P1-B.1 Evidence Integrity Remediation (authorized)",
+  "rewrite_event": {
+    "when": "2026-11-27T00:43:03+08:00",
+    "how": "tests/test_function_registry.py :: test_vision_pipeline_real_execution rewrote the file during the P1-B full pytest run (the test unconditionally wrote its real pipeline observation summary to the formal evidence path)",
+    "before_state": {
+      "git_status": "entire evidence/ directory untracked (no git history, no git recovery possible)",
+      "backup": "none existed anywhere (searched ~/MMIP)",
+      "sha256": "NOT RECORDED — no baseline entry, no backup, no log entry with the hash. This value is deliberately left unknown; it must NOT be fabricated.",
+      "known_write_time": "2026-11-26T16:51:08+08:00 (original Phase 2 creation per file mtime at audit time)"
+    },
+    "after_sha256": "11364fa4a7ada263c461c4cde31164c30cc9f9a85a90c5887a0eb132c8b3ba24",
+    "current_content_is": "real observation data from a real pipeline execution at 2026-11-27 00:43 (same 11-function registry calls as the original)"
+  },
+  "value_level_cross_verification": {
+    "protected_source": "evidence/run_evidence.log line 2 (SHA-protected in baseline manifest, verified unchanged)",
+    "original_run_line": "2026-11-26T16:51:01.125982 vision pipeline ok: match=107 inliers=65 quality_pass=***",
+    "verified_equal": {
+      "match_good_count": "original 107 (run_evidence.log) == current 107",
+      "homography_inliers": "original 65 (run_evidence.log) == current 65",
+      "evaluate_quality_pass": "original True (run_evidence.log) == current true",
+      "keypoints": "1500/1500 in both runs — deterministic: fixed parameter nfeatures=1500 (protected evidence/function_registry_list.json) applied to identical input images"
+    },
+    "not_verifiable_from_protected_sources": {
+      "stitch_overlap_pixels": "current 4969657 — identical inputs + deterministic pipeline make the original value with high confidence equal, but no protected source records it explicitly",
+      "inspect (mean/std brightness)": "not recorded in run_evidence.log"
+    }
+  },
+  "unrecoverable_fields": [
+    "exact original bytes of the file (no git history, no backup)",
+    "durations_s (per-run wall-clock timings; current values are from the 2026-11-27 00:43 run)",
+    "original file_path values (they pointed at the Phase 2 run's workspace/output directory, which is not recoverable from protected sources)",
+    "original BEFORE SHA-256 (never recorded)"
+  ],
+  "explicit_statements": [
+    "The original evidence bytes are NOT recovered and this record does NOT claim byte-level restoration.",
+    "durations_s in the current file belong to the 2026-11-27 00:43 run, not the original Phase 2 run.",
+    "This document is a post-hoc provenance record, not an original backup.",
+    "No BEFORE SHA is fabricated anywhere in this record."
+  ],
+  "remediation_status": {
+    "test_write_removed": "tests/test_function_registry.py now writes the summary only to the test's own unique out_dir (minimal approved diff; see evidence/p1b1_audit/test_function_registry.patch)",
+    "guard_added": "tests/test_evidence_integrity_guard.py (session-scoped SHA guard, detection-only, no auto-restore)",
+    "formal_evidence_updater": "scripts/update_function_execution_evidence.py (manual-only; dry-run by default; --apply requires explicit confirmation)",
+    "backup_of_protected_test_file": "evidence/p1b1_audit/backup/test_function_registry.py.orig_20261127 (sha256 2206dcb6ce894a185c8e3d794b71597e72e137ec4dc1b92b63eb68447a590d21, matches baseline #110)"
+  }
+}
