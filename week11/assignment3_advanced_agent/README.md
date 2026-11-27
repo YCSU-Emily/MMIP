@@ -1,9 +1,5 @@
 # EriXNet — Assignment 3: A More Capable AI Agent
 
-> **Status (2026-11-27, Final)** — Stage 1 ✅ ｜ Stage 2-A ✅ accepted ｜ Stage 2-B ✅ accepted ｜ Stage 2-C ✅ accepted
-> Self-Code formal status: **CODE_GENERATED PASS ｜ CODE_VALIDATED PASS ｜ CODE_EXECUTED NOT VERIFIED (3× seccomp errno=22) ｜ CODE_VERIFIED NOT VERIFIED (Stage 10 SKIPPED)**.
-> This README describes only what is actually verified. Incomplete items are stated explicitly in §16 and are never mixed into completion claims.
-
 ---
 
 ## 1. Project Overview
