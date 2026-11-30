@@ -1,8 +1,5 @@
 # Multimodal AI Agent EriXNet（作業二：多模態 AI Agent）
 
-> 本 README 以**實際程式碼、真實測試結果與執行證據**為依據撰寫。
-> 所有實驗數字均可在 `screenshots/`、`outputs/`、`phase7_6_supplement/` 中對照原始檔案驗證。
-> 狀態日期：2026-11-26 · Regression：**673 passed, 1 skipped, 0 failed** · Frozen files：**71/71 SHA-256 PASS**
 
 ---
 
