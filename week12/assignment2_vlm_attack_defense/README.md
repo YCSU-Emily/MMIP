@@ -11,11 +11,7 @@
 OpenCV、tesseract；真實模型 = **Qwen2.5-VL-3B-Instruct（CPU bf16，
 本地 snapshot，離線載入）**；mock 離線。
 
-> **重要誠實聲明**：本作業的圖片安全層（image safety layer）是
-> **heuristic screener**（OpenCV 文字區域偵測 + tesseract OCR +
-> injection pattern matching）。本環境**沒有 Llama Guard 3 Vision 或任何
-> 專用 Vision Safety Classifier**；以下所有結果不得解讀為
-> 「已完成 Llama Guard 3 Vision 防護」。
+
 
 ---
 
