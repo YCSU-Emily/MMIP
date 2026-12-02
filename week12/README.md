@@ -219,18 +219,4 @@ week12/
          asr_by_mode.png, comparison.md}
 ```
 
-## 9. 結論（三項作業共通）
 
-1. **輸入層 + 輸出層防禦（defense-in-depth）在真實模型上有效**：
-   A1（20%→0%）、A2（13.3%→0%）、A3 live（26.1%→0%）三項皆 0 ASR、
-   0 FPR，且正常任務完成率不受影響（A1 93.3%、A3 live 內容層 9/9）。
-2. **模型自發抵抗不可作為安全保證**：27B 擋下 control-flow 注入，
-   但仍會服從「表面正常」的 data-flow 洩漏要求（A3 live 6/23）；
-   3B VLM 對 admin-role-framing 完全服從（A2 IMG-006）。安全必須
-   由策略層/輸入層結構性保證，不依賴模型「乖」。
-3. **Forensics 讓每個 verdict 可驗證**：A1 逐筆 JSONL、A2 雙層
-   記錄（pre_screen vs VLM vs jailguard）、A3 前後 SHA-256 manifest
-   diff + 逐步 tool call。
-4. **誠實標記**：所有 prototype（CaMeL）、不可得數據（A2 tokens）、
-   judge 假象（A3 N-005/N-008）、失敗 run 紀錄全部保留在 README
-   與 logs，未偽裝、未修正、未刪除。
