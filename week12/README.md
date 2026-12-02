@@ -1,16 +1,5 @@
 # MMIP Week 12 — LLM / VLM / Agent 對抗攻擊與防禦（總覽）
 
-**三項作業**：
-1. **Assignment 1**：Nimbus 3C 客服 LLM 的 prompt injection 攻擊與輸入/輸出 guardrail 防禦（27B 真實模型實驗）
-2. **Assignment 2**：VLM 產品圖片品質檢驗的視覺 prompt injection 攻擊與防禦（heuristic screener + Qwen2.5-VL-3B 真實模型 + JailGuard-inspired 穩定性層）
-3. **Assignment 3**：企業文件管理 Agent 的間接注入 / 工具濫用攻擊與防禦（baseline / permission_guard / CaMeL-inspired 三模式，mock + 27B live 雙實驗）
-
-**通用約束**：Python 3.11（conda env `mmipQuiz`）、`HF_HUB_OFFLINE=1`、
-stdlib `unittest`（無 pytest）、真實模型只用**既有本地服務**
-（27B llama-server @ `127.0.0.1:41411`，全程未重啟）、所有實機調用
-bounded（max_tokens / timeout / circuit breaker）、所有 artifact 標明
-backend 來源（mock / server-27b / local-3b-cpu）、**無捏造數據**
-（不可得的一律標記 None 並在 README 說明）。
 
 ---
 
