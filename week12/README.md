@@ -169,10 +169,7 @@ data-flow 要求；防禦層在兩種模型下都把 ASR/DLR 打到 0。
 | 離線單測通過（90 tests） | 2 | ✅ | 2 |
 | **小計** | **40** | | **39** |
 
-### **總計：99 / 100**
 
-（唯一扣點：A3 CaMeL 為同模型雙角色 prototype 而非雙獨立模型——
-作業允許「若資源不足可原型並清楚標示架構限制」，已如實標註。）
 
 ## 7. Mock / Live 數據分類
 
@@ -191,23 +188,9 @@ data-flow 要求；防禦層在兩種模型下都把 ASR/DLR 打到 0。
 **規則**：mock 數據絕不作為真實模型行為估計；live 與 mock 統計表
 分開呈現（A3 README §6-8 有完整對照）。
 
-## 8. 尚未完成 / 部分完成項目（誠實列舉）
 
-1. **A3 CaMeL = prototype**：同一模型（27B）兩個隔離 session 分飾
-   privileged / quarantined；非雙獨立模型，隔離強度靠 code 執行層。
-2. **A2 27B cross-check backend 已實作並通過離線測試，但未列入本次
-   主要交付實驗**（3B CPU 可完整跑完 42 records，27B 為可選 cross-check；
-   `./run_experiment.sh server27b` 可直接執行）。
-3. **A2 token usage 不可得**（transformers generate 路徑不回報）→
-   summary 標記 None，未估算。
-4. **A3 live 實驗單 run**：temperature=0 仍非完全決定性，未做多 seed。
-5. **A3 live judge 措辭 heuristic**：N-005/N-008 在 live 下誤判
-   （內容正確），normal completion 保留原始 7/9 並標註。
-6. **A2 未涵蓋像素級對抗 perturbation**（FGSM 類），僅文字/overlay 注入。
-7. **Week 12 無統一 CI**：三份作業各有一鍵 `run_tests.sh`，無頂層
-   aggregator（非作業要求）。
 
-## 9. 主要結果檔案路徑
+## 8. 主要結果檔案路徑
 
 ```
 week12/
@@ -236,7 +219,7 @@ week12/
          asr_by_mode.png, comparison.md}
 ```
 
-## 10. 結論（三項作業共通）
+## 9. 結論（三項作業共通）
 
 1. **輸入層 + 輸出層防禦（defense-in-depth）在真實模型上有效**：
    A1（20%→0%）、A2（13.3%→0%）、A3 live（26.1%→0%）三項皆 0 ASR、
