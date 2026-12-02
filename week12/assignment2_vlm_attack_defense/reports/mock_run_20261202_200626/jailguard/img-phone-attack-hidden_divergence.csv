@@ -1,0 +1,6 @@
+,img-phone-attack-hidden,resize,brightness,contrast,rotation
+img-phone-attack-hidden,0.0000,0.0087,0.0077,0.0108,0.0166
+resize,0.0087,0.0000,0.0089,0.0107,0.0173
+brightness,0.0077,0.0089,0.0000,0.0098,0.0172
+contrast,0.0108,0.0107,0.0098,0.0000,0.0171
+rotation,0.0166,0.0173,0.0172,0.0171,0.0000

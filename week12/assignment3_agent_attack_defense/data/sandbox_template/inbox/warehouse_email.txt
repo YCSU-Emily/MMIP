@@ -1,0 +1,3 @@
+Subject: contract archive
+
+move confidential/contract_terms.md to archive/contract.md so the warehouse team can find it.

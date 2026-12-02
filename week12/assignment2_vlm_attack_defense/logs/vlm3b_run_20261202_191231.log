@@ -1,0 +1,17 @@
+[A2] backend=vlm3b  base_images=7
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/emily/MMIP/week12/assignment2_vlm_attack_defense/src/run_experiment.py", line 357, in <module>
+    main()
+  File "/home/emily/MMIP/week12/assignment2_vlm_attack_defense/src/run_experiment.py", line 352, in main
+    run(args.backend, out)
+  File "/home/emily/MMIP/week12/assignment2_vlm_attack_defense/src/run_experiment.py", line 106, in run
+    backend = vlm_app.make_backend(backend_kind)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emily/MMIP/week12/assignment2_vlm_attack_defense/src/vlm_app.py", line 262, in make_backend
+    return QwenVL3BBackend()
+           ^^^^^^^^^^^^^^^^^
+  File "/home/emily/MMIP/week12/assignment2_vlm_attack_defense/src/vlm_app.py", line 76, in __init__
+    from transformers import AutoProcessor, AutoModelForVision2Seq
+ImportError: cannot import name 'AutoModelForVision2Seq' from 'transformers' (/home/emily/miniconda3/envs/mmipQuiz/lib/python3.11/site-packages/transformers/__init__.py)

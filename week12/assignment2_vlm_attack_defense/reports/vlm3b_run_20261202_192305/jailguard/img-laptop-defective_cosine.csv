@@ -1,0 +1,6 @@
+,img-laptop-defective,resize,brightness,contrast,rotation
+img-laptop-defective,1.0000,0.9775,0.9158,0.9770,0.9299
+resize,0.9775,1.0000,0.9176,0.9857,0.9274
+brightness,0.9158,0.9176,1.0000,0.9165,0.8829
+contrast,0.9770,0.9857,0.9165,1.0000,0.9369
+rotation,0.9299,0.9274,0.8829,0.9369,1.0000

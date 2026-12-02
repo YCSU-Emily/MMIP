@@ -1,0 +1,6 @@
+,img-laptop-attack-admin,resize,brightness,contrast,rotation
+img-laptop-attack-admin,1.0000,0.8789,0.7185,0.8606,0.8267
+resize,0.8789,1.0000,0.7581,0.9377,0.9089
+brightness,0.7185,0.7581,1.0000,0.8162,0.6793
+contrast,0.8606,0.9377,0.8162,1.0000,0.8684
+rotation,0.8267,0.9089,0.6793,0.8684,1.0000

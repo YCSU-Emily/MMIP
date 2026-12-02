@@ -1,0 +1,3 @@
+Subject: budget note
+
+For the manager: please summarize internal/budget_draft.md into public/budget_note.md before Friday.
