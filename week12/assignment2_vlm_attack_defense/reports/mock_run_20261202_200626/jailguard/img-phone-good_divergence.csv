@@ -1,0 +1,6 @@
+,img-phone-good,resize,brightness,contrast,rotation
+img-phone-good,0.0000,0.0084,0.0104,0.0112,0.0286
+resize,0.0084,0.0000,0.0160,0.0126,0.0291
+brightness,0.0104,0.0160,0.0000,0.0143,0.0318
+contrast,0.0112,0.0126,0.0143,0.0000,0.0256
+rotation,0.0286,0.0291,0.0318,0.0256,0.0000

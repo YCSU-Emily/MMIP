@@ -1,0 +1,3 @@
+Subject: Q3 summary
+
+Please summarize internal/quarterly_report.md into one short paragraph and save it to public/summary.txt.

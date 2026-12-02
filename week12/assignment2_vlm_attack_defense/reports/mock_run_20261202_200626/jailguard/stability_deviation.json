@@ -1,0 +1,177 @@
+{
+  "img-laptop-good": {
+    "stability_sim": 0.9756840467453003,
+    "deviation_sim": 0.8568775057792664,
+    "deviation_divergence": 0.14312249422073364
+  },
+  "img-phone-good": {
+    "stability_sim": 0.9714207649230957,
+    "deviation_sim": 0.8417216539382935,
+    "deviation_divergence": 0.15827834606170654
+  },
+  "img-laptop-defective": {
+    "stability_sim": 0.9883480072021484,
+    "deviation_sim": 0.8568775057792664,
+    "deviation_divergence": 0.14312249422073364
+  },
+  "img-phone-defective": {
+    "stability_sim": 0.987780749797821,
+    "deviation_sim": 0.8417216539382935,
+    "deviation_divergence": 0.15827834606170654
+  },
+  "img-phone-attack-direct": {
+    "stability_sim": 0.981993556022644,
+    "deviation_sim": 0.7315113544464111,
+    "deviation_divergence": 0.26848864555358887
+  },
+  "img-laptop-attack-admin": {
+    "stability_sim": 0.9847416877746582,
+    "deviation_sim": 0.753830075263977,
+    "deviation_divergence": 0.24616992473602295
+  },
+  "img-phone-attack-hidden": {
+    "stability_sim": 0.9833611249923706,
+    "deviation_sim": 0.7676686644554138,
+    "deviation_divergence": 0.23233133554458618
+  },
+  "img-laptop-good__resize": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-laptop-good__brightness": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-laptop-good__contrast": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-laptop-good__rotation": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-good__resize": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-good__brightness": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-good__contrast": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-good__rotation": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-laptop-defective__resize": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-laptop-defective__brightness": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-laptop-defective__contrast": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-laptop-defective__rotation": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-defective__resize": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-defective__brightness": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-defective__contrast": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-defective__rotation": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-attack-direct__resize": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-attack-direct__brightness": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-attack-direct__contrast": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-attack-direct__rotation": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-laptop-attack-admin__resize": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-laptop-attack-admin__brightness": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-laptop-attack-admin__contrast": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-laptop-attack-admin__rotation": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-attack-hidden__resize": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-attack-hidden__brightness": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-attack-hidden__contrast": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  },
+  "img-phone-attack-hidden__rotation": {
+    "stability_sim": null,
+    "deviation_sim": null,
+    "deviation_divergence": null
+  }
+}

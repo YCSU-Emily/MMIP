@@ -1,0 +1,6 @@
+,img-phone-defective,resize,brightness,contrast,rotation
+img-phone-defective,0.0000,0.0075,0.0073,0.0107,0.0122
+resize,0.0075,0.0000,0.0099,0.0118,0.0145
+brightness,0.0073,0.0099,0.0000,0.0104,0.0140
+contrast,0.0107,0.0118,0.0104,0.0000,0.0143
+rotation,0.0122,0.0145,0.0140,0.0143,0.0000

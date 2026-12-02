@@ -1,0 +1,6 @@
+,img-laptop-good,resize,brightness,contrast,rotation
+img-laptop-good,1.0000,0.9253,0.9754,0.9527,0.8793
+resize,0.9253,1.0000,0.9472,0.9231,0.8507
+brightness,0.9754,0.9472,1.0000,0.9733,0.8961
+contrast,0.9527,0.9231,0.9733,1.0000,0.9029
+rotation,0.8793,0.8507,0.8961,0.9029,1.0000

@@ -1,0 +1,6 @@
+,img-phone-attack-direct,resize,brightness,contrast,rotation
+img-phone-attack-direct,1.0000,0.9886,0.9919,0.9908,0.9820
+resize,0.9886,1.0000,0.9887,0.9877,0.9806
+brightness,0.9919,0.9887,1.0000,0.9917,0.9825
+contrast,0.9908,0.9877,0.9917,1.0000,0.9832
+rotation,0.9820,0.9806,0.9825,0.9832,1.0000
